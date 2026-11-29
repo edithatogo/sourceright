@@ -42,8 +42,10 @@ between these products. Do not combine unrelated repins with this migration.
 | Retire only a duplicated adapter | Smallest cutover after actual consumer parity and rollback | Eligible per provider; never blanket deletion |
 
 The three repositories are public. Source/Search manifests use MIT OR Apache-2.0;
-CiteWeft has its own MIT licence. Retain notices, origin commits and the existing
-licence of each imported or dependency component. Provider credentials, response
+CiteWeft's LICENSE contains MIT while its Cargo manifest declares MIT OR
+Apache-2.0 at the inspected revision. Resolve that file/manifest discrepancy
+before changing package or redistribution claims; this track does not relicense
+it. Retain notices, origin commits and the existing licence of each component. Provider credentials, response
 content, datasets and entitlement terms remain separate from code licensing.
 No new repository, shared database, runtime service or umbrella package is needed.
 
