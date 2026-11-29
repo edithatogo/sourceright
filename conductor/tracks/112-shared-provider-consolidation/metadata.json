@@ -1,0 +1,28 @@
+{
+  "id": "112-shared-provider-consolidation",
+  "status": "planned",
+  "priority": "high",
+  "owners": [
+    "Sourceright provider consumer",
+    "Searchright neutral-core producer"
+  ],
+  "created": "2026-11-29",
+  "updated": "2026-11-29",
+  "dependencies": [
+    "06-academic-providers",
+    "20-live-provider-adapters"
+  ],
+  "owned_paths": [
+    "conductor/tracks/112-shared-provider-consolidation/",
+    "conductor/index.md",
+    "conductor/tracks.md"
+  ],
+  "evidence_level": "source_audited_consumer_acceptance_pending",
+  "producer_track": "https://github.com/edithatogo/searchright/tree/main/conductor/tracks/14-sourceright-migration",
+  "external_gates": [
+    "Current producer owners and API",
+    "Consumer dual-run and CLI parity",
+    "Installed acceptance",
+    "CI release and rollback evidence"
+  ]
+}
