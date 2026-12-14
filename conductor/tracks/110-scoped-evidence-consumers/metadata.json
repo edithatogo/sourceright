@@ -32,7 +32,15 @@
     "Cargo.toml",
     "Cargo.lock",
     "src/reconcile.rs",
-    "conductor/evidence-ledger.json"
+    "conductor/evidence-ledger.json",
+    "src/provenance_revisions.rs",
+    "tests/provenance_revisions_contract.rs",
+    "schemas/sourceright.provenance-revision-input.v1.schema.json",
+    "schemas/sourceright.provenance-revision-report.v1.schema.json",
+    "examples/provenance-revisions/",
+    "codev/specs/3-source-revision-observations.md",
+    "codev/plans/3-source-revision-observations.md",
+    "codev/reviews/3-source-revision-observations.md"
   ],
   "evidence_level": "fixture-backed",
   "coordinator": "https://github.com/edithatogo/rcagent/pull/117"
