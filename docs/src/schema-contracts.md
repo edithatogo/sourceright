@@ -33,6 +33,8 @@ models change.
 - `sourceright.provenance-report.v2.schema.json`: opt-in
   `sourceright.provenance_report.v2` with citation text matches, line proximity
   and explicit `not_assessed` semantic support.
+- `sourceright.provenance-revision-input.v1.schema.json`: opt-in local source snapshots and externally attributed observations.
+- `sourceright.provenance-revision-report.v1.schema.json`: recomputed observation currency, invalidation reasons and unchanged nested v2 linkage; no entailment or assessor-authenticity verdict.
 - `sourceright.export-manifest.schema.json`: export artifact inventories. The
   exported YAML/XML files themselves continue to use `sourceright.export.v1`.
 - `sourceright.sync-manifest.schema.json`: planned citation-manager sync
@@ -77,6 +79,8 @@ Schema versions match current Rust constants where those constants exist:
 - `sourceright.citation_sync.v1`
 - `sourceright.policy_report.v1`
 - `sourceright.provenance_report.v2`
+- `sourceright.provenance_revision_input.v1`
+- `sourceright.provenance_revision_report.v1`
 
 The legal citation report and legacy v1 provenance report do not emit a
 top-level `schema_version`. Their existing schemas preserve that shape.

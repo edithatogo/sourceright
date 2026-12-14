@@ -397,11 +397,26 @@ impl McpRuntime {
                 {
                     return Err(RpcError::new(
                         -32602,
-                        "schema_version must be v1 or v2",
+                        "schema_version must be v1, v2 or revisions-v1",
                         None,
                     ));
                 }
                 let path = required_path(arguments, "path", "document-text.txt")?;
+                if string_arg(arguments, "schema_version") == Some("revisions-v1") {
+                    let input_path =
+                        required_path(arguments, "revision_input_path", "snapshot.json")?;
+                    let report =
+                        sourceright::provenance_revisions::report_from_paths(&path, &input_path)
+                            .map_err(|error| RpcError::new(-32602, error.to_string(), None))?;
+                    return Ok(text_result(serde_json::to_string(&report)?));
+                }
+                if arguments.get("revision_input_path").is_some() {
+                    return Err(RpcError::new(
+                        -32602,
+                        "revision_input_path requires schema_version revisions-v1",
+                        None,
+                    ));
+                }
                 let text = fs::read_to_string(&path)
                     .map_err(|error| RpcError::new(-32603, error.to_string(), None))?;
                 Ok(text_result(provenance_report_json(
@@ -982,12 +997,13 @@ fn tools_list() -> Value {
         ),
         tool_definition(
             "provenance.analyze_claim_sources",
-            "Detect citation linkage without assessing semantic support. V1 preserves legacy labels; opt into v2 for explicit not_assessed support and proximity distinctions.",
+            "Detect citation linkage without assessing semantic support. V1 preserves legacy labels; v2 distinguishes proximity. Opt into revisions-v1 with a local revision_input_path to recompute external observation currency, not truth or assessor authenticity.",
             json!({
                 "type": "object",
                 "properties": {
                     "path": { "type": "string" },
-                    "schema_version": { "type": "string", "enum": ["v1", "v2"], "default": "v1" }
+                    "schema_version": { "type": "string", "enum": ["v1", "v2", "revisions-v1"], "default": "v1" },
+                    "revision_input_path": { "type": "string", "description": "Local sourceright.provenance_revision_input.v1 snapshot; required only with schema_version revisions-v1." }
                 },
                 "required": ["path"],
                 "additionalProperties": false

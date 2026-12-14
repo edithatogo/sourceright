@@ -2,7 +2,7 @@
 
 use std::collections::VecDeque;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 use sourceright::{
@@ -224,13 +224,36 @@ fn run(args: impl Iterator<Item = String>) -> Result<(), CliError> {
             if v2 {
                 args.pop_front();
             }
+            let revision_input = if args.front().is_some_and(|arg| arg == "--revisions") {
+                if v2 {
+                    return Err("provenance: --v2 and --revisions cannot be combined".into());
+                }
+                args.pop_front();
+                Some(required_arg(
+                    "provenance",
+                    args.pop_front(),
+                    "revision input path",
+                )?)
+            } else {
+                None
+            };
             let path = required_arg("provenance", args.pop_front(), "text path")?;
             reject_extra_args("provenance", &args)?;
-            let text = fs::read_to_string(path).map_err(|error| error.to_string())?;
-            let report_json = if v2 {
-                serde_json::to_string(&sourceright::analyze_claim_source_provenance_v2(&text))?
+            let report_json = if let Some(input_path) = revision_input {
+                serde_json::to_string(
+                    &sourceright::provenance_revisions::report_from_paths(
+                        Path::new(&path),
+                        Path::new(&input_path),
+                    )
+                    .map_err(|error| error.to_string())?,
+                )?
             } else {
-                serde_json::to_string(&sourceright::analyze_claim_source_provenance(&text))?
+                let text = fs::read_to_string(path).map_err(|error| error.to_string())?;
+                if v2 {
+                    serde_json::to_string(&sourceright::analyze_claim_source_provenance_v2(&text))?
+                } else {
+                    serde_json::to_string(&sourceright::analyze_claim_source_provenance(&text))?
+                }
             };
             println!("{report_json}");
         }
@@ -1368,12 +1391,16 @@ Build a citation-linkage graph from document text; semantic support is not asses
 
 Usage:
   sourceright provenance [--v2] <document-text.txt>
+  sourceright provenance --revisions <snapshot.json> <document-text.txt>
 
 Output:
   Default: preserves the legacy v1 JSON shape. Its citation_support and unsupported_claim
   labels mean detected linkage and missing linkage, not semantic judgments.
   --v2: emits sourceright.provenance_report.v2 with citation_text_match or line_proximity
-  links and explicit not_assessed semantic support.";
+  links and explicit not_assessed semantic support.
+  --revisions: emits sourceright.provenance_revision_report.v1 with source/claim currency
+  checks and attributed external observations. It does not assess entailment or authenticate
+  an assessor. The nested v2 linkage report is unchanged; source bodies are not emitted.";
 
 const POLICY_HELP: &str = "sourceright policy
 
