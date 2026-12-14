@@ -914,6 +914,20 @@
         "Do not imply autonomous support publication.",
         "Do not bypass human approval for new platform claims."
       ]
+    },
+    "110-scoped-evidence-consumers": {
+      "category": "provenance",
+      "evidence_level": "scaffolded",
+      "allowed_claims": [
+        "Source candidate exposes opt-in provenance v2 with citation text matches and line proximity separately from not_assessed semantic support.",
+        "Legacy v1 types, serialized output and CLI/MCP defaults are preserved; legacy support labels describe linkage only.",
+        "Synthetic source regressions cover version compatibility, proximity, missing/repeated citations and CLI/MCP version selection. Execution is pending ordinary CI."
+      ],
+      "blockers": [
+        "Rust toolchain is unavailable in the editing environment; exact-head ordinary CI remains required.",
+        "Source revision, exact byte-span and permitted evidence-view binding plus semantic observations remain future Track 110 work.",
+        "Shared numeric grammar consumption awaits the sha2 upgrade owned by PR #166 and genuine locked dependency/consumer qualification. PR #162 separately owns shared public-provider planning."
+      ]
     }
   }
 }

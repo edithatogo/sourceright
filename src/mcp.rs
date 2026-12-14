@@ -8,8 +8,9 @@ use serde_json::{Map, Value, json};
 
 use sourceright::{
     ExportFormat, JournalPlatform, SourcerightPolicy, SourcerightWorkspace,
-    analyze_claim_source_provenance, analyze_legal_citations, discover_plugins, evaluate_policy,
-    parse_csl_json, read_manuscript_text,
+    analyze_claim_source_provenance, analyze_claim_source_provenance_v2,
+    analyze_legal_citations, discover_plugins, evaluate_policy, parse_csl_json,
+    read_manuscript_text,
 };
 
 const SERVER_NAME: &str = "sourceright";
@@ -392,11 +393,22 @@ impl McpRuntime {
                 Ok(text_result(serde_json::to_string(&report)?))
             }
             "provenance.analyze_claim_sources" => {
+                if let Some(version) = arguments.get("schema_version")
+                    && !version.is_string()
+                {
+                    return Err(RpcError::new(
+                        -32602,
+                        "schema_version must be v1 or v2",
+                        None,
+                    ));
+                }
                 let path = required_path(arguments, "path", "document-text.txt")?;
                 let text = fs::read_to_string(&path)
                     .map_err(|error| RpcError::new(-32603, error.to_string(), None))?;
-                let report = analyze_claim_source_provenance(&text);
-                Ok(text_result(serde_json::to_string(&report)?))
+                Ok(text_result(provenance_report_json(
+                    &text,
+                    string_arg(arguments, "schema_version"),
+                )?))
             }
             "references.policy" => {
                 let references_csl_json = path_arg(arguments, "references_csl_json")
@@ -739,12 +751,15 @@ impl McpRuntime {
                 })?;
                 let text = fs::read_to_string(path)
                     .map_err(|error| RpcError::new(-32603, error.to_string(), None))?;
-                let report = analyze_claim_source_provenance(&text);
+                let report_json = provenance_report_json(
+                    &text,
+                    query.get("schema_version").map(String::as_str),
+                )?;
                 Ok(json!({
                     "contents": [{
                         "uri": uri,
                         "mimeType": "application/json",
-                        "text": serde_json::to_string(&report)?,
+                        "text": report_json,
                     }]
                 }))
             }
@@ -970,11 +985,12 @@ fn tools_list() -> Value {
         ),
         tool_definition(
             "provenance.analyze_claim_sources",
-            "Build a claim/source provenance report from document text.",
+            "Detect citation linkage without assessing semantic support. V1 preserves legacy labels; opt into v2 for explicit not_assessed support and proximity distinctions.",
             json!({
                 "type": "object",
                 "properties": {
-                    "path": { "type": "string" }
+                    "path": { "type": "string" },
+                    "schema_version": { "type": "string", "enum": ["v1", "v2"], "default": "v1" }
                 },
                 "required": ["path"],
                 "additionalProperties": false
@@ -1103,7 +1119,7 @@ fn resources_list() -> Value {
             "sourceright://reports/claim-source-provenance",
             "claim-source-provenance",
             "Claim/source provenance report",
-            "Claim/source provenance report derived from a local text input.",
+            "Citation linkage from local text, not semantic support. Query schema_version=v2 for explicit not_assessed results; the default preserves v1.",
             "application/json",
         ),
         resource_definition(
@@ -1358,6 +1374,18 @@ fn workspace_from_query(
         .map(PathBuf::from)
         .map(SourcerightWorkspace::from_root_or_parent)
         .unwrap_or_else(|| default_workspace.clone())
+}
+
+fn provenance_report_json(text: &str, version: Option<&str>) -> Result<String, RpcError> {
+    match version.unwrap_or("v1") {
+        "v1" => Ok(serde_json::to_string(&analyze_claim_source_provenance(text))?),
+        "v2" => Ok(serde_json::to_string(&analyze_claim_source_provenance_v2(text))?),
+        _ => Err(RpcError::new(
+            -32602,
+            "schema_version must be v1 or v2",
+            None,
+        )),
+    }
 }
 
 fn review_queue_jsonl(workspace: &SourcerightWorkspace) -> Result<String, RpcError> {
@@ -1667,6 +1695,86 @@ mod tests {
         )
         .expect("write provenance text");
         (tempdir, workspace)
+    }
+
+    #[test]
+    fn provenance_tool_and_resource_versions_are_explicit() {
+        let (tempdir, workspace) = seeded_workspace();
+        let path = tempdir.path().join("provenance.txt");
+        let text = "The trial reported an improved outcome (Smith, 2024).";
+        fs::write(&path, text).expect("write provenance fixture");
+        let mut runtime = McpRuntime::new(workspace.root.clone());
+        let _ = runtime.handle_message(json!({
+            "jsonrpc": "2.0", "id": 1, "method": "initialize"
+        }));
+
+        for version in [None, Some("v1"), Some("v2")] {
+            let mut arguments = json!({ "path": path.display().to_string() });
+            if let Some(version) = version {
+                arguments["schema_version"] = json!(version);
+            }
+            let response = runtime
+                .handle_message(json!({
+                    "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                    "params": {
+                        "name": "provenance.analyze_claim_sources",
+                        "arguments": arguments
+                    }
+                }))
+                .expect("tool response");
+            let expected = provenance_report_json(text, version).expect("report JSON");
+            assert_eq!(response_text(&response), expected);
+
+            let mut uri = format!(
+                "sourceright://reports/claim-source-provenance?path={}",
+                percent_encode_query(&path.display().to_string())
+            );
+            if let Some(version) = version {
+                uri.push_str(&format!("&schema_version={version}"));
+            }
+            let resource = runtime
+                .handle_message(json!({
+                    "jsonrpc": "2.0", "id": 3, "method": "resources/read",
+                    "params": { "uri": uri }
+                }))
+                .expect("resource response");
+            assert_eq!(resource_text(&resource), expected);
+            let report: Value = serde_json::from_str(&expected).expect("report");
+            if version == Some("v2") {
+                assert_eq!(report["semantic_support"], "not_assessed");
+                assert_eq!(
+                    report["graph"]["links"][0]["citation_relation"],
+                    "citation_text_match"
+                );
+            } else {
+                assert!(report.get("schema_version").is_none());
+                assert_eq!(report["graph"]["links"][0]["link_type"], "citation_support");
+            }
+        }
+
+        for version in [json!("v3"), json!(2), Value::Null] {
+            let response = runtime
+                .handle_message(json!({
+                    "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                    "params": {
+                        "name": "provenance.analyze_claim_sources",
+                        "arguments": { "path": path.display().to_string(), "schema_version": version }
+                    }
+                }))
+                .expect("error response");
+            assert_eq!(response["error"]["code"], -32602);
+        }
+        let uri = format!(
+            "sourceright://reports/claim-source-provenance?path={}&schema_version=v3",
+            percent_encode_query(&path.display().to_string())
+        );
+        let response = runtime
+            .handle_message(json!({
+                "jsonrpc": "2.0", "id": 5, "method": "resources/read",
+                "params": { "uri": uri }
+            }))
+            .expect("resource error response");
+        assert_eq!(response["error"]["code"], -32602);
     }
 
     #[test]

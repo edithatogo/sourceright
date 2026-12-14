@@ -220,11 +220,19 @@ fn run(args: impl Iterator<Item = String>) -> Result<(), CliError> {
                 return Ok(());
             }
 
+            let v2 = args.front().is_some_and(|arg| arg == "--v2");
+            if v2 {
+                args.pop_front();
+            }
             let path = required_arg("provenance", args.pop_front(), "text path")?;
             reject_extra_args("provenance", &args)?;
             let text = fs::read_to_string(path).map_err(|error| error.to_string())?;
-            let report = sourceright::analyze_claim_source_provenance(&text);
-            println!("{}", serde_json::to_string(&report)?);
+            let report_json = if v2 {
+                serde_json::to_string(&sourceright::analyze_claim_source_provenance_v2(&text))?
+            } else {
+                serde_json::to_string(&sourceright::analyze_claim_source_provenance(&text))?
+            };
+            println!("{report_json}");
         }
         Some("policy") => {
             if maybe_print_command_help("policy", &mut args, POLICY_HELP)? {
@@ -1356,13 +1364,16 @@ Output:
 
 const PROVENANCE_HELP: &str = "sourceright provenance
 
-Build a claim/source provenance graph from document text.
+Build a citation-linkage graph from document text; semantic support is not assessed.
 
 Usage:
-  sourceright provenance <document-text.txt>
+  sourceright provenance [--v2] <document-text.txt>
 
 Output:
-  Prints compact JSON with claims, detected citation source nodes, links, and provenance issues.";
+  Default: preserves the legacy v1 JSON shape. Its citation_support and unsupported_claim
+  labels mean detected linkage and missing linkage, not semantic judgments.
+  --v2: emits sourceright.provenance_report.v2 with citation_text_match or line_proximity
+  links and explicit not_assessed semantic support.";
 
 const POLICY_HELP: &str = "sourceright policy
 

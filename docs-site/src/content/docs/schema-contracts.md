@@ -29,8 +29,12 @@ workflow artifacts.
   packet index for packet paths, local validation, blockers, and approval gates.
 - `sourceright.legal-citation-report.schema.json`: legal citation reports that
   stay separate from CSL JSON.
-- `sourceright.provenance-report.schema.json`: claim/source provenance graphs
-  that describe linkage without claim-truth scoring.
+- `sourceright.provenance-report.schema.json`: legacy v1 linkage graphs.
+  `citation_support` and `unsupported_claim` describe detected/missing linkage,
+  not assessed semantic support.
+- `sourceright.provenance-report.v2.schema.json`: opt-in
+  `sourceright.provenance_report.v2` with citation text matches, line proximity
+  and explicit `not_assessed` semantic support.
 - `sourceright.export-manifest.schema.json`: export artifact inventories.
 - `sourceright.sync-manifest.schema.json`: planned citation-manager sync
   manifests.
