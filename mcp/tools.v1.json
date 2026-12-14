@@ -87,7 +87,10 @@
       "input": {
         "path": "document-text.txt"
       },
-      "output_contract": "sourceright.provenance_report"
+      "output_contract": "sourceright.provenance_report",
+      "optional_input": { "schema_version": ["v1", "v2"] },
+      "opt_in_output_contract": "sourceright.provenance_report.v2",
+      "boundary": "Default v1 support/unsupported labels describe linkage only. V2 distinguishes citation text matches from line proximity and reports semantic_support=not_assessed."
     },
     {
       "name": "references.policy",

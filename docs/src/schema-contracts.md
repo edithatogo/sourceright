@@ -27,8 +27,12 @@ models change.
   packet index for packet paths, local validation, blockers, and approval gates.
 - `sourceright.legal-citation-report.schema.json`: legal citation reports that
   stay separate from CSL JSON.
-- `sourceright.provenance-report.schema.json`: claim/source provenance graphs
-  that describe linkage without claim-truth scoring.
+- `sourceright.provenance-report.schema.json`: legacy v1 linkage graphs.
+  `citation_support` and `unsupported_claim` describe detected/missing linkage,
+  not assessed semantic support.
+- `sourceright.provenance-report.v2.schema.json`: opt-in
+  `sourceright.provenance_report.v2` with citation text matches, line proximity
+  and explicit `not_assessed` semantic support.
 - `sourceright.export-manifest.schema.json`: export artifact inventories. The
   exported YAML/XML files themselves continue to use `sourceright.export.v1`.
 - `sourceright.sync-manifest.schema.json`: planned citation-manager sync
@@ -72,10 +76,12 @@ Schema versions match current Rust constants where those constants exist:
 - `sourceright.export.v1`
 - `sourceright.citation_sync.v1`
 - `sourceright.policy_report.v1`
+- `sourceright.provenance_report.v2`
 
-The legal citation and provenance reports currently do not emit a top-level
-`schema_version`, so their schemas describe the live output shape without
-requiring one.
+The legal citation report and legacy v1 provenance report do not emit a
+top-level `schema_version`. Their existing schemas preserve that shape.
+Provenance v2 has a separate schema and requires explicit CLI/MCP opt-in;
+the default v1 output remains unchanged.
 
 The sample files under `examples/workspace/.sourceright/` are intentionally
 small and deterministic. They are suitable for documentation, local CLI

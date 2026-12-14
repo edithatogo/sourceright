@@ -914,6 +914,22 @@
         "Do not imply autonomous support publication.",
         "Do not bypass human approval for new platform claims."
       ]
+    },
+    "110-scoped-evidence-consumers": {
+      "category": "provenance",
+      "evidence_level": "fixture-backed",
+      "allowed_claims": [
+        "The bounded provenance v2 candidate distinguishes citation text matches and line proximity from explicit not_assessed semantic support, preserving legacy v1 defaults.",
+        "Local Rust 1.94.1 locked tests passed: 392 passed, zero failed and one existing ignored test, including version compatibility, proximity, missing/repeated citations, CLI/MCP negotiation and downstream shared-parser policy.",
+        "Actual CLI v1/v2 JSON validates against the respective schemas and all three checked-in MCP server cards match runtime output. Local format, Clippy, locked check and cargo-deny advisories/bans/sources also passed.",
+        "Numeric grammar is reused from exact CiteWeft revision e9e85feee92ea12319e0c17d99b70129fa18dcbe through a Cargo-generated lock, with explicit consumer bounds/dash policy and unchanged source-span scanning.",
+        "Track 110 records a planned provenance-aware rule graph, invalidation and completeness/conflict findings; Lemmalog and Kolibrie remain source-inspected candidates, not runtime dependencies."
+      ],
+      "blockers": [
+        "Exact receiving-head CI and final review remain required; local fixture evidence does not establish production readiness.",
+        "Source revisions, exact byte-span and permitted evidence-view bindings plus attributed semantic observations remain future Track 110 work.",
+        "PR #162 separately owns shared public-provider planning. Reconcile the related dependency PRs only after a receiving merge."
+      ]
     }
   }
 }

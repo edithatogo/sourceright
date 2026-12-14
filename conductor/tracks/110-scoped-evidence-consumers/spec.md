@@ -4,8 +4,8 @@
 
 Allow a consumer to bind a provenance result to its exact permitted evidence
 view while distinguishing source identity, citation linkage, exact-span fidelity
-and optional semantic-support observations. This is a planned extension, not a
-runtime API or an implemented semantic verifier.
+and optional semantic-support observations. Full evidence-view binding remains
+planned. The bounded linkage-contract candidate below is not a semantic verifier.
 
 ## User outcome
 
@@ -44,8 +44,24 @@ provide independent truth. StandardFlow PR #105 remains a separate integration.
 
 ## Data contracts
 
-These are design requirements; implementation must choose additive versioned
-schema fields and prove compatibility before exposing an API.
+These wider binding/observation records remain design requirements. The current
+candidate exposes only an opt-in linkage v2 contract with compatibility tests;
+ordinary CI still needs to qualify its exact revision.
+
+### Bounded linkage v2 candidate
+
+`sourceright.provenance_report.v2` distinguishes `citation_text_match` from
+`line_proximity`, with `semantic_support: not_assessed` on every link and the
+whole report. Citations are matched only on their detected line. Claim extraction
+retains its existing period/line heuristic and coarse spans; neither relation
+asserts exact attachment, bibliography identity or source-content support.
+
+The existing Rust entry point, JSON v1 shape and CLI/MCP defaults are preserved.
+Legacy `citation_support` and `unsupported_claim` labels mean detected and
+missing linkage only. V2 is selected explicitly by the new Rust entry point,
+CLI `--v2`, or MCP `schema_version: v2`. Unknown MCP versions fail explicitly.
+This candidate does not import semantic observations or implement any of the
+source/view bindings in the following table.
 
 | Record | Required distinctions |
 | --- | --- |
@@ -86,3 +102,4 @@ primitives. Reuse maintained hashing, serialization and schema tooling after
 existing contract tests pass; do not copy consumer inference code into this crate.
 Confirm owned runtime paths before implementation and review shared schemas
 serially. See the [plan](plan.md) and [test matrix](test-matrix.md).
+

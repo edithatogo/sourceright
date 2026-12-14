@@ -2,6 +2,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::reconcile::{CitationOccurrence, extract_citation_occurrences};
 
+pub const PROVENANCE_REPORT_V2_SCHEMA_VERSION: &str = "sourceright.provenance_report.v2";
+
+/// Legacy linkage report. Its support/unsupported labels describe citation
+/// detection only; they do not represent an assessment of semantic support.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ProvenanceReport {
     pub graph: EvidenceGraph,
@@ -65,6 +69,7 @@ pub struct ClaimSourceLink {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ClaimSourceLinkType {
+    /// Legacy citation-text or same-line linkage, not assessed semantic support.
     CitationSupport,
     QuoteSupport,
     NeedsReview,
@@ -80,6 +85,7 @@ pub struct ProvenanceIssue {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ProvenanceIssueType {
+    /// Legacy label for a claim with no detected citation link.
     UnsupportedClaim,
     QuoteWithoutCitation,
     WeakSourceLink,
@@ -92,6 +98,136 @@ impl ProvenanceIssueType {
             Self::QuoteWithoutCitation => "quote_without_citation",
             Self::WeakSourceLink => "weak_source_link",
         }
+    }
+}
+
+/// Opt-in linkage contract that keeps unassessed semantics explicit.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProvenanceReportV2 {
+    pub schema_version: String,
+    pub semantic_support: SemanticSupportStatus,
+    pub graph: EvidenceGraphV2,
+    pub issues: Vec<ProvenanceIssueV2>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EvidenceGraphV2 {
+    pub claims: Vec<ClaimNode>,
+    pub sources: Vec<SourceNode>,
+    pub links: Vec<ClaimSourceLinkV2>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClaimSourceLinkV2 {
+    pub claim_id: String,
+    pub source_id: String,
+    pub citation_relation: CitationRelation,
+    pub semantic_support: SemanticSupportStatus,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CitationRelation {
+    /// The citation surface occurs in the claim text on the same line. This is
+    /// a text match, not proof of reference identity or source-span grounding.
+    CitationTextMatch,
+    /// A citation was detected elsewhere on the same line.
+    LineProximity,
+}
+
+/// No source content is inspected by this linkage-only analyzer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SemanticSupportStatus {
+    NotAssessed,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProvenanceIssueV2 {
+    pub issue_type: ProvenanceIssueTypeV2,
+    pub claim_id: String,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProvenanceIssueTypeV2 {
+    NoDetectedCitation,
+    QuoteWithoutCitation,
+    ProximityOnly,
+}
+
+/// Analyze citation linkage without assigning supported/unsupported judgments.
+///
+/// V2 links only citations detected on the claim's line. It distinguishes a
+/// citation text match from line proximity; both remain `not_assessed`. Claims
+/// still use the existing period/line heuristic and coarse line spans. This
+/// function does not resolve a bibliography, inspect source content, or bind a
+/// permitted evidence view. The v1 entry point and serialized shape are intact.
+pub fn analyze_claim_source_provenance_v2(text: &str) -> ProvenanceReportV2 {
+    let citations = extract_citation_occurrences(text);
+    let claims = extract_claims(text);
+    let sources = source_nodes(&citations);
+    let mut links = Vec::new();
+    let mut issues = Vec::new();
+
+    for claim in &claims {
+        let mut has_link = false;
+        let mut has_text_match = false;
+        for source in &sources {
+            if claim.span.split(':').nth(1) != source.span.split(':').nth(1) {
+                continue;
+            }
+            let citation_relation = if claim.text.contains(&source.citation_text) {
+                has_text_match = true;
+                CitationRelation::CitationTextMatch
+            } else {
+                CitationRelation::LineProximity
+            };
+            has_link = true;
+            links.push(ClaimSourceLinkV2 {
+                claim_id: claim.id.clone(),
+                source_id: source.id.clone(),
+                citation_relation,
+                semantic_support: SemanticSupportStatus::NotAssessed,
+            });
+        }
+        if !has_link {
+            issues.push(ProvenanceIssueV2 {
+                issue_type: ProvenanceIssueTypeV2::NoDetectedCitation,
+                claim_id: claim.id.clone(),
+                message:
+                    "No citation detected on the claim's line; semantic support was not assessed."
+                        .to_string(),
+            });
+            if claim.text.contains('"') || claim.text.contains('\'') {
+                issues.push(ProvenanceIssueV2 {
+                    issue_type: ProvenanceIssueTypeV2::QuoteWithoutCitation,
+                    claim_id: claim.id.clone(),
+                    message:
+                        "Quoted text has no detected citation link; source wording was not checked."
+                            .to_string(),
+                });
+            }
+        } else if !has_text_match {
+            issues.push(ProvenanceIssueV2 {
+                issue_type: ProvenanceIssueTypeV2::ProximityOnly,
+                claim_id: claim.id.clone(),
+                message: "Only same-line citation proximity was detected; review the attachment."
+                    .to_string(),
+            });
+        }
+    }
+
+    ProvenanceReportV2 {
+        schema_version: PROVENANCE_REPORT_V2_SCHEMA_VERSION.to_string(),
+        semantic_support: SemanticSupportStatus::NotAssessed,
+        graph: EvidenceGraphV2 {
+            claims,
+            sources,
+            links,
+        },
+        issues,
     }
 }
 
@@ -114,15 +250,7 @@ pub fn analyze_claim_source_provenance(text: &str) -> ProvenanceReport {
 pub fn build_evidence_graph(text: &str) -> EvidenceGraph {
     let citations = extract_citation_occurrences(text);
     let claims = extract_claims(text);
-    let sources = citations
-        .iter()
-        .enumerate()
-        .map(|(index, citation)| SourceNode {
-            id: format!("source-{:04}", index + 1),
-            citation_text: citation.text.clone(),
-            span: citation.span.clone(),
-        })
-        .collect::<Vec<_>>();
+    let sources = source_nodes(&citations);
     let links = link_claims_to_sources(&claims, &citations, &sources);
 
     EvidenceGraph {
@@ -130,6 +258,18 @@ pub fn build_evidence_graph(text: &str) -> EvidenceGraph {
         sources,
         links,
     }
+}
+
+fn source_nodes(citations: &[CitationOccurrence]) -> Vec<SourceNode> {
+    citations
+        .iter()
+        .enumerate()
+        .map(|(index, citation)| SourceNode {
+            id: format!("source-{:04}", index + 1),
+            citation_text: citation.text.clone(),
+            span: citation.span.clone(),
+        })
+        .collect()
 }
 
 fn extract_claims(text: &str) -> Vec<ClaimNode> {

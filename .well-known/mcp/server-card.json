@@ -66,7 +66,7 @@
       "uri": "sourceright://reports/legal-citations"
     },
     {
-      "description": "Claim/source provenance report derived from a local text input.",
+      "description": "Citation linkage from local text, not semantic support. Query schema_version=v2 for explicit not_assessed results; the default preserves v1.",
       "mimeType": "application/json",
       "name": "claim-source-provenance",
       "title": "Claim/source provenance report",
@@ -256,11 +256,19 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "Build a claim/source provenance report from document text.",
+      "description": "Detect citation linkage without assessing semantic support. V1 preserves legacy labels; opt into v2 for explicit not_assessed support and proximity distinctions.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "path": {
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "v1",
+            "enum": [
+              "v1",
+              "v2"
+            ],
             "type": "string"
           }
         },
