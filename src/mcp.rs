@@ -8,9 +8,8 @@ use serde_json::{Map, Value, json};
 
 use sourceright::{
     ExportFormat, JournalPlatform, SourcerightPolicy, SourcerightWorkspace,
-    analyze_claim_source_provenance, analyze_claim_source_provenance_v2,
-    analyze_legal_citations, discover_plugins, evaluate_policy, parse_csl_json,
-    read_manuscript_text,
+    analyze_claim_source_provenance, analyze_claim_source_provenance_v2, analyze_legal_citations,
+    discover_plugins, evaluate_policy, parse_csl_json, read_manuscript_text,
 };
 
 const SERVER_NAME: &str = "sourceright";
@@ -751,10 +750,8 @@ impl McpRuntime {
                 })?;
                 let text = fs::read_to_string(path)
                     .map_err(|error| RpcError::new(-32603, error.to_string(), None))?;
-                let report_json = provenance_report_json(
-                    &text,
-                    query.get("schema_version").map(String::as_str),
-                )?;
+                let report_json =
+                    provenance_report_json(&text, query.get("schema_version").map(String::as_str))?;
                 Ok(json!({
                     "contents": [{
                         "uri": uri,
@@ -1378,8 +1375,12 @@ fn workspace_from_query(
 
 fn provenance_report_json(text: &str, version: Option<&str>) -> Result<String, RpcError> {
     match version.unwrap_or("v1") {
-        "v1" => Ok(serde_json::to_string(&analyze_claim_source_provenance(text))?),
-        "v2" => Ok(serde_json::to_string(&analyze_claim_source_provenance_v2(text))?),
+        "v1" => Ok(serde_json::to_string(&analyze_claim_source_provenance(
+            text,
+        ))?),
+        "v2" => Ok(serde_json::to_string(&analyze_claim_source_provenance_v2(
+            text,
+        ))?),
         _ => Err(RpcError::new(
             -32602,
             "schema_version must be v1 or v2",

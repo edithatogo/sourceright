@@ -7,8 +7,7 @@ use sourceright::{
     analyze_claim_source_provenance_v2,
 };
 
-const TEXT: &str =
-    "The first claim has no citation. Another claim has a citation (Smith, 2024).";
+const TEXT: &str = "The first claim has no citation. Another claim has a citation (Smith, 2024).";
 
 #[test]
 fn legacy_shape_and_labels_remain_unchanged() {
@@ -48,11 +47,18 @@ fn v2_keeps_text_match_proximity_and_semantic_support_separate() {
         report.graph.links[1].citation_relation,
         CitationRelation::CitationTextMatch
     );
-    assert!(report.graph.links.iter().all(|link| {
-        link.semantic_support == SemanticSupportStatus::NotAssessed
-    }));
+    assert!(
+        report
+            .graph
+            .links
+            .iter()
+            .all(|link| { link.semantic_support == SemanticSupportStatus::NotAssessed })
+    );
     assert_eq!(report.issues.len(), 1);
-    assert_eq!(report.issues[0].issue_type, ProvenanceIssueTypeV2::ProximityOnly);
+    assert_eq!(
+        report.issues[0].issue_type,
+        ProvenanceIssueTypeV2::ProximityOnly
+    );
     assert_eq!(report.issues[0].claim_id, "claim-0001");
 
     let value = serde_json::to_value(&report).unwrap();
@@ -70,8 +76,14 @@ fn v2_missing_or_repeated_citations_do_not_establish_support() {
     let absent = analyze_claim_source_provenance_v2("A quoted 'claim' requires careful review.");
     assert!(absent.graph.links.is_empty());
     assert_eq!(absent.semantic_support, SemanticSupportStatus::NotAssessed);
-    assert_eq!(absent.issues[0].issue_type, ProvenanceIssueTypeV2::NoDetectedCitation);
-    assert_eq!(absent.issues[1].issue_type, ProvenanceIssueTypeV2::QuoteWithoutCitation);
+    assert_eq!(
+        absent.issues[0].issue_type,
+        ProvenanceIssueTypeV2::NoDetectedCitation
+    );
+    assert_eq!(
+        absent.issues[1].issue_type,
+        ProvenanceIssueTypeV2::QuoteWithoutCitation
+    );
 
     let repeated = analyze_claim_source_provenance_v2(
         "The first sentence cites (Smith, 2024).\nThe second sentence cites (Smith, 2024).",
@@ -97,7 +109,11 @@ fn cli_defaults_to_v1_and_requires_explicit_v2_opt_in() {
             command.arg("--v2");
         }
         let output = command.arg(&path).output().unwrap();
-        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
         let actual: Value = serde_json::from_slice(&output.stdout).unwrap();
         let expected = if v2 {
             serde_json::to_value(analyze_claim_source_provenance_v2(TEXT)).unwrap()

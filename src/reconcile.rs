@@ -474,35 +474,10 @@ fn parse_numeric_group(value: &str) -> Result<Vec<usize>, ()> {
     if value.is_empty() || value.len() > 4096 {
         return Err(());
     }
-    let mut result = Vec::new();
-    for part in value.split(',') {
-        let parts = part.trim().split(['-', '–', '—']).collect::<Vec<_>>();
-        if parts.is_empty() || parts.len() > 2 {
-            return Err(());
-        }
-        let number = |s: &str| -> Result<usize, ()> {
-            let s = s.trim();
-            if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) {
-                return Err(());
-            }
-            let n = s.parse::<usize>().map_err(|_| ())?;
-            if n == 0 {
-                return Err(());
-            }
-            Ok(n)
-        };
-        let start = number(parts[0])?;
-        let end = if parts.len() == 2 {
-            number(parts[1])?
-        } else {
-            start
-        };
-        if end < start || end - start >= 1000 || result.len() + (end - start) + 1 > 1000 {
-            return Err(());
-        }
-        result.extend(start..=end);
-    }
-    Ok(result)
+    // Sourceright deliberately admits 1,000 members and em dashes; CiteWeft's
+    // reference model uses 256 members without em dashes. Keep adapter policy
+    // explicit while sharing the integer/range grammar and overflow checks.
+    ::citeweft::numeric_callout::parse_numeric_group(value, 1000, true).ok_or(())
 }
 
 fn numeric_group_diagnostics(text: &str) -> Vec<CitationReconciliationIssue> {
@@ -1015,6 +990,44 @@ mod tests {
                 .iter()
                 .all(|x| x.text == "[1, 2–4]" && x.span == "line:1:4-13")
         );
+    }
+
+    #[test]
+    fn shared_numeric_parser_preserves_consumer_bounds() {
+        assert_eq!(parse_numeric_group("1—1000").unwrap().len(), 1000);
+        assert!(parse_numeric_group("1—1001").is_err());
+        assert_eq!(parse_numeric_group("1-999,1").unwrap().len(), 1000);
+        assert!(parse_numeric_group("1-1000,1").is_err());
+        assert_eq!(
+            parse_numeric_group(&format!("1{}", " ".repeat(4095))),
+            Ok(vec![1])
+        );
+        assert!(parse_numeric_group(&format!("1{}", " ".repeat(4096))).is_err());
+    }
+
+    #[test]
+    fn shared_numeric_parser_keeps_dash_surfaces_and_unicode_crlf_spans() {
+        for (dash, span) in [
+            ('-', "line:2:4-10"),
+            ('–', "line:2:4-12"),
+            ('—', "line:2:4-12"),
+        ] {
+            let surface = format!("[1{dash}3,1]");
+            let text = format!("Māori 🧬\r\né {surface}");
+            let found = extract_citation_occurrences(&text);
+            assert_eq!(
+                found
+                    .iter()
+                    .map(|entry| entry.key.as_str())
+                    .collect::<Vec<_>>(),
+                ["1", "2", "3", "1"]
+            );
+            assert!(
+                found
+                    .iter()
+                    .all(|entry| entry.text == surface && entry.span == span)
+            );
+        }
     }
 
     #[test]

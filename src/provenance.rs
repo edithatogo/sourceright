@@ -196,15 +196,17 @@ pub fn analyze_claim_source_provenance_v2(text: &str) -> ProvenanceReportV2 {
             issues.push(ProvenanceIssueV2 {
                 issue_type: ProvenanceIssueTypeV2::NoDetectedCitation,
                 claim_id: claim.id.clone(),
-                message: "No citation detected on the claim's line; semantic support was not assessed."
-                    .to_string(),
+                message:
+                    "No citation detected on the claim's line; semantic support was not assessed."
+                        .to_string(),
             });
             if claim.text.contains('"') || claim.text.contains('\'') {
                 issues.push(ProvenanceIssueV2 {
                     issue_type: ProvenanceIssueTypeV2::QuoteWithoutCitation,
                     claim_id: claim.id.clone(),
-                    message: "Quoted text has no detected citation link; source wording was not checked."
-                        .to_string(),
+                    message:
+                        "Quoted text has no detected citation link; source wording was not checked."
+                            .to_string(),
                 });
             }
         } else if !has_text_match {

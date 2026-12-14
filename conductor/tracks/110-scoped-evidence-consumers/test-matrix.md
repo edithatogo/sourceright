@@ -25,8 +25,14 @@ repeated citation surfaces on different lines, empty input, rejection of an
 invented semantic verdict, and CLI default/opt-in/unknown-version behavior.
 `src/mcp.rs::tests::provenance_tool_and_resource_versions_are_explicit` covers
 default and explicit versions for both the tool and resource plus invalid
-versions and non-string tool input. These tests await ordinary CI; they do not
-prove source/span binding or semantic inference.
+versions and non-string tool input. Local Rust 1.94.1 ran these tests successfully as part of 392 passing tests
+with zero failures and one existing ignored test. Exact-head ordinary CI remains
+required. These checks do not prove source/span binding or semantic inference.
+
+The shared numeric parser receiving tests in `src/reconcile.rs` preserve the
+1,000-member and 4,096-byte bounds, accepted hyphen/en-dash/em-dash surfaces,
+repeated members, and Unicode/CRLF span coordinates. Existing malformed-group
+and numeric-order tests also passed after exact producer-pin consumption.
 
 ## Planning inspection
 

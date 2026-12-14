@@ -25,8 +25,15 @@
     "docs/src/claim-provenance-roadmap.md",
     "docs-site/src/content/docs/claim-provenance-roadmap.md",
     "docs/src/schema-contracts.md",
-    "docs-site/src/content/docs/schema-contracts.md"
+    "docs-site/src/content/docs/schema-contracts.md",
+    "mcp/server-card.json",
+    ".well-known/mcp/server-card.json",
+    "docs-site/src/data/mcp-server-card.json",
+    "Cargo.toml",
+    "Cargo.lock",
+    "src/reconcile.rs",
+    "conductor/evidence-ledger.json"
   ],
-  "evidence_level": "scaffolded",
+  "evidence_level": "fixture-backed",
   "coordinator": "https://github.com/edithatogo/rcagent/pull/117"
 }
