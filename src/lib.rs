@@ -33,6 +33,7 @@ pub mod live_providers;
 pub mod plugins;
 pub mod policy;
 pub mod provenance;
+pub mod provenance_revisions;
 pub mod providers;
 pub mod reconcile;
 pub use ::citeweft::reference_model;

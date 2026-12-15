@@ -151,3 +151,19 @@ declared claim. A rule proof establishes consequences of recorded premises;
 it does not establish that a source is true or that a citation entails a claim.
 These candidates are source-inspected, not installed or consumer-qualified.
 
+## Source revision observation slice — 14 December 2026
+
+Current receiving baseline is Sourceright PR #170 at
+`50116ffbdcb3e4f6ee461714932176afc2be62f1`; the earlier dated candidate receipts
+above are historical. Implement the bounded snapshot operation in
+[Codev spec 3](../../../codev/specs/3-source-revision-observations.md), with its
+[plan](../../../codev/plans/3-source-revision-observations.md) and
+[review](../../../codev/reviews/3-source-revision-observations.md).
+
+Use full recomputation over current source bytes and retained external
+observations, with complete deterministic explanation IDs. The independently
+qualified Lemmalog experiment in repository-standards found stale provenance in
+four of twelve fixtures; its default incremental profile remains rejected as
+an authority. No inference engine is added here. The broader Track 110 consumer
+authorization, assessor qualification and deployment requirements stay open.
+

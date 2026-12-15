@@ -42,3 +42,36 @@ and `src/provenance.rs`. Track 110 was unused at that revision. No active open P
 covered this consumer scope; the StandardFlow and registry PRs remain separate.
 This inspection supplies planning context, not execution of the scenarios above.
 
+## Source revision observation checks — 14 December 2026
+
+`tests/provenance_revisions_contract.rs` exercises the bounded snapshot API and
+actual CLI/MCP callers. Its fifteen tests passed locally on Rust 1.94.1; the
+existing four v1/v2 contract tests also passed unchanged. Full checks and final
+review are recorded in [Codev review 3](../../../codev/reviews/3-source-revision-observations.md).
+
+| Scenario | Required result |
+| --- | --- |
+| One of two sources withdrawn, then last withdrawn | Preserve the independent alternative, then no current supporting assessment; never derive a negative fact. Retain both records/reasons. |
+| Observation requires A and B, another requires A | Withdrawing B invalidates the conjunction only. |
+| Same source ID, changed bytes | Invalidate the old digest; a new explicit assessment may refer to the replacement while the old record remains stale. |
+| Late alternative assessment / previously missing source added | Recompute complete explanation IDs even if support presence is unchanged. A source with no assessment adds none. |
+| Manuscript/claim or view/policy changed | Old observation cannot qualify on the basis of its ordinal claim ID. |
+| Opposed assessments / unavailable assessor | Preserve current opposition for review; a different view or unavailable execution cannot satisfy the conflict condition. |
+| UTF-8/CRLF, reversed/empty/overflowing span, disallowed span | Exact byte boundaries only; fail closed without a panic or source-content error excerpt. |
+| Duplicate conflicting IDs, invalid digest/schema/allowlist, extraction/size/comparison bounds | Explicit errors; no last-write-wins or permissive fallback. |
+| No evidence / not assessed / insufficient evidence | Keep the states separate from support and contradiction. |
+| CLI and MCP / unchanged v1/v2 | Same snapshot outcome through actual callers; explicit new-version selection is required. |
+
+The synthetic operational example is `examples/provenance-revisions/`.
+Its source A is withdrawn and B remains current. Input and actual CLI output
+validate against the new JSON schemas, which reuse the existing v2 linkage
+schema. These checks establish fixture-level currency behavior only. They do
+not authenticate assessors, qualify entailment, authorize a source view, prove
+complete source retrieval or establish consumer deployment.
+
+
+Two shared-extractor unit tests additionally check whole-group refusal before
+emission, cumulative count/surface budgets, numeric/parenthetical parity and
+intermediate style accounting before identifier filtering. The revision-mode
+LaTeX test uses approximately 2 KiB of input with no claims; it does not execute
+a large allocation case.
