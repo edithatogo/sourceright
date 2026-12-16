@@ -18,6 +18,8 @@ repos:
     rev: 3.0.0
     hooks:
       - id: shellcheck
+        # Bundled planning packs are reference material, not maintained scripts.
+        exclude: ^\.codex-plan/
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
