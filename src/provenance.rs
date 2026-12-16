@@ -167,7 +167,14 @@ pub enum ProvenanceIssueTypeV2 {
 pub fn analyze_claim_source_provenance_v2(text: &str) -> ProvenanceReportV2 {
     let citations = extract_citation_occurrences(text);
     let claims = extract_claims(text);
-    let sources = source_nodes(&citations);
+    provenance_v2_from_parts(claims, &citations)
+}
+
+pub(crate) fn provenance_v2_from_parts(
+    claims: Vec<ClaimNode>,
+    citations: &[CitationOccurrence],
+) -> ProvenanceReportV2 {
+    let sources = source_nodes(citations);
     let mut links = Vec::new();
     let mut issues = Vec::new();
 
@@ -272,7 +279,7 @@ fn source_nodes(citations: &[CitationOccurrence]) -> Vec<SourceNode> {
         .collect()
 }
 
-fn extract_claims(text: &str) -> Vec<ClaimNode> {
+pub(crate) fn extract_claims(text: &str) -> Vec<ClaimNode> {
     let mut claims = Vec::new();
     for (line_index, line) in text.lines().enumerate() {
         for sentence in line.split_terminator('.') {

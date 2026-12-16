@@ -88,9 +88,17 @@
         "path": "document-text.txt"
       },
       "output_contract": "sourceright.provenance_report",
-      "optional_input": { "schema_version": ["v1", "v2"] },
+      "optional_input": {
+        "schema_version": [
+          "v1",
+          "v2",
+          "revisions-v1"
+        ],
+        "revision_input_path": "snapshot.json (required with revisions-v1)"
+      },
       "opt_in_output_contract": "sourceright.provenance_report.v2",
-      "boundary": "Default v1 support/unsupported labels describe linkage only. V2 distinguishes citation text matches from line proximity and reports semantic_support=not_assessed."
+      "boundary": "Default v1 labels describe linkage only. V2 distinguishes citation text matches from line proximity and reports semantic_support=not_assessed. Explicit revisions-v1 checks local source/claim currency for externally attributed observations; it does not authenticate an assessor, assess entailment or authorize a view.",
+      "revision_output_contract": "sourceright.provenance_revision_report.v1"
     },
     {
       "name": "references.policy",
