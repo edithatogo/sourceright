@@ -4,8 +4,8 @@
 
 Allow a consumer to bind a provenance result to its exact permitted evidence
 view while distinguishing source identity, citation linkage, exact-span fidelity
-and optional semantic-support observations. This is a planned extension, not a
-runtime API or an implemented semantic verifier.
+and optional semantic-support observations. Full evidence-view binding remains
+planned. The bounded linkage-contract candidate below is not a semantic verifier.
 
 ## User outcome
 
@@ -44,8 +44,25 @@ provide independent truth. StandardFlow PR #105 remains a separate integration.
 
 ## Data contracts
 
-These are design requirements; implementation must choose additive versioned
-schema fields and prove compatibility before exposing an API.
+The wider binding/observation requirements below include consumer-owned policy
+and admission work. The received opt-in linkage v2 contract is the baseline.
+The source-revision operation at the end of this spec implements a bounded
+local currency check, with ordinary CI still required for that new revision.
+
+### Received linkage v2 baseline
+
+`sourceright.provenance_report.v2` distinguishes `citation_text_match` from
+`line_proximity`, with `semantic_support: not_assessed` on every link and the
+whole report. Citations are matched only on their detected line. Claim extraction
+retains its existing period/line heuristic and coarse spans; neither relation
+asserts exact attachment, bibliography identity or source-content support.
+
+The existing Rust entry point, JSON v1 shape and CLI/MCP defaults are preserved.
+Legacy `citation_support` and `unsupported_claim` labels mean detected and
+missing linkage only. V2 is selected explicitly by the new Rust entry point,
+CLI `--v2`, or MCP `schema_version: v2`. Unknown MCP versions fail explicitly.
+V2 does not import semantic observations or implement any of the
+source/view bindings in the following table.
 
 | Record | Required distinctions |
 | --- | --- |
@@ -86,3 +103,22 @@ primitives. Reuse maintained hashing, serialization and schema tooling after
 existing contract tests pass; do not copy consumer inference code into this crate.
 Confirm owned runtime paths before implementation and review shared schemas
 serially. See the [plan](plan.md) and [test matrix](test-matrix.md).
+
+## Bounded source-revision operation
+
+The next additive slice is specified in
+[Codev spec 3](../../../codev/specs/3-source-revision-observations.md).
+It checks exact local source bytes, source/claim revision currency and declared
+allowed UTF-8 spans for externally supplied observations. The existing CLI and
+MCP tool select its separate input/report contracts explicitly; v1/v2 defaults
+and wire shapes stay unchanged. Full snapshot recomputation retains all current
+alternative observations and explicit stale-record reasons, even when the
+presence of support did not change. A conflict flag preserves opposed current
+observations for review, without resolving which assessor is correct.
+
+This is a declared-membership/currency adapter, not a consumer authorization
+system, semantic assessor, durable event log or inference backend. The caller
+owns source identity, immutable view/policy references, assessor authenticity and
+retention of historical snapshots. Exact digest matches do not grant authority.
+The broader source-view and downstream admission requirements above remain open.
+

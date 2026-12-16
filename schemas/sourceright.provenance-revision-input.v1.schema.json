@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edithatogo.github.io/sourceright/schemas/sourceright.provenance-revision-input.v1.schema.json",
+  "title": "Source revision observation input v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scope",
+    "sources",
+    "observations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "sourceright.provenance_revision_input.v1"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 1024
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "maxItems": 4096
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "description": "Half-open exact UTF-8 byte offsets. Runtime also requires a nonempty, in-bounds range on UTF-8 boundaries."
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "view_id",
+        "view_revision",
+        "policy_revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "view_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "description": "Caller-declared immutable references, not credentials or verified authorization."
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "text",
+        "state",
+        "allowed_spans"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "text": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "withdrawn"
+          ]
+        },
+        "allowed_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_sha256",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "span": {
+          "$ref": "#/$defs/span"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "observation_id",
+        "manuscript_sha256",
+        "claim_id",
+        "claim_sha256",
+        "scope",
+        "assessor_id",
+        "method_revision",
+        "configuration_revision",
+        "execution",
+        "verdict",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "manuscript_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "assessor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "method_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "configuration_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "execution": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "unavailable",
+            "error"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "contradicted",
+            "insufficient_evidence",
+            "not_assessed"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "maxItems": 64
+        }
+      },
+      "description": "External assessment only; all evidence premises are required. Digests do not authenticate the assessor or establish entailment."
+    }
+  }
+}
