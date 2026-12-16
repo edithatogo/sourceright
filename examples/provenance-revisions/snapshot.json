@@ -1,0 +1,86 @@
+{
+  "schema_version": "sourceright.provenance_revision_input.v1",
+  "scope": {
+    "view_id": "synthetic-review",
+    "view_revision": "view:1",
+    "policy_revision": "policy:1"
+  },
+  "sources": [
+    {
+      "source_id": "source-a",
+      "text": "Synthetic source A.",
+      "state": "withdrawn",
+      "allowed_spans": [
+        {
+          "start": 0,
+          "end": 19
+        }
+      ]
+    },
+    {
+      "source_id": "source-b",
+      "text": "Synthetic source B.",
+      "state": "active",
+      "allowed_spans": [
+        {
+          "start": 0,
+          "end": 19
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "assessment-a",
+      "manuscript_sha256": "61d1e0c03865be62c7139a7284ae9e24683dc6c411aeed8632aef3a1ef5314db",
+      "claim_id": "claim-0001",
+      "claim_sha256": "066e1a2858840bcc221b794e8d49a7e869adae040c05d12b210ebcdd2a66ad0b",
+      "scope": {
+        "view_id": "synthetic-review",
+        "view_revision": "view:1",
+        "policy_revision": "policy:1"
+      },
+      "assessor_id": "example-external-assessor",
+      "method_revision": "method:1",
+      "configuration_revision": "config:1",
+      "execution": "completed",
+      "verdict": "supported",
+      "evidence": [
+        {
+          "source_id": "source-a",
+          "source_sha256": "292c9a4a7edbcf355000562c89d5cd2253ed965054445b665a3ea26d682bb428",
+          "span": {
+            "start": 0,
+            "end": 19
+          }
+        }
+      ]
+    },
+    {
+      "observation_id": "assessment-b",
+      "manuscript_sha256": "61d1e0c03865be62c7139a7284ae9e24683dc6c411aeed8632aef3a1ef5314db",
+      "claim_id": "claim-0001",
+      "claim_sha256": "066e1a2858840bcc221b794e8d49a7e869adae040c05d12b210ebcdd2a66ad0b",
+      "scope": {
+        "view_id": "synthetic-review",
+        "view_revision": "view:1",
+        "policy_revision": "policy:1"
+      },
+      "assessor_id": "example-external-assessor",
+      "method_revision": "method:1",
+      "configuration_revision": "config:1",
+      "execution": "completed",
+      "verdict": "supported",
+      "evidence": [
+        {
+          "source_id": "source-b",
+          "source_sha256": "a54d82180ba4e2240abc3e072a2d212931b34eb9f20c8789e931473b740f9869",
+          "span": {
+            "start": 0,
+            "end": 19
+          }
+        }
+      ]
+    }
+  ]
+}

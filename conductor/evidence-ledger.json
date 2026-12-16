@@ -914,6 +914,24 @@
         "Do not imply autonomous support publication.",
         "Do not bypass human approval for new platform claims."
       ]
+    },
+    "110-scoped-evidence-consumers": {
+      "category": "provenance",
+      "evidence_level": "fixture-backed",
+      "allowed_claims": [
+        "Received provenance v2 (PR #170, 50116ffbdcb3e4f6ee461714932176afc2be62f1) distinguishes citation text matches and line proximity from explicit not_assessed semantic support, preserving legacy v1 defaults.",
+        "Historical PR #170 local qualification: Rust 1.94.1 locked tests passed 392 tests, zero failed and one existing ignored test, including version compatibility, proximity, missing/repeated citations, CLI/MCP negotiation and downstream shared-parser policy.",
+        "Actual CLI v1/v2 JSON validates against the respective schemas and all three checked-in MCP server cards match runtime output. Local format, Clippy, locked check and cargo-deny advisories/bans/sources also passed.",
+        "Numeric grammar is reused from exact CiteWeft revision e9e85feee92ea12319e0c17d99b70129fa18dcbe through a Cargo-generated lock, with explicit consumer bounds/dash policy and unchanged source-span scanning.",
+        "The bounded source-revision snapshot operation recomputes review currency and complete explanation IDs for external observations through the existing CLI and read-only MCP tool. Fifteen synthetic Rust 1.94.1 integration tests and two shared-extractor boundary tests passed, alongside the four unchanged v1/v2 contract tests.",
+        "Source withdrawal/replacement, overlapping premises, late assessments, missing-source addition and exact claim/view/span mismatches are explicit. No semantic assessor, source authorization system, inference backend or persistent event store is activated."
+      ],
+      "blockers": [
+        "Exact-head ordinary CI and independent final review remain required for the new source-revision operation; local fixture evidence does not establish deployment readiness.",
+        "Declared revision/span matches do not authenticate assessors, prove entailment, authorize evidence access, establish complete retrieval or qualify a downstream consumer.",
+        "Track 112 / PR #162 separately owns shared public-provider planning. Broader scoped-consumer admission remains open.",
+        "The separately recorded Lemmalog default incremental profile failed source-freshness fixtures and remains rejected as an authority; no inference engine is added here."
+      ]
     }
   }
 }
