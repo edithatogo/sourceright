@@ -256,18 +256,23 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "Detect citation linkage without assessing semantic support. V1 preserves legacy labels; opt into v2 for explicit not_assessed support and proximity distinctions.",
+      "description": "Detect citation linkage without assessing semantic support. V1 preserves legacy labels; v2 distinguishes proximity. Opt into revisions-v1 with a local revision_input_path to recompute external observation currency, not truth or assessor authenticity.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "path": {
             "type": "string"
           },
+          "revision_input_path": {
+            "description": "Local sourceright.provenance_revision_input.v1 snapshot; required only with schema_version revisions-v1.",
+            "type": "string"
+          },
           "schema_version": {
             "default": "v1",
             "enum": [
               "v1",
-              "v2"
+              "v2",
+              "revisions-v1"
             ],
             "type": "string"
           }
