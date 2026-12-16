@@ -1,16 +1,47 @@
 {
   "id": "110-scoped-evidence-consumers",
-  "status": "planned",
+  "status": "in_progress",
   "priority": "medium",
-  "owners": ["Sourceright provenance", "rcagent consumer adapter"],
+  "owners": [
+    "Sourceright provenance",
+    "rcagent consumer adapter"
+  ],
   "created": "2026-11-08",
-  "updated": "2026-11-08",
+  "updated": "2026-12-14",
   "dependencies": [
     "05-verification-sidecar",
     "14-claim-source-provenance",
     "36-document-extraction-hardening"
   ],
-  "owned_paths": ["conductor/tracks/110-scoped-evidence-consumers/"],
-  "evidence_level": "planned",
+  "owned_paths": [
+    "conductor/tracks/110-scoped-evidence-consumers/",
+    "src/provenance.rs",
+    "src/lib.rs",
+    "src/main.rs",
+    "src/mcp.rs",
+    "mcp/tools.v1.json",
+    "schemas/sourceright.provenance-report.v2.schema.json",
+    "tests/provenance_v2_contract.rs",
+    "docs/src/claim-provenance-roadmap.md",
+    "docs-site/src/content/docs/claim-provenance-roadmap.md",
+    "docs/src/schema-contracts.md",
+    "docs-site/src/content/docs/schema-contracts.md",
+    "mcp/server-card.json",
+    ".well-known/mcp/server-card.json",
+    "docs-site/src/data/mcp-server-card.json",
+    "Cargo.toml",
+    "Cargo.lock",
+    "src/reconcile.rs",
+    "conductor/evidence-ledger.json",
+    "src/provenance_revisions.rs",
+    "tests/provenance_revisions_contract.rs",
+    "schemas/sourceright.provenance-revision-input.v1.schema.json",
+    "schemas/sourceright.provenance-revision-report.v1.schema.json",
+    "examples/provenance-revisions/",
+    "codev/specs/3-source-revision-observations.md",
+    "codev/plans/3-source-revision-observations.md",
+    "codev/reviews/3-source-revision-observations.md"
+  ],
+  "evidence_level": "fixture-backed",
   "coordinator": "https://github.com/edithatogo/rcagent/pull/117"
 }
