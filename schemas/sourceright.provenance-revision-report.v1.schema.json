@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edithatogo.github.io/sourceright/schemas/sourceright.provenance-revision-report.v1.schema.json",
+  "title": "Source revision observation currency report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "manuscript_sha256",
+    "scope",
+    "linkage",
+    "source_revisions",
+    "claims",
+    "observations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "sourceright.provenance_revision_report.v1"
+    },
+    "manuscript_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scope": {
+      "$ref": "sourceright.provenance-revision-input.v1.schema.json#/$defs/scope"
+    },
+    "linkage": {
+      "$ref": "sourceright.provenance-report.v2.schema.json"
+    },
+    "source_revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_revision"
+      },
+      "maxItems": 1024
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evaluation"
+      },
+      "maxItems": 4096
+    }
+  },
+  "$defs": {
+    "source_revision": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_sha256",
+        "state",
+        "allowed_spans"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "withdrawn"
+          ]
+        },
+        "allowed_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "sourceright.provenance-revision-input.v1.schema.json#/$defs/span"
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "claim_sha256",
+        "supporting_observations",
+        "contradicting_observations",
+        "insufficient_evidence_observations",
+        "has_conflicting_assessments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "claim_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "supporting_observations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "contradicting_observations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "insufficient_evidence_observations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "has_conflicting_assessments": {
+          "type": "boolean"
+        }
+      }
+    },
+    "invalidation": {
+      "type": "object",
+      "required": [
+        "code",
+        "source_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "manuscript_changed",
+            "claim_missing",
+            "claim_changed",
+            "view_changed",
+            "policy_changed",
+            "execution_not_completed",
+            "no_evidence",
+            "source_missing",
+            "source_withdrawn",
+            "source_changed",
+            "invalid_span",
+            "span_outside_view"
+          ]
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "observation",
+        "current_for_review",
+        "invalidations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "$ref": "sourceright.provenance-revision-input.v1.schema.json#/$defs/observation"
+        },
+        "current_for_review": {
+          "type": "boolean"
+        },
+        "invalidations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/invalidation"
+          }
+        }
+      },
+      "description": "Current means the declared inputs match, not that the semantic assessment is correct or authorized."
+    }
+  }
+}

@@ -53,8 +53,8 @@ rustdoc-args = ["--cfg", "docsrs"]
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
 serde-saphyr = "2.0.0"
-sha2 = "0.10.9"
-citeweft = { version = "0.1.0", git = "https://github.com/edithatogo/citeweft.git", rev = "fb48944c89c00d365745a3610225d3a0ebcb0103" }
+sha2 = "0.11.3"
+citeweft = { version = "0.1.0", git = "https://github.com/edithatogo/citeweft.git", rev = "e9e85feee92ea12319e0c17d99b70129fa18dcbe" }
 reqwest = { version = "0.12.24", default-features = false, features = ["blocking", "json", "multipart", "native-tls"] }
 toml = "0.8.19"
 thiserror = "2.0.17"
