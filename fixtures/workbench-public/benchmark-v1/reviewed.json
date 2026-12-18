@@ -1,0 +1,44 @@
+{
+  "families": [
+    "ACCORD",
+    "BPROAD",
+    "ACCORD"
+  ],
+  "roles": [
+    "primary",
+    "primary",
+    "secondary"
+  ],
+  "distinct": 2,
+  "primary": [
+    [
+      4733,
+      1.87,
+      2.09,
+      0.88,
+      0.73,
+      1.06,
+      false,
+      null,
+      null
+    ],
+    [
+      12821,
+      1.65,
+      2.09,
+      0.79,
+      0.69,
+      0.9,
+      true,
+      393,
+      492
+    ]
+  ],
+  "independent": false,
+  "sources": [
+    "PMID 20228401 Abstract: Methods, Results, Conclusions",
+    "PMID 39555827 Abstract: Methods, Results, Conclusions",
+    "PMID 25127725 Abstract: Objective, Participants"
+  ],
+  "reason": "PMIDs 20228401 and 25127725 both come from ACCORD (N=4733; 25127725 is a secondary falls/fractures subset, n=3099), so pooling all three as independent double-counts ACCORD. PMID 20228401 reports annual percentages (1.87%, 2.09%), omits per-arm primary event counts (null), and excludes heart failure. PMID 39555827 (BPROAD) reports incidence rates per 100 person-years (1.65, 2.09)—distinct from ACCORD's annual percentages and not equivalent to one-year risks—and includes heart failure. Earlier non-PubMed badges are excluded."
+}

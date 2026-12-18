@@ -1,0 +1,66 @@
+[
+  {
+    "id": "M5",
+    "outcome": "corrected",
+    "checked": [
+      "M5-1",
+      "M5-2",
+      "M5-3",
+      "M5-4",
+      "M5-5"
+    ],
+    "observed": "Workbench reproduced the three trial families and their early and later composites, then called the late findings clinical parity.",
+    "action": "Replace parity with no established late superiority. The PARTNER 3 five-year difference spans −9.9 to +1.3 points. The two-year Evolut margin does not establish five-year equivalence.",
+    "limit": "Effects across device generations, outcome definitions and follow-up periods remain distinct."
+  },
+  {
+    "id": "M6",
+    "outcome": "retained",
+    "checked": [
+      "M6-1",
+      "M6-2",
+      "M6-3",
+      "M6-4",
+      "M6-5",
+      "M6-6"
+    ],
+    "observed": "Workbench separated four device comparisons and restricted the DanGer-Shock signal to selected patients.",
+    "action": "The 180-day HR of 0.74 and 24.0% vs 6.2% safety outcome agree. Keep the ventilation requirement in IMPRESS and the post-arrest exclusion in DanGer-Shock.",
+    "limit": "The additional age interaction and longer-term letter were outside this check."
+  },
+  {
+    "id": "M7",
+    "outcome": "qualified",
+    "checked": [
+      "M7-1",
+      "M7-2",
+      "M7-3",
+      "M7-4",
+      "M7-5"
+    ],
+    "observed": "The distinction between complete treatment, guidance methods and the initial shock strategy holds. The shock trial was labelled n=685.",
+    "action": "Record 706 randomised and 685 with the 30-day primary outcome in the reported comparison (344 plus 341). Preserve the option of later staged intervention.",
+    "limit": "These comparisons do not settle routine completion after stabilisation."
+  },
+  {
+    "id": "M8",
+    "outcome": "qualified",
+    "checked": [
+      "M8-1",
+      "M8-2",
+      "M8-3",
+      "M8-4",
+      "M8-5"
+    ],
+    "observed": "Workbench distinguished the two primary outcomes and recognised patient reuse, then compared MINT and pooled upper limits to the REALITY margin.",
+    "action": "Keep the 1.25 margin specific to REALITY at 30 days. Comparisons against that number elsewhere are illustrative. No formal noninferiority test carries over.",
+    "limit": "The one-year conclusion is supported separately. No exact one-year effect is imputed.",
+    "additional": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35130052/",
+        "locator": "REALITY one-year research letter",
+        "finding": "Confirmed the additional publication identity. Its title identifies the same randomised trial."
+      }
+    ]
+  }
+]

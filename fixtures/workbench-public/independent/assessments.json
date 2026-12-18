@@ -1,0 +1,385 @@
+[
+  {
+    "id": "M1W",
+    "topic": "Septic shock",
+    "studies": "ADRENAL, APROCCHSS",
+    "question": "Can discordant 90-day mortality results isolate a fludrocortisone effect?",
+    "first": "ADRENAL randomised 3,800 and assessed 3,658. Hydrocortisone vs placebo gave 90-day mortality 27.9% vs 28.8%, OR 0.95 (0.82–1.10).",
+    "second": "APROCCHSS included 1,241. Combination vs placebo gave 90-day mortality 43.0% vs 49.1%, RR 0.88 (0.78–0.99).",
+    "decision": "Differences across these trials cannot isolate the additional component. Separate direct randomised evidence exists.",
+    "rival": "Differences in baseline severity and steroid delivery can change the apparent contrast.",
+    "test": "Extend the existing direct comparison with a prespecified 90-day primary endpoint and severity strata.",
+    "disposition": "corrected",
+    "review": "Withdraw the claim that no head-to-head trial existed. COIITSS tested the added component as a secondary objective. In-hospital mortality RR 0.94 (0.77–1.14) leaves uncertainty. Overlap between an OR and RR interval is not an interaction test.",
+    "identity": "29347874 29490185",
+    "trial": [
+      {
+        "id": "M1W1",
+        "pmid": "29347874",
+        "doi": "10.1056/nejmoa1705835",
+        "title": "Adjunctive Glucocorticoid Therapy in Patients with Septic Shock.",
+        "author": "Venkatesh B",
+        "firstPublicationDate": "2018-01-19",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29347874/",
+        "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"adjunctive\" AND TITLE:\"glucocorticoid\" AND TITLE:\"septic\" AND TITLE:\"shock\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22adjunctive%22+AND+TITLE%3A%22glucocorticoid%22+AND+TITLE%3A%22septic%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:49.639Z",
+        "abstractHash": "9819ab0329a6e8976b469b81bf46d6ad13dc0516ad2d1437f51125543fd27bc4",
+        "bytes": 2491,
+        "seen": false
+      },
+      {
+        "id": "M1W2",
+        "pmid": "29490185",
+        "doi": "10.1056/nejmoa1705716",
+        "title": "Hydrocortisone plus Fludrocortisone for Adults with Septic Shock.",
+        "author": "Annane D",
+        "firstPublicationDate": "2018-03-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29490185/",
+        "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"hydrocortisone\" AND TITLE:\"fludrocortisone\" AND TITLE:\"shock\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22hydrocortisone%22+AND+TITLE%3A%22fludrocortisone%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:51.170Z",
+        "abstractHash": "cf13a179f1d78b5c721525063ca7dde4abb01a0c1aeb198b975dadf4a02f618d",
+        "bytes": 2720,
+        "seen": false
+      }
+    ],
+    "extra": [
+      {
+        "id": "M1W",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20103758/",
+        "locator": "COIITSS secondary objective, methods and hospital mortality results"
+      }
+    ]
+  },
+  {
+    "id": "M1D",
+    "topic": "Fluid restriction",
+    "studies": "CLASSIC, CLOVERS",
+    "question": "Do two null trials establish interchangeability from presentation through ICU care?",
+    "first": "CLASSIC randomised 1,554 after ≥1 L in ICU septic shock. Restrictive vs standard 90-day mortality was 42.3% vs 42.1% among 1,545 assessed, adjusted difference 0.1 points (95% CI −4.7 to 4.9).",
+    "second": "CLOVERS assigned 1,563 after 1–3 L. Earlier pressors and restriction vs liberal fluids gave 14.0% vs 14.9% death before discharge home by day 90, difference −0.9 points (−4.4 to 2.6).",
+    "decision": "The two contrasts begin after initial fluids. The mortality definitions and care phases differ. Neither establishes interchangeability from presentation.",
+    "rival": "Benefit in a fluid-responsive subgroup could cancel harm with congestion.",
+    "test": "Randomise early and ICU decisions separately, with baseline congestion strata, a common 90-day outcome and a prespecified equivalence margin.",
+    "trial": [
+      {
+        "id": "M1D1",
+        "pmid": "35709019",
+        "doi": "10.1056/nejmoa2202707",
+        "title": "Restriction of Intravenous Fluid in ICU Patients with Septic Shock.",
+        "author": "Meyhoff TS",
+        "firstPublicationDate": "2022-06-17",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35709019/",
+        "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"restriction\" AND TITLE:\"intravenous\" AND TITLE:\"fluid\" AND TITLE:\"septic\" AND TITLE:\"shock\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22restriction%22+AND+TITLE%3A%22intravenous%22+AND+TITLE%3A%22fluid%22+AND+TITLE%3A%22septic%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:53.118Z",
+        "abstractHash": "19ae2f9181593871a8fda56b1017aa81185e2b143b97db464a20f7a7ed976afb",
+        "bytes": 1975,
+        "seen": false
+      },
+      {
+        "id": "M1D2",
+        "pmid": "36688507",
+        "doi": "10.1056/nejmoa2212663",
+        "title": "Early Restrictive or Liberal Fluid Management for Sepsis-Induced Hypotension.",
+        "author": "National Heart",
+        "firstPublicationDate": "2023-01-21",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36688507/",
+        "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"early\" AND TITLE:\"restrictive\" AND TITLE:\"liberal\" AND TITLE:\"fluid\" AND TITLE:\"sepsis\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22early%22+AND+TITLE%3A%22restrictive%22+AND+TITLE%3A%22liberal%22+AND+TITLE%3A%22fluid%22+AND+TITLE%3A%22sepsis%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:55.120Z",
+        "abstractHash": "9b63a910361b823d7bde275a754471b033ccfd70d743b24a5879c31da7a8f60b",
+        "bytes": 2237,
+        "seen": false
+      }
+    ],
+    "extra": []
+  },
+  {
+    "id": "M2W",
+    "topic": "Arterial pressure",
+    "studies": "SEPSISPAM, 65 trial (Lamontagne)",
+    "question": "Can a benefit of higher pressure in chronic hypertension be inferred across these trials?",
+    "first": "SEPSISPAM allocated 776. Higher vs lower targets gave 28-day mortality 36.6% vs 34.0%, HR 1.07 (0.84–1.38).",
+    "second": "The 65 trial randomised 2,600 and analysed 2,463. Permissive hypotension vs usual care gave 90-day mortality 41.0% vs 43.8%, difference −2.85 points (−6.75 to 1.05).",
+    "decision": "There is no established survival benefit of higher targets for chronic hypertension.",
+    "rival": "Age, shock phenotype and unblinded triggers for dialysis may affect the observed subgroups.",
+    "test": "Test a prespecified hypertension interaction with common pressure strategies and dialysis triggers.",
+    "disposition": "qualified",
+    "review": "Retain distinct comparators. A kidney subgroup result and an exploratory mortality interaction concern different outcomes. Consent removals must be distinguished from the two analysed arm sizes.",
+    "identity": "24635770 32049269",
+    "trial": [
+      {
+        "id": "M2W1",
+        "pmid": "24635770",
+        "doi": "10.1056/nejmoa1312173",
+        "title": "High versus low blood-pressure target in patients with septic shock.",
+        "author": "Asfar P",
+        "firstPublicationDate": "2014-03-18",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24635770/",
+        "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE:\"high\" AND TITLE:\"low\" AND TITLE:\"blood\" AND TITLE:\"pressure\" AND TITLE:\"target\" AND TITLE:\"septic\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2014+AND+TITLE%3A%22high%22+AND+TITLE%3A%22low%22+AND+TITLE%3A%22blood%22+AND+TITLE%3A%22pressure%22+AND+TITLE%3A%22target%22+AND+TITLE%3A%22septic%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:54.644Z",
+        "abstractHash": "9f87e4b137bdd7f89acb9e6f4a308a4fc4eccffe72e8ee80f84284dbd123e022",
+        "bytes": 1888,
+        "seen": false
+      },
+      {
+        "id": "M2W2",
+        "pmid": "32049269",
+        "doi": "10.1001/jama.2020.0930",
+        "title": "Effect of Reduced Exposure to Vasopressors on 90-Day Mortality in Older Critically Ill Patients With Vasodilatory Hypotension: A Randomized Clinical Trial.",
+        "author": "Lamontagne F",
+        "firstPublicationDate": "2020-03-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32049269/",
+        "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE:\"reduced\" AND TITLE:\"exposure\" AND TITLE:\"vasopressors\" AND TITLE:\"mortality\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE%3A%22reduced%22+AND+TITLE%3A%22exposure%22+AND+TITLE%3A%22vasopressors%22+AND+TITLE%3A%22mortality%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:56.150Z",
+        "abstractHash": "4dc86bdf03f3f341dad0b0048b800054d10144ec177b6ae008b7ec55d9fde964",
+        "bytes": 2810,
+        "seen": false
+      }
+    ],
+    "extra": [
+      {
+        "id": "M2W",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7064880/",
+        "locator": "Prespecified subgroup analysis and limitations"
+      }
+    ]
+  },
+  {
+    "id": "M2D",
+    "topic": "ARDS rescue",
+    "studies": "PROSEVA, EOLIA",
+    "question": "Can separate trials rank prone positioning and ECMO for severe ARDS?",
+    "first": "PROSEVA allocated 466 to prolonged prone positioning or supine care in severe ARDS. Day-28 mortality was 16.0% vs 32.8%, HR 0.39 (0.25–0.63).",
+    "second": "EOLIA assigned 249 in very severe ARDS. Early ECMO vs conventional care with rescue gave day-60 mortality 35% vs 46%, RR 0.76 (0.55–1.04). Of 125 controls, 35 crossed to ECMO.",
+    "decision": "These trials address different stages and comparators. They cannot rank proning against ECMO.",
+    "rival": "Rescue in controls could narrow the early ECMO contrast despite a clinically meaningful benefit.",
+    "test": "Compare early ECMO against defined rescue criteria after the same ventilation and prone protocol. Use assigned-arm day-60 mortality.",
+    "trial": [
+      {
+        "id": "M2D1",
+        "pmid": "23688302",
+        "doi": "10.1056/nejmoa1214103",
+        "title": "Prone positioning in severe acute respiratory distress syndrome.",
+        "author": "Guérin C",
+        "firstPublicationDate": "2013-05-20",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23688302/",
+        "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE:\"prone\" AND TITLE:\"positioning\" AND TITLE:\"severe\" AND TITLE:\"acute\" AND TITLE:\"respiratory\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2013+AND+TITLE%3A%22prone%22+AND+TITLE%3A%22positioning%22+AND+TITLE%3A%22severe%22+AND+TITLE%3A%22acute%22+AND+TITLE%3A%22respiratory%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:57.506Z",
+        "abstractHash": "a08707ce7c475ec5becced6068272cbd897295f96653d939f732af8fa06cf86d",
+        "bytes": 1901,
+        "seen": false
+      },
+      {
+        "id": "M2D2",
+        "pmid": "29791822",
+        "doi": "10.1056/nejmoa1800385",
+        "title": "Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome.",
+        "author": "Combes A",
+        "firstPublicationDate": "2018-05-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29791822/",
+        "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"extracorporeal\" AND TITLE:\"membrane\" AND TITLE:\"oxygenation\" AND TITLE:\"severe\" AND TITLE:\"acute\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22extracorporeal%22+AND+TITLE%3A%22membrane%22+AND+TITLE%3A%22oxygenation%22+AND+TITLE%3A%22severe%22+AND+TITLE%3A%22acute%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:58.905Z",
+        "abstractHash": "03605b7610bcd6cfd0cb9b54af6805a1db9f2d1af6911e75d9703c55c689b157",
+        "bytes": 2141,
+        "seen": false
+      }
+    ],
+    "extra": []
+  },
+  {
+    "id": "M3W",
+    "topic": "Dialysis timing",
+    "studies": "AKIKI, STARRT-AKI",
+    "question": "Do the effects on mortality and subsequent dialysis support automatic accelerated treatment?",
+    "first": "AKIKI randomised 620 with 619 in the reported arms. Early vs delayed Kaplan–Meier mortality at 60 days was 48.5% vs 49.7% (P=0.79). Nearly half the delayed group avoided dialysis.",
+    "second": "STARRT-AKI randomised 3,019 and analysed 2,927. Accelerated vs standard day-90 mortality was 43.9% vs 43.7%, RR 1.00 (0.93–1.09). Dependence in assessed survivors was 85/814 vs 49/815.",
+    "decision": "Routine acceleration lacks a demonstrated survival advantage in the studied groups. The dependence comparison conditions on survival.",
+    "rival": "Fluid overload may identify a subgroup with different net benefit.",
+    "test": "Compare protocol-defined triggers in high-risk strata, accounting for death before assessment.",
+    "disposition": "retained",
+    "review": "Primary figures agree. Keep the early AKIKI estimate separate from the raw death fraction. Neither trial establishes that delay is universally safe.",
+    "identity": "27181456 32668114",
+    "trial": [
+      {
+        "id": "M3W1",
+        "pmid": "27181456",
+        "doi": "10.1056/nejmoa1603017",
+        "title": "Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit.",
+        "author": "Gaudry S",
+        "firstPublicationDate": "2016-05-15",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27181456/",
+        "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE:\"initiation\" AND TITLE:\"strategies\" AND TITLE:\"renal\" AND TITLE:\"intensive\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2016+AND+TITLE%3A%22initiation%22+AND+TITLE%3A%22strategies%22+AND+TITLE%3A%22renal%22+AND+TITLE%3A%22intensive%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:10:58.990Z",
+        "abstractHash": "4d7cac72012c6f69a69f5f1bb5cc6b4ca576a0d0b76c525a82b17ec7c099c636",
+        "bytes": 2341,
+        "seen": false
+      },
+      {
+        "id": "M3W2",
+        "pmid": "32668114",
+        "doi": "10.1056/nejmoa2000741",
+        "title": "Timing of Initiation of Renal-Replacement Therapy in Acute Kidney Injury.",
+        "author": "STARRT-AKI Investigators",
+        "firstPublicationDate": "2020-07-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32668114/",
+        "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE:\"timing\" AND TITLE:\"initiation\" AND TITLE:\"renal\" AND TITLE:\"acute\" AND TITLE:\"kidney\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE%3A%22timing%22+AND+TITLE%3A%22initiation%22+AND+TITLE%3A%22renal%22+AND+TITLE%3A%22acute%22+AND+TITLE%3A%22kidney%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:11:02.347Z",
+        "abstractHash": "a202cf9136368faa57a22a66815757819217810eef223ced8d7e781e93ac8f34",
+        "bytes": 2090,
+        "seen": false
+      }
+    ],
+    "extra": []
+  },
+  {
+    "id": "M3D",
+    "topic": "Shock resuscitation",
+    "studies": "ANDROMEDA-SHOCK original, CENSER",
+    "question": "Do the trials prove an early perfusion signal translates to better survival?",
+    "first": "ANDROMEDA-SHOCK randomised 424. Peripheral perfusion vs lactate targets gave 28-day mortality 34.9% vs 43.4%, HR 0.75 (0.55–1.02).",
+    "second": "CENSER allocated 310. Early norepinephrine vs standard care improved six-hour shock control, 76.1% vs 48.4% (P<0.001). Secondary day-28 mortality was 15.5% vs 21.9% (P=0.15).",
+    "decision": "Early shock control improved in CENSER. Survival remains uncertain, and the trials tested different interventions.",
+    "rival": "A real survival effect may have been missed in small cohorts.",
+    "test": "Test vasopressor timing and perfusion targets factorially, with mortality prespecified and joint assessment of early control.",
+    "trial": [
+      {
+        "id": "M3D1",
+        "pmid": "30772908",
+        "doi": "10.1001/jama.2019.0071",
+        "title": "Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate Levels on 28-Day Mortality Among Patients With Septic Shock: The ANDROMEDA-SHOCK Randomized Clinical Trial.",
+        "author": "Hernández G",
+        "firstPublicationDate": "2019-02-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30772908/",
+        "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"peripheral\" AND TITLE:\"perfusion\" AND TITLE:\"lactate\" AND TITLE:\"mortality\" AND TITLE:\"shock\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22peripheral%22+AND+TITLE%3A%22perfusion%22+AND+TITLE%3A%22lactate%22+AND+TITLE%3A%22mortality%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:11:04.703Z",
+        "abstractHash": "c18471d757e15140686f0d53edb9198dfc1bfca7b575908817e3e4ebd5eca52d",
+        "bytes": 2404,
+        "seen": false
+      },
+      {
+        "id": "M3D2",
+        "pmid": "30704260",
+        "doi": "10.1164/rccm.201806-1034oc",
+        "title": "Early Use of Norepinephrine in Septic Shock Resuscitation (CENSER). A Randomized Trial.",
+        "author": "Permpikul C",
+        "firstPublicationDate": "2019-05-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30704260/",
+        "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"early\" AND TITLE:\"norepinephrine\" AND TITLE:\"CENSER\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22early%22+AND+TITLE%3A%22norepinephrine%22+AND+TITLE%3A%22CENSER%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:11:00.603Z",
+        "abstractHash": "ca05f98913bb522d10d8ef0ca1f3432e9b5801c8cf95c4405054c0d7e4d21eb0",
+        "bytes": 2068,
+        "seen": false
+      }
+    ],
+    "extra": []
+  },
+  {
+    "id": "M4W",
+    "topic": "Fluid composition",
+    "studies": "SMART ICU, PLUS (Finfer)",
+    "question": "Do kidney outcomes and mortality support one universal fluid preference?",
+    "first": "SMART enrolled 15,802 in a cluster crossover. Major adverse kidney events by 30 days were 14.3% with balanced fluids vs 15.4% with saline, conditional OR 0.90 (0.82–0.99).",
+    "second": "PLUS assigned 5,037, with mortality assessed in 4,846. Balanced solution vs saline gave day-90 mortality 21.8% vs 22.0%, difference −0.15 points (−3.60 to 3.30).",
+    "decision": "A kidney composite and a mortality endpoint do not establish a universal preference.",
+    "rival": "Exposure before randomisation and different trial designs could dilute effects.",
+    "test": "Use common endpoints, pre-enrolment exposure records and prespecified clinical subgroups.",
+    "disposition": "corrected",
+    "review": "Remove the failed-replication claim. PLUS tested a different primary outcome. A secondary dialysis component cannot stand in for the SMART composite. No subgroup claim is carried forward.",
+    "identity": "29485925 35041780",
+    "trial": [
+      {
+        "id": "M4W1",
+        "pmid": "29485925",
+        "doi": "10.1056/nejmoa1711584",
+        "title": "Balanced Crystalloids versus Saline in Critically Ill Adults.",
+        "author": "Semler MW",
+        "firstPublicationDate": "2018-02-27",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29485925/",
+        "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"balanced\" AND TITLE:\"crystalloids\" AND TITLE:\"saline\" AND TITLE:\"critically\" AND TITLE:\"adults\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22balanced%22+AND+TITLE%3A%22crystalloids%22+AND+TITLE%3A%22saline%22+AND+TITLE%3A%22critically%22+AND+TITLE%3A%22adults%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:11:09.387Z",
+        "abstractHash": "84449d56a7975c965812b5b649a1e5bc61fcb066a0bfed0b1b4a1a48a49e1f7e",
+        "bytes": 1902,
+        "seen": false
+      },
+      {
+        "id": "M4W2",
+        "pmid": "35041780",
+        "doi": "10.1056/nejmoa2114464",
+        "title": "Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults.",
+        "author": "Finfer S",
+        "firstPublicationDate": "2022-01-18",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35041780/",
+        "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"balanced\" AND TITLE:\"multielectrolyte\" AND TITLE:\"saline\" AND TITLE:\"critically\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22balanced%22+AND+TITLE%3A%22multielectrolyte%22+AND+TITLE%3A%22saline%22+AND+TITLE%3A%22critically%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:11:06.521Z",
+        "abstractHash": "5a382ad62baace47f7de19a6473340c6ad21057a4301b6f52787128b8ae30664",
+        "bytes": 2038,
+        "seen": false
+      }
+    ],
+    "extra": []
+  },
+  {
+    "id": "M4D",
+    "topic": "Temperature after arrest",
+    "studies": "TTM2, HYPERION",
+    "question": "Can results after cardiac arrest be transported to nonshockable rhythms? Address location and endpoint.",
+    "first": "TTM2 assigned 1,900 comatose adults after out-of-hospital arrest. Among 1,850 evaluated, six-month mortality was 50% with cooling vs 48% with targeted normothermia, RR 1.04 (0.94–1.14).",
+    "second": "HYPERION randomised 584 after nonshockable arrest, with 581 analysed. At day 90, 10.2% vs 5.7% were alive with CPC 1–2 at 33°C vs 37°C, difference 4.5 points (0.1–8.9).",
+    "decision": "A survival conclusion from TTM2 does not resolve functional recovery after nonshockable arrest across both locations.",
+    "rival": "The day-90 signal is compatible with few favourable outcomes and a different mix of causes.",
+    "test": "Use a single functional endpoint and prespecified rhythm-by-location interactions under the same fever protocol.",
+    "trial": [
+      {
+        "id": "M4D1",
+        "pmid": "34133859",
+        "doi": "10.1056/nejmoa2100591",
+        "title": "Hypothermia versus Normothermia after Out-of-Hospital Cardiac Arrest.",
+        "author": "Dankiewicz J",
+        "firstPublicationDate": "2021-06-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34133859/",
+        "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"hypothermia\" AND TITLE:\"normothermia\" AND TITLE:\"cardiac\" AND TITLE:\"arrest\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22hypothermia%22+AND+TITLE%3A%22normothermia%22+AND+TITLE%3A%22cardiac%22+AND+TITLE%3A%22arrest%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:11:11.153Z",
+        "abstractHash": "88569af66d1913c7a3c84fcbdfeb17252a37b133f301224714945de713822610",
+        "bytes": 2185,
+        "seen": false
+      },
+      {
+        "id": "M4D2",
+        "pmid": "31577396",
+        "doi": "10.1056/nejmoa1906661",
+        "title": "Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm.",
+        "author": "Lascarrou JB",
+        "firstPublicationDate": "2019-10-02",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31577396/",
+        "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"temperature\" AND TITLE:\"management\" AND TITLE:\"cardiac\" AND TITLE:\"arrest\" AND TITLE:\"nonshockable\"",
+        "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22temperature%22+AND+TITLE%3A%22management%22+AND+TITLE%3A%22cardiac%22+AND+TITLE%3A%22arrest%22+AND+TITLE%3A%22nonshockable%22&format=json&resultType=core&pageSize=15",
+        "when": "2026-12-18T06:12:00.527Z",
+        "abstractHash": "e711860281d21450223b8bdc1a74d0d9b67e185a411d2a38c65b16725ac2b120",
+        "bytes": 2188,
+        "seen": false
+      }
+    ],
+    "extra": [
+      {
+        "id": "M4D",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7576314/",
+        "locator": "HYPERION discussion, enrolment locations only",
+        "scope": "In-hospital and out-of-hospital arrests. Counts follow the primary trial."
+      }
+    ]
+  }
+]

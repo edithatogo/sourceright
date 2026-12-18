@@ -1,0 +1,221 @@
+[
+  {
+    "id": "M1.1",
+    "label": "EMPA-REG OUTCOME",
+    "pmid": "26378978",
+    "n": null,
+    "basis": "7020 treated only",
+    "result": "Empagliflozin pooled doses vs placebo. Three-point MACE HR 0.86 (95.02% CI 0.74–0.99). HF admission separate.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26378978/",
+    "locator": "Original abstract. Methods and results or findings.",
+    "review": "Keep randomised N blank for the original abstract. A related analysis reports 7028 assigned and 7020 treated.",
+    "additionalSources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28666775/"
+    ]
+  },
+  {
+    "id": "M1.2",
+    "label": "CANVAS Program",
+    "pmid": "28605608",
+    "n": 10142,
+    "basis": "two integrated trials",
+    "result": "Canagliflozin vs placebo. Three-point MACE 26.9 vs 31.5 per 1000 patient-years. HR 0.86 (0.75–0.97).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/28605608/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M1.3",
+    "label": "DECLARE–TIMI 58",
+    "pmid": "30415602",
+    "n": null,
+    "basis": "17160 evaluated, separate registry enrolment 17190",
+    "result": "Dapagliflozin vs placebo. MACE HR 0.93 (0.84–1.03). CV death or HF admission HR 0.83 (0.73–0.95).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/30415602/",
+    "locator": "Original abstract. Methods and results or findings.",
+    "review": "Withdraw the direct classification of 17160 as a randomised total. It is the analysed N. Registered enrolment was 17190 with 30 excluded. Workbench correctly abstained for the abstract.",
+    "additionalSources": [
+      "https://clinicaltrials.gov/study/NCT01730534",
+      "https://www.nejm.org/doi/full/10.1056/NEJMoa1812389"
+    ]
+  },
+  {
+    "id": "M1.4",
+    "label": "VERTIS CV",
+    "pmid": "32966714",
+    "n": 8246,
+    "basis": "randomised, 8238 treated",
+    "result": "Ertugliflozin vs placebo. Three-point MACE HR 0.97 (95.6% CI 0.85–1.11). Noninferiority.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/32966714/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M2.1",
+    "label": "FIDELIO-DKD",
+    "pmid": "33264825",
+    "n": 5734,
+    "basis": "randomised, 5674 analysed",
+    "result": "Finerenone vs placebo. Kidney failure, sustained eGFR decline ≥40% or renal death HR 0.82 (0.73–0.93).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33264825/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M2.2",
+    "label": "FIGARO-DKD",
+    "pmid": "34449181",
+    "n": 7437,
+    "basis": "randomised, 7352 analysed",
+    "result": "Finerenone vs placebo. CV death, nonfatal MI or stroke or HF admission HR 0.87 (0.76–0.98).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/34449181/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M2.3",
+    "label": "FIDELITY",
+    "pmid": "35023547",
+    "n": null,
+    "basis": "13026 analysed, no new allocation",
+    "result": "Finerenone vs placebo. CV HR 0.86 (0.78–0.95), kidney composite using ≥57% loss HR 0.77 (0.67–0.88). Analysed parent Ns sum exactly. The 145 excluded from 13171 require full reporting for reasons.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/35023547/",
+    "locator": "Original abstract. Methods and results or findings.",
+    "review": "No new randomisation. The pooled paper confirms prospective exclusion of 60 plus 85 participants for critical Good Clinical Practice violations. The two parent analyses total 13026.",
+    "additionalSources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8830527/"
+    ]
+  },
+  {
+    "id": "M2.4",
+    "label": "FINE-ONE",
+    "pmid": "41780000",
+    "n": 242,
+    "basis": "randomised",
+    "result": "Finerenone vs placebo in type 1 diabetes. Six-month UACR change geometric mean ratio 0.75 (0.65–0.87). Surrogate.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41780000/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M3.1",
+    "label": "CHANCE",
+    "pmid": "23803136",
+    "n": 5170,
+    "basis": "assigned",
+    "result": "Clopidogrel with aspirin first 21 days vs aspirin. Day 90 stroke HR 0.68 (0.57–0.81). Moderate or severe haemorrhage 0.3% each.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23803136/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M3.2",
+    "label": "POINT",
+    "pmid": "29766750",
+    "n": 4881,
+    "basis": "assigned by arm sum",
+    "result": "Clopidogrel plus aspirin vs aspirin over 90 days. Major ischaemic events HR 0.75 (0.59–0.95). Major haemorrhage 0.9 vs 0.4%.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29766750/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M3.3",
+    "label": "THALES",
+    "pmid": "32668111",
+    "n": 11016,
+    "basis": "randomised",
+    "result": "Ticagrelor plus aspirin vs aspirin. Day 30 stroke or death HR 0.83 (0.71–0.96). Severe bleeding 0.5 vs 0.1%.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/32668111/",
+    "locator": "Original abstract. Methods and results or findings.",
+    "review": "Workbench omitted control events. Restore 362 of 5493 (6.6%).",
+    "additionalSources": []
+  },
+  {
+    "id": "M3.4",
+    "label": "INSPIRES",
+    "pmid": "38157499",
+    "n": 6100,
+    "basis": "assigned",
+    "result": "Clopidogrel with aspirin first 21 days vs aspirin. Day 90 new stroke HR 0.79 (0.66–0.94). Moderate or severe bleeding 0.9 vs 0.4%.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38157499/",
+    "locator": "Original abstract. Methods and results or findings.",
+    "review": "Workbench omitted control events. Restore 279 of 3050 (9.2%).",
+    "additionalSources": []
+  },
+  {
+    "id": "M4.1",
+    "label": "DAWN",
+    "pmid": "29129157",
+    "n": 206,
+    "basis": "assigned",
+    "result": "Thrombectomy plus standard care vs standard care. Day 90 utility-weighted mRS adjusted difference +2.0 points (95% credible 1.1–3.0). Independence adjusted +33 points (24–44).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29129157/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M4.2",
+    "label": "DEFUSE 3",
+    "pmid": "29364767",
+    "n": 182,
+    "basis": "randomised",
+    "result": "Endovascular plus medical vs medical alone. Day 90 mRS shift OR 2.77 with P<0.001. CI absent in abstract. Independence 45 vs 17%.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29364767/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M4.3",
+    "label": "SELECT2",
+    "pmid": "36762865",
+    "n": 352,
+    "basis": "178 + 174 assigned",
+    "result": "Thrombectomy plus medical vs medical alone. Day 90 mRS shift generalised OR 1.51 (1.20–1.89).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/36762865/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M4.4",
+    "label": "ANGEL-ASPECT",
+    "pmid": "36762852",
+    "n": 456,
+    "basis": "assigned",
+    "result": "Endovascular plus medical vs medical alone. Day 90 mRS shift generalised OR 1.37 (1.11–1.69).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/36762852/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M5.1",
+    "label": "STEP 3",
+    "pmid": "33625476",
+    "n": 611,
+    "basis": "randomised",
+    "result": "Semaglutide vs placebo, both intensive behavioural therapy. Baseline to week 68 weight difference −10.3 points (−12.0 to −8.6). At least 5% loss 86.6 vs 47.6%.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33625476/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M5.2",
+    "label": "STEP 4",
+    "pmid": "33755728",
+    "n": 803,
+    "basis": "902 entered run-in, 99 did not proceed",
+    "result": "Continue semaglutide vs switch to placebo. Week 20 to 68 weight difference −14.8 points (−16.0 to −13.5).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33755728/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "id": "M5.3",
+    "label": "SURMOUNT-3",
+    "pmid": "37840095",
+    "n": 579,
+    "basis": "randomised after ≥5% lifestyle loss",
+    "result": "Tirzepatide vs placebo. Further weight change over 72 weeks −20.8 points (−23.2 to −18.5). Further ≥5% loss 87.5 vs 16.5%. Entry total absent.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/37840095/",
+    "locator": "Original abstract. Methods and results or findings.",
+    "review": "Do not express an odds ratio as a percentage. Retain the responder proportions and the continuous outcome difference.",
+    "additionalSources": []
+  },
+  {
+    "id": "M5.4",
+    "label": "SURMOUNT-4",
+    "pmid": "38078870",
+    "n": 670,
+    "basis": "783 entered run-in, 113 did not proceed",
+    "result": "Continue tirzepatide vs switch to placebo. Week 36 to 88 weight difference −19.4 points (−21.2 to −17.7).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38078870/",
+    "locator": "Original abstract. Methods and results or findings."
+  }
+]

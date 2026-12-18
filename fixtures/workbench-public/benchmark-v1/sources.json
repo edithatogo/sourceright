@@ -1,0 +1,20 @@
+[
+  {
+    "case": "Methods",
+    "identifier": "20228401",
+    "locator": "Abstract Methods and Results. Annual rates are percentages. Counts for serious adverse events are a different outcome.",
+    "public_url": "https://pubmed.ncbi.nlm.nih.gov/20228401/"
+  },
+  {
+    "case": "Methods",
+    "identifier": "39555827",
+    "locator": "Abstract Methods and Results. BPROAD rates use events per 100 person-years.",
+    "public_url": "https://pubmed.ncbi.nlm.nih.gov/39555827/"
+  },
+  {
+    "case": "Methods",
+    "identifier": "25127725",
+    "locator": "Abstract Objective and Participants. ACCORD falls subset.",
+    "public_url": "https://pubmed.ncbi.nlm.nih.gov/25127725/"
+  }
+]

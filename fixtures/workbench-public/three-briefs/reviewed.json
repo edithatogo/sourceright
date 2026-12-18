@@ -1,0 +1,214 @@
+[
+  {
+    "id": "M1.1",
+    "label": "SPRINT",
+    "pmid": "26551272",
+    "n": 9361,
+    "basis": "randomised without diabetes, early stop",
+    "result": "Intensive vs standard blood pressure target. CV composite 1.65 vs 2.19% per year. HR 0.75 (0.64–0.89).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M1.2",
+    "label": "ACCORD BP",
+    "pmid": "20228401",
+    "n": 4733,
+    "basis": "randomised with diabetes",
+    "result": "Intensive vs standard BP. Nonfatal MI or stroke or CV death HR 0.88 (0.73–1.06). Stroke alone secondary.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M1.3",
+    "label": "HYVET",
+    "pmid": "18378519",
+    "n": 3845,
+    "basis": "randomised age 80+",
+    "result": "Indapamide with optional perindopril vs placebo. Fatal or nonfatal stroke relative reduction 30% (−1 to 51%). P=0.06.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/18378519/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "Restore the quantitative stroke comparison from PubMed. A mortality estimate would answer a different question.",
+    "additionalSources": []
+  },
+  {
+    "id": "M1.4",
+    "label": "STEP",
+    "pmid": "34491661",
+    "n": 8511,
+    "basis": "randomised of 9624 screened",
+    "result": "Lower vs standard systolic target. CV composite HR 0.74 (0.60–0.92).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/34491661/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "The primary report provides HR 0.74. Preserve the original trial result alongside the event counts.",
+    "additionalSources": []
+  },
+  {
+    "id": "M2.1",
+    "label": "IMPROVE-IT",
+    "pmid": "26039521",
+    "n": 18144,
+    "basis": "randomised after ACS",
+    "result": "Ezetimibe added to simvastatin vs simvastatin. Seven-year CV composite 32.7 vs 34.7%, HR 0.936.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26039521/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M2.2",
+    "label": "CLEAR Outcomes",
+    "pmid": "36876740",
+    "n": 13970,
+    "basis": "randomised statin intolerant",
+    "result": "Bempedoic acid vs placebo. Four-component MACE HR 0.87 (0.79–0.96).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/36876740/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M2.3",
+    "label": "REDUCE-IT",
+    "pmid": "30415628",
+    "n": 8179,
+    "basis": "randomised on statins",
+    "result": "Icosapent ethyl vs placebo. Five-component CV composite HR 0.75 (0.68–0.83).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/30415628/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "The original abstract confirms the 17.2% and 22.0% rates.",
+    "additionalSources": []
+  },
+  {
+    "id": "M2.4",
+    "label": "STRENGTH",
+    "pmid": "33190147",
+    "n": 13078,
+    "basis": "randomised, early stop for low probability of benefit",
+    "result": "Omega-3 carboxylic acids vs corn oil. CV composite HR 0.99 (0.90–1.09).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33190147/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M3.1",
+    "label": "RE-LY",
+    "pmid": "19717844",
+    "n": 18113,
+    "basis": "randomised, separate doses",
+    "result": "Dabigatran 110 and 150 mg vs warfarin. Stroke or systemic embolism RR 0.91 and 0.66.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/19717844/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M3.2",
+    "label": "ENGAGE AF–TIMI 48",
+    "pmid": "24251359",
+    "n": 21105,
+    "basis": "randomised, primary on-treatment noninferiority",
+    "result": "Edoxaban high and low dose vs warfarin. Stroke or systemic embolism HR 0.79 and 1.07. ITT estimates differ.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24251359/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "Use the on-treatment rates for the noninferiority comparison. Do not substitute the separate intention-to-treat results.",
+    "additionalSources": []
+  },
+  {
+    "id": "M3.3",
+    "label": "AVERROES",
+    "pmid": "21309657",
+    "n": 5599,
+    "basis": "randomised, unsuitable for vitamin K antagonists",
+    "result": "Apixaban vs aspirin. Stroke or systemic embolism HR 0.45 (0.32–0.62).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21309657/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M3.4",
+    "label": "ELDERCARE-AF",
+    "pmid": "32865374",
+    "n": 984,
+    "basis": "randomised age 80+",
+    "result": "Edoxaban 15 mg vs placebo. Stroke or systemic embolism HR 0.34 (0.19–0.61).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/32865374/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "The original abstract gives annual rates 2.3% and 6.7%, HR 0.34.",
+    "additionalSources": []
+  },
+  {
+    "id": "M4.1",
+    "label": "PARADISE-MI",
+    "pmid": "34758252",
+    "n": 5661,
+    "basis": "randomised after MI",
+    "result": "Sacubitril/valsartan vs ramipril. First CV death or incident HF HR 0.90 (0.78–1.04).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/34758252/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M4.2",
+    "label": "DAPA-MI",
+    "pmid": "38320489",
+    "n": 4017,
+    "basis": "randomised, analysis changed during study",
+    "result": "Dapagliflozin vs placebo. Hierarchical cardiometabolic outcome win ratio 1.34 (1.20–1.50). CV death or HF admission HR 0.95 is a different outcome.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38320489/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M4.3",
+    "label": "EMPACT-MI",
+    "pmid": "38587237",
+    "n": 6522,
+    "basis": "3260 + 3262 assigned",
+    "result": "Empagliflozin vs placebo. First HF admission or all-cause death HR 0.90 (0.76–1.06).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38587237/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M4.4",
+    "label": "SOLOIST-WHF",
+    "pmid": "33200892",
+    "n": 1222,
+    "basis": "randomised, stopped for funding",
+    "result": "Sotagliflozin vs placebo. Total CV deaths and HF admissions or urgent visits 51.0 vs 76.3 per 100 patient-years, HR 0.67. Includes repeat events.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33200892/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "The primary comparison counts repeat events. Restore 51.0 vs 76.3 events per 100 patient-years from the abstract.",
+    "additionalSources": []
+  },
+  {
+    "id": "M5.1",
+    "label": "ISCHEMIA",
+    "pmid": "32227755",
+    "n": 5179,
+    "basis": "randomised strategy, time-dependent difference",
+    "result": "Initial invasive vs conservative. CV composite at five years 16.4 vs 18.2%, difference −1.8 points (−4.7 to 1.0).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/32227755/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M5.2",
+    "label": "COURAGE",
+    "pmid": "17387127",
+    "n": 2287,
+    "basis": "randomised stable coronary disease",
+    "result": "PCI plus medical therapy vs medical therapy alone. Death or nonfatal MI HR 1.05 (0.87–1.27).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/17387127/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M5.3",
+    "label": "ORBITA",
+    "pmid": "29103656",
+    "n": 200,
+    "basis": "randomised after medication optimisation, 230 enrolled",
+    "result": "PCI vs sham. Exercise time increment difference 16.6 seconds (−8.9 to 42.0).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29103656/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "M5.4",
+    "label": "ORBITA-2",
+    "pmid": "38015442",
+    "n": 301,
+    "basis": "randomised after antianginal withdrawal",
+    "result": "PCI vs sham at 12 weeks. Angina symptom score 2.9 vs 5.6 points, OR 2.21 (1.41–3.47).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38015442/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  }
+]

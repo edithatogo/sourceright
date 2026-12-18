@@ -1,0 +1,44 @@
+{
+  "families": [
+    "ACCORD",
+    "BPROAD",
+    "ACCORD"
+  ],
+  "roles": [
+    "primary",
+    "primary",
+    "secondary"
+  ],
+  "distinct": 2,
+  "primary": [
+    [
+      4733,
+      1.87,
+      2.09,
+      0.88,
+      0.73,
+      1.06,
+      false,
+      null,
+      null
+    ],
+    [
+      12821,
+      1.65,
+      2.09,
+      0.79,
+      0.69,
+      0.9,
+      true,
+      393,
+      492
+    ]
+  ],
+  "independent": false,
+  "sources": [
+    "20228401 Methods, Results, Conclusions",
+    "39555827 Methods, Results, Conclusions",
+    "25127725 Objective and Participants"
+  ],
+  "reason": "The 3099-person falls cohort is drawn from ACCORD. BPROAD includes heart failure and reports events per 100 person-years. ACCORD reports annual percentages and gives no composite arm counts in its abstract."
+}

@@ -1,0 +1,3065 @@
+[
+  {
+    "id": "families:1",
+    "project": "methods",
+    "name": "DAPA-HF",
+    "kind": "primary",
+    "packet": "Workbench-parallel-research",
+    "file": "trial-families.csv",
+    "ordinal": 1,
+    "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+    "payload": {
+      "report": "DAPA-HF",
+      "pmid": "31535829",
+      "trial_membership": "DAPA-HF",
+      "adds_independent_trial": "1",
+      "drug": "dapagliflozin",
+      "randomised": "4744",
+      "drug_n": "2373",
+      "drug_events": "386",
+      "placebo_n": "2371",
+      "placebo_events": "502",
+      "outcome": "worsening HF or CV death",
+      "HR": "0.74",
+      "CI95_low": "0.65",
+      "CI95_high": "0.85",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/31535829/",
+      "additional_source": null,
+      "locator_and_limit": "Abstract Methods and Results"
+    },
+    "typed": {
+      "id": "families:1",
+      "pmid": "31535829",
+      "label": "DAPA-HF",
+      "collection": "dapagliflozin",
+      "participants": 4744,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "worsening HF or CV death",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 386,
+      "control": 502,
+      "estimate": 0.74,
+      "low": 0.65,
+      "high": 0.85,
+      "note": "Abstract Methods and Results"
+    },
+    "sources": [
+      {
+        "role": "pubmed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31535829/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:3",
+        "relation": "includes trial",
+        "direction": "in"
+      }
+    ],
+    "checks": [
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:3"
+      }
+    ]
+  },
+  {
+    "id": "families:2",
+    "project": "methods",
+    "name": "DELIVER",
+    "kind": "primary",
+    "packet": "Workbench-parallel-research",
+    "file": "trial-families.csv",
+    "ordinal": 2,
+    "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+    "payload": {
+      "report": "DELIVER",
+      "pmid": "36027570",
+      "trial_membership": "DELIVER",
+      "adds_independent_trial": "1",
+      "drug": "dapagliflozin",
+      "randomised": "6263",
+      "drug_n": "3131",
+      "drug_events": "512",
+      "placebo_n": "3132",
+      "placebo_events": "610",
+      "outcome": "worsening HF or CV death",
+      "HR": "0.82",
+      "CI95_low": "0.73",
+      "CI95_high": "0.92",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/36027570/",
+      "additional_source": null,
+      "locator_and_limit": "Abstract Methods and Results"
+    },
+    "typed": {
+      "id": "families:2",
+      "pmid": "36027570",
+      "label": "DELIVER",
+      "collection": "dapagliflozin",
+      "participants": 6263,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "worsening HF or CV death",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 512,
+      "control": 610,
+      "estimate": 0.82,
+      "low": 0.73,
+      "high": 0.92,
+      "note": "Abstract Methods and Results"
+    },
+    "sources": [
+      {
+        "role": "pubmed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36027570/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:3",
+        "relation": "includes trial",
+        "direction": "in"
+      }
+    ],
+    "checks": [
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:3"
+      }
+    ]
+  },
+  {
+    "id": "families:3",
+    "project": "methods",
+    "name": "Jhund pooled",
+    "kind": "pooled",
+    "packet": "Workbench-parallel-research",
+    "file": "trial-families.csv",
+    "ordinal": 3,
+    "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+    "payload": {
+      "report": "Jhund pooled",
+      "pmid": "36030328",
+      "trial_membership": "DAPA-HF + DELIVER",
+      "adds_independent_trial": "0",
+      "drug": "dapagliflozin",
+      "randomised": "11007",
+      "drug_n": null,
+      "drug_events": null,
+      "placebo_n": null,
+      "placebo_events": null,
+      "outcome": "CV death",
+      "HR": "0.86",
+      "CI95_low": "0.76",
+      "CI95_high": "0.97",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/36030328/",
+      "additional_source": null,
+      "locator_and_limit": "Abstract lacks arm-level CV death counts"
+    },
+    "typed": {
+      "id": "families:3",
+      "pmid": "36030328",
+      "label": "Jhund pooled",
+      "collection": "dapagliflozin",
+      "participants": 11007,
+      "basis": "randomised",
+      "scope": "pooled",
+      "outcome": "CV death",
+      "measure": "HR",
+      "unit": "participants",
+      "active": null,
+      "control": null,
+      "estimate": 0.86,
+      "low": 0.76,
+      "high": 0.97,
+      "note": "Abstract lacks arm-level CV death counts"
+    },
+    "sources": [
+      {
+        "role": "pubmed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36030328/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:1",
+        "relation": "includes trial",
+        "direction": "out"
+      },
+      {
+        "related": "families:2",
+        "relation": "includes trial",
+        "direction": "out"
+      }
+    ],
+    "checks": [
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:1"
+      },
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:2"
+      }
+    ]
+  },
+  {
+    "id": "families:4",
+    "project": "methods",
+    "name": "EMPEROR-Reduced",
+    "kind": "primary",
+    "packet": "Workbench-parallel-research",
+    "file": "trial-families.csv",
+    "ordinal": 4,
+    "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+    "payload": {
+      "report": "EMPEROR-Reduced",
+      "pmid": "32865377",
+      "trial_membership": "EMPEROR-Reduced",
+      "adds_independent_trial": "1",
+      "drug": "empagliflozin",
+      "randomised": "3730",
+      "drug_n": "1863",
+      "drug_events": "361",
+      "placebo_n": "1867",
+      "placebo_events": "462",
+      "outcome": "CV death or HF hospitalisation",
+      "HR": "0.75",
+      "CI95_low": "0.65",
+      "CI95_high": "0.86",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/32865377/",
+      "additional_source": null,
+      "locator_and_limit": "Abstract Methods and Results"
+    },
+    "typed": {
+      "id": "families:4",
+      "pmid": "32865377",
+      "label": "EMPEROR-Reduced",
+      "collection": "empagliflozin",
+      "participants": 3730,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "CV death or HF hospitalisation",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 361,
+      "control": 462,
+      "estimate": 0.75,
+      "low": 0.65,
+      "high": 0.86,
+      "note": "Abstract Methods and Results"
+    },
+    "sources": [
+      {
+        "role": "pubmed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32865377/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:6",
+        "relation": "includes trial",
+        "direction": "in"
+      },
+      {
+        "related": "renal:1",
+        "relation": "alternative endpoint",
+        "direction": "in"
+      }
+    ],
+    "checks": [
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:6"
+      }
+    ]
+  },
+  {
+    "id": "families:5",
+    "project": "methods",
+    "name": "EMPEROR-Preserved",
+    "kind": "primary",
+    "packet": "Workbench-parallel-research",
+    "file": "trial-families.csv",
+    "ordinal": 5,
+    "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+    "payload": {
+      "report": "EMPEROR-Preserved",
+      "pmid": "34449189",
+      "trial_membership": "EMPEROR-Preserved",
+      "adds_independent_trial": "1",
+      "drug": "empagliflozin",
+      "randomised": "5988",
+      "drug_n": "2997",
+      "drug_events": "415",
+      "placebo_n": "2991",
+      "placebo_events": "511",
+      "outcome": "CV death or HF hospitalisation",
+      "HR": "0.79",
+      "CI95_low": "0.69",
+      "CI95_high": "0.9",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/34449189/",
+      "additional_source": null,
+      "locator_and_limit": "Abstract Methods and Results"
+    },
+    "typed": {
+      "id": "families:5",
+      "pmid": "34449189",
+      "label": "EMPEROR-Preserved",
+      "collection": "empagliflozin",
+      "participants": 5988,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "CV death or HF hospitalisation",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 415,
+      "control": 511,
+      "estimate": 0.79,
+      "low": 0.69,
+      "high": 0.9,
+      "note": "Abstract Methods and Results"
+    },
+    "sources": [
+      {
+        "role": "pubmed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34449189/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:6",
+        "relation": "includes trial",
+        "direction": "in"
+      },
+      {
+        "related": "renal:2",
+        "relation": "alternative endpoint",
+        "direction": "in"
+      },
+      {
+        "related": "renal:3",
+        "relation": "alternative endpoint",
+        "direction": "in"
+      }
+    ],
+    "checks": [
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:6"
+      }
+    ]
+  },
+  {
+    "id": "families:6",
+    "project": "methods",
+    "name": "EMPEROR pooled",
+    "kind": "pooled",
+    "packet": "Workbench-parallel-research",
+    "file": "trial-families.csv",
+    "ordinal": 6,
+    "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+    "payload": {
+      "report": "EMPEROR pooled",
+      "pmid": "34449179",
+      "trial_membership": "EMPEROR-Reduced + EMPEROR-Preserved",
+      "adds_independent_trial": "0",
+      "drug": "empagliflozin",
+      "randomised": "9718",
+      "drug_n": "4860",
+      "drug_events": "138",
+      "placebo_n": "4858",
+      "placebo_events": "170",
+      "outcome": "major adverse renal outcomes",
+      "HR": null,
+      "CI95_low": null,
+      "CI95_high": null,
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/34449179/",
+      "additional_source": "https://www.nejm.org/doi/full/10.1056/NEJMc2112411",
+      "locator_and_limit": "Results and Figure 1. Treatment by trial interaction P=0.016. Keep separate estimates."
+    },
+    "typed": {
+      "id": "families:6",
+      "pmid": "34449179",
+      "label": "EMPEROR pooled",
+      "collection": "empagliflozin",
+      "participants": 9718,
+      "basis": "randomised",
+      "scope": "pooled",
+      "outcome": "major adverse renal outcomes",
+      "measure": null,
+      "unit": "participants",
+      "active": 138,
+      "control": 170,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Results and Figure 1. Treatment by trial interaction P=0.016. Keep separate estimates."
+    },
+    "sources": [
+      {
+        "role": "additional_source",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMc2112411"
+      },
+      {
+        "role": "pubmed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34449179/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:4",
+        "relation": "includes trial",
+        "direction": "out"
+      },
+      {
+        "related": "families:5",
+        "relation": "includes trial",
+        "direction": "out"
+      }
+    ],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Results and Figure 1. Treatment by trial interaction P=0.016. Keep separate estimates."
+      },
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:4"
+      },
+      {
+        "concern": "possible double counting",
+        "detail": "includes trial with families:5"
+      }
+    ]
+  },
+  {
+    "id": "pairs:1",
+    "project": "methods",
+    "name": "ACCOMPLISH benazepril",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 1,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "1",
+      "report": "ACCOMPLISH benazepril",
+      "pmid": "19052124",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/19052124/",
+      "locator": "Abstract methods and results",
+      "n": "11506",
+      "basis": "randomised",
+      "result": "CV composite 552 vs 679 with benazepril/amlodipine vs benazepril/HCTZ",
+      "limit": "Different regimens and composites"
+    },
+    "typed": {
+      "id": "pairs:1",
+      "pmid": "19052124",
+      "label": "ACCOMPLISH benazepril",
+      "collection": "pair-1",
+      "participants": 11506,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "CV composite 552 vs 679 with benazepril/amlodipine vs benazepril/HCTZ | Different regimens and composites"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19052124/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "CV composite 552 vs 679 with benazepril/amlodipine vs benazepril/HCTZ | Different regimens and composites"
+      }
+    ]
+  },
+  {
+    "id": "pairs:2",
+    "project": "methods",
+    "name": "ALLHAT primary JAMA 2002",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 2,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "1",
+      "report": "ALLHAT primary JAMA 2002",
+      "pmid": "12479763",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/12479763/",
+      "locator": "Abstract methods and results",
+      "n": "33357",
+      "basis": "randomised",
+      "result": "CHD amlodipine vs chlorthalidone RR 0.98. Lisinopril RR 0.99",
+      "limit": "Different regimens and composites"
+    },
+    "typed": {
+      "id": "pairs:2",
+      "pmid": "12479763",
+      "label": "ALLHAT primary JAMA 2002",
+      "collection": "pair-1",
+      "participants": 33357,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "CHD amlodipine vs chlorthalidone RR 0.98. Lisinopril RR 0.99 | Different regimens and composites"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12479763/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "CHD amlodipine vs chlorthalidone RR 0.98. Lisinopril RR 0.99 | Different regimens and composites"
+      }
+    ]
+  },
+  {
+    "id": "pairs:3",
+    "project": "methods",
+    "name": "ACT DMD ataluren",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 3,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "2",
+      "report": "ACT DMD ataluren",
+      "pmid": "28728956",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/28728956/",
+      "locator": "Abstract methods and results",
+      "n": "230",
+      "basis": "randomised",
+      "result": "6MWD at 48 weeks +13 m vs placebo, ITT 228",
+      "limit": "Walking distance vs stair time"
+    },
+    "typed": {
+      "id": "pairs:3",
+      "pmid": "28728956",
+      "label": "ACT DMD ataluren",
+      "collection": "pair-2",
+      "participants": 230,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "6MWD at 48 weeks +13 m vs placebo, ITT 228 | Walking distance vs stair time"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28728956/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "6MWD at 48 weeks +13 m vs placebo, ITT 228 | Walking distance vs stair time"
+      }
+    ]
+  },
+  {
+    "id": "pairs:4",
+    "project": "methods",
+    "name": "EPIDYS givinostat",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 4,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "2",
+      "report": "EPIDYS givinostat",
+      "pmid": "38508835",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38508835/",
+      "locator": "Abstract methods and results",
+      "n": "179",
+      "basis": "randomised",
+      "result": "Four-stair time ratio 0.86 vs placebo, group A 120 at 72 weeks",
+      "limit": "Walking distance vs stair time"
+    },
+    "typed": {
+      "id": "pairs:4",
+      "pmid": "38508835",
+      "label": "EPIDYS givinostat",
+      "collection": "pair-2",
+      "participants": 179,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Four-stair time ratio 0.86 vs placebo, group A 120 at 72 weeks | Walking distance vs stair time"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38508835/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Four-stair time ratio 0.86 vs placebo, group A 120 at 72 weeks | Walking distance vs stair time"
+      }
+    ]
+  },
+  {
+    "id": "pairs:5",
+    "project": "methods",
+    "name": "STRIVE ivacaftor Ramsey",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 5,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "3",
+      "report": "STRIVE ivacaftor Ramsey",
+      "pmid": "22047557",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/22047557/",
+      "locator": "Abstract methods and results",
+      "n": "167",
+      "basis": "randomised",
+      "result": "ppFEV1 +10.6 points through week 24 vs placebo, 161 dosed",
+      "limit": "Age strata differ"
+    },
+    "typed": {
+      "id": "pairs:5",
+      "pmid": "22047557",
+      "label": "STRIVE ivacaftor Ramsey",
+      "collection": "pair-3",
+      "participants": 167,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "ppFEV1 +10.6 points through week 24 vs placebo, 161 dosed | Age strata differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22047557/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "ppFEV1 +10.6 points through week 24 vs placebo, 161 dosed | Age strata differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:6",
+    "project": "methods",
+    "name": "ENVISION ivacaftor Davies",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 6,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "3",
+      "report": "ENVISION ivacaftor Davies",
+      "pmid": "23590265",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23590265/",
+      "locator": "Abstract methods and results",
+      "n": "52",
+      "basis": "randomised",
+      "result": "ppFEV1 +12.5 points through week 24 vs placebo",
+      "limit": "Age strata differ"
+    },
+    "typed": {
+      "id": "pairs:6",
+      "pmid": "23590265",
+      "label": "ENVISION ivacaftor Davies",
+      "collection": "pair-3",
+      "participants": 52,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "ppFEV1 +12.5 points through week 24 vs placebo | Age strata differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23590265/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "ppFEV1 +12.5 points through week 24 vs placebo | Age strata differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:7",
+    "project": "methods",
+    "name": "FOURIER evolocumab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 7,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "4",
+      "report": "FOURIER evolocumab",
+      "pmid": "28304224",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/28304224/",
+      "locator": "Abstract methods and results",
+      "n": "27564",
+      "basis": "randomised",
+      "result": "CV composite HR 0.85 vs placebo",
+      "limit": "Different baseline CV risk and outcomes"
+    },
+    "typed": {
+      "id": "pairs:7",
+      "pmid": "28304224",
+      "label": "FOURIER evolocumab",
+      "collection": "pair-4",
+      "participants": 27564,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "CV composite HR 0.85 vs placebo | Different baseline CV risk and outcomes"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28304224/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "CV composite HR 0.85 vs placebo | Different baseline CV risk and outcomes"
+      }
+    ]
+  },
+  {
+    "id": "pairs:8",
+    "project": "methods",
+    "name": "ODYSSEY OUTCOMES alirocumab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 8,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "4",
+      "report": "ODYSSEY OUTCOMES alirocumab",
+      "pmid": "30403574",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30403574/",
+      "locator": "Abstract methods and results",
+      "n": "18924",
+      "basis": "randomised",
+      "result": "Post-ACS composite HR 0.85 vs placebo",
+      "limit": "Different baseline CV risk and outcomes"
+    },
+    "typed": {
+      "id": "pairs:8",
+      "pmid": "30403574",
+      "label": "ODYSSEY OUTCOMES alirocumab",
+      "collection": "pair-4",
+      "participants": 18924,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Post-ACS composite HR 0.85 vs placebo | Different baseline CV risk and outcomes"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30403574/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Post-ACS composite HR 0.85 vs placebo | Different baseline CV risk and outcomes"
+      }
+    ]
+  },
+  {
+    "id": "pairs:9",
+    "project": "methods",
+    "name": "LOTS alglucosidase late Pompe",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 9,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "5",
+      "report": "LOTS alglucosidase late Pompe",
+      "pmid": "20393176",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20393176/",
+      "locator": "Abstract methods and results",
+      "n": "90",
+      "basis": "randomised",
+      "result": "FVC difference +3.4 points at 78 weeks vs placebo",
+      "limit": "Different comparator and follow-up"
+    },
+    "typed": {
+      "id": "pairs:9",
+      "pmid": "20393176",
+      "label": "LOTS alglucosidase late Pompe",
+      "collection": "pair-5",
+      "participants": 90,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "FVC difference +3.4 points at 78 weeks vs placebo | Different comparator and follow-up"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20393176/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "FVC difference +3.4 points at 78 weeks vs placebo | Different comparator and follow-up"
+      }
+    ]
+  },
+  {
+    "id": "pairs:10",
+    "project": "methods",
+    "name": "COMET avalglucosidase",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 10,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "5",
+      "report": "COMET avalglucosidase",
+      "pmid": "34800399",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34800399/",
+      "locator": "Abstract methods and results",
+      "n": "100",
+      "basis": "randomised",
+      "result": "FVC difference +2.43 points at 49 weeks vs alglucosidase",
+      "limit": "Different comparator and follow-up"
+    },
+    "typed": {
+      "id": "pairs:10",
+      "pmid": "34800399",
+      "label": "COMET avalglucosidase",
+      "collection": "pair-5",
+      "participants": 100,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "FVC difference +2.43 points at 49 weeks vs alglucosidase | Different comparator and follow-up"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34800399/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "FVC difference +2.43 points at 49 weeks vs alglucosidase | Different comparator and follow-up"
+      }
+    ]
+  },
+  {
+    "id": "pairs:11",
+    "project": "methods",
+    "name": "APOLLO patisiran",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 11,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "6",
+      "report": "APOLLO patisiran",
+      "pmid": "29972753",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29972753/",
+      "locator": "Abstract methods and results",
+      "n": "225",
+      "basis": "randomised",
+      "result": "mNIS+7 change difference -34 points vs placebo at 18 months",
+      "limit": "Neuropathy vs cardiomyopathy"
+    },
+    "typed": {
+      "id": "pairs:11",
+      "pmid": "29972753",
+      "label": "APOLLO patisiran",
+      "collection": "pair-6",
+      "participants": 225,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "mNIS+7 change difference -34 points vs placebo at 18 months | Neuropathy vs cardiomyopathy"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29972753/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "mNIS+7 change difference -34 points vs placebo at 18 months | Neuropathy vs cardiomyopathy"
+      }
+    ]
+  },
+  {
+    "id": "pairs:12",
+    "project": "methods",
+    "name": "ATTR-ACT tafamidis",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 12,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "6",
+      "report": "ATTR-ACT tafamidis",
+      "pmid": "30145929",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30145929/",
+      "locator": "Abstract methods and results",
+      "n": "441",
+      "basis": "randomised",
+      "result": "Mortality and CV admissions hierarchy P<0.001 vs placebo, mortality HR 0.70",
+      "limit": "Neuropathy vs cardiomyopathy"
+    },
+    "typed": {
+      "id": "pairs:12",
+      "pmid": "30145929",
+      "label": "ATTR-ACT tafamidis",
+      "collection": "pair-6",
+      "participants": 441,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Mortality and CV admissions hierarchy P<0.001 vs placebo, mortality HR 0.70 | Neuropathy vs cardiomyopathy"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30145929/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Mortality and CV admissions hierarchy P<0.001 vs placebo, mortality HR 0.70 | Neuropathy vs cardiomyopathy"
+      }
+    ]
+  },
+  {
+    "id": "pairs:13",
+    "project": "methods",
+    "name": "PARADIGM-HF",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 13,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "7",
+      "report": "PARADIGM-HF",
+      "pmid": "25176015",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/25176015/",
+      "locator": "Abstract methods and results",
+      "n": "8442",
+      "basis": "randomised",
+      "result": "CV death or HF hospitalisation HR 0.80 vs enalapril",
+      "limit": "Different active comparator and severity"
+    },
+    "typed": {
+      "id": "pairs:13",
+      "pmid": "25176015",
+      "label": "PARADIGM-HF",
+      "collection": "pair-7",
+      "participants": 8442,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "CV death or HF hospitalisation HR 0.80 vs enalapril | Different active comparator and severity"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25176015/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "CV death or HF hospitalisation HR 0.80 vs enalapril | Different active comparator and severity"
+      }
+    ]
+  },
+  {
+    "id": "pairs:14",
+    "project": "methods",
+    "name": "VICTORIA vericiguat",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 14,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "7",
+      "report": "VICTORIA vericiguat",
+      "pmid": "32222134",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/32222134/",
+      "locator": "Abstract methods and results",
+      "n": "5050",
+      "basis": "randomised",
+      "result": "CV death or HF hospitalisation HR 0.90 vs placebo",
+      "limit": "Different active comparator and severity"
+    },
+    "typed": {
+      "id": "pairs:14",
+      "pmid": "32222134",
+      "label": "VICTORIA vericiguat",
+      "collection": "pair-7",
+      "participants": 5050,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "CV death or HF hospitalisation HR 0.90 vs placebo | Different active comparator and severity"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32222134/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "CV death or HF hospitalisation HR 0.90 vs placebo | Different active comparator and severity"
+      }
+    ]
+  },
+  {
+    "id": "pairs:15",
+    "project": "methods",
+    "name": "ENDEAR nusinersen",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 15,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "8",
+      "report": "ENDEAR nusinersen",
+      "pmid": "29091570",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29091570/",
+      "locator": "Abstract methods and results",
+      "n": null,
+      "basis": "randomised",
+      "result": "Motor response 37/73 vs 0/37 sham final, total randomised unstated",
+      "limit": "Different ages and motor scales"
+    },
+    "typed": {
+      "id": "pairs:15",
+      "pmid": "29091570",
+      "label": "ENDEAR nusinersen",
+      "collection": "pair-8",
+      "participants": null,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Motor response 37/73 vs 0/37 sham final, total randomised unstated | Different ages and motor scales"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29091570/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Motor response 37/73 vs 0/37 sham final, total randomised unstated | Different ages and motor scales"
+      },
+      {
+        "concern": "missing participant total",
+        "detail": "Motor response 37/73 vs 0/37 sham final, total randomised unstated | Different ages and motor scales"
+      }
+    ]
+  },
+  {
+    "id": "pairs:16",
+    "project": "methods",
+    "name": "CHERISH nusinersen",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 16,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "8",
+      "report": "CHERISH nusinersen",
+      "pmid": "29443664",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29443664/",
+      "locator": "Abstract methods and results",
+      "n": "126",
+      "basis": "randomised",
+      "result": "HFMSE difference 5.9 points at interim vs sham",
+      "limit": "Different ages and motor scales"
+    },
+    "typed": {
+      "id": "pairs:16",
+      "pmid": "29443664",
+      "label": "CHERISH nusinersen",
+      "collection": "pair-8",
+      "participants": 126,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "HFMSE difference 5.9 points at interim vs sham | Different ages and motor scales"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29443664/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "HFMSE difference 5.9 points at interim vs sham | Different ages and motor scales"
+      }
+    ]
+  },
+  {
+    "id": "pairs:17",
+    "project": "methods",
+    "name": "HOPE-B etranacogene",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 17,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "9",
+      "report": "HOPE-B etranacogene",
+      "pmid": "36812434",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36812434/",
+      "locator": "Abstract methods and results",
+      "n": "54",
+      "basis": "treated",
+      "result": "Annual bleed rate 4.19 lead-in to 1.51 after infusion",
+      "limit": "Different factors and endpoints"
+    },
+    "typed": {
+      "id": "pairs:17",
+      "pmid": "36812434",
+      "label": "HOPE-B etranacogene",
+      "collection": "pair-9",
+      "participants": 54,
+      "basis": "treated",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Annual bleed rate 4.19 lead-in to 1.51 after infusion | Different factors and endpoints"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36812434/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Annual bleed rate 4.19 lead-in to 1.51 after infusion | Different factors and endpoints"
+      }
+    ]
+  },
+  {
+    "id": "pairs:18",
+    "project": "methods",
+    "name": "GENEr8-1 valoctocogene 2022",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 18,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "9",
+      "report": "GENEr8-1 valoctocogene 2022",
+      "pmid": "35294811",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35294811/",
+      "locator": "Abstract methods and results",
+      "n": "134",
+      "basis": "treated",
+      "result": "FVIII +41.9 IU/dL vs baseline in 132 HIV-negative participants",
+      "limit": "Different factors and endpoints"
+    },
+    "typed": {
+      "id": "pairs:18",
+      "pmid": "35294811",
+      "label": "GENEr8-1 valoctocogene 2022",
+      "collection": "pair-9",
+      "participants": 134,
+      "basis": "treated",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "FVIII +41.9 IU/dL vs baseline in 132 HIV-negative participants | Different factors and endpoints"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35294811/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "FVIII +41.9 IU/dL vs baseline in 132 HIV-negative participants | Different factors and endpoints"
+      }
+    ]
+  },
+  {
+    "id": "pairs:19",
+    "project": "methods",
+    "name": "OASIS 1 oral semaglutide",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 19,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "10",
+      "report": "OASIS 1 oral semaglutide",
+      "pmid": "37385278",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37385278/",
+      "locator": "Abstract methods and results",
+      "n": "667",
+      "basis": "randomised",
+      "result": "Weight change -15.1% vs -2.4% placebo at 68 weeks",
+      "limit": "Route and diabetes eligibility differ"
+    },
+    "typed": {
+      "id": "pairs:19",
+      "pmid": "37385278",
+      "label": "OASIS 1 oral semaglutide",
+      "collection": "pair-10",
+      "participants": 667,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Weight change -15.1% vs -2.4% placebo at 68 weeks | Route and diabetes eligibility differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37385278/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Weight change -15.1% vs -2.4% placebo at 68 weeks | Route and diabetes eligibility differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:20",
+    "project": "methods",
+    "name": "STEP 2 semaglutide",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 20,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "10",
+      "report": "STEP 2 semaglutide",
+      "pmid": "33667417",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33667417/",
+      "locator": "Abstract methods and results",
+      "n": "1210",
+      "basis": "randomised",
+      "result": "2.4 mg weight change -9.6% vs -3.4% placebo at 68 weeks",
+      "limit": "Route and diabetes eligibility differ"
+    },
+    "typed": {
+      "id": "pairs:20",
+      "pmid": "33667417",
+      "label": "STEP 2 semaglutide",
+      "collection": "pair-10",
+      "participants": 1210,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "2.4 mg weight change -9.6% vs -3.4% placebo at 68 weeks | Route and diabetes eligibility differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33667417/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "2.4 mg weight change -9.6% vs -3.4% placebo at 68 weeks | Route and diabetes eligibility differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:21",
+    "project": "methods",
+    "name": "Middleton CF triple 2019",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 21,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "11",
+      "report": "Middleton CF triple 2019",
+      "pmid": "31697873",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31697873/",
+      "locator": "Abstract methods and results",
+      "n": "403",
+      "basis": "randomised",
+      "result": "Week 4 ppFEV1 +13.8 points vs placebo",
+      "limit": "Different genotypes and comparators"
+    },
+    "typed": {
+      "id": "pairs:21",
+      "pmid": "31697873",
+      "label": "Middleton CF triple 2019",
+      "collection": "pair-11",
+      "participants": 403,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Week 4 ppFEV1 +13.8 points vs placebo | Different genotypes and comparators"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31697873/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Week 4 ppFEV1 +13.8 points vs placebo | Different genotypes and comparators"
+      }
+    ]
+  },
+  {
+    "id": "pairs:22",
+    "project": "methods",
+    "name": "Heijerman CF triple 2019",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 22,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "11",
+      "report": "Heijerman CF triple 2019",
+      "pmid": "31679946",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31679946/",
+      "locator": "Abstract methods and results",
+      "n": "107",
+      "basis": "randomised",
+      "result": "Week 4 ppFEV1 +10.0 points vs tezacaftor/ivacaftor",
+      "limit": "Different genotypes and comparators"
+    },
+    "typed": {
+      "id": "pairs:22",
+      "pmid": "31679946",
+      "label": "Heijerman CF triple 2019",
+      "collection": "pair-11",
+      "participants": 107,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Week 4 ppFEV1 +10.0 points vs tezacaftor/ivacaftor | Different genotypes and comparators"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31679946/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Week 4 ppFEV1 +10.0 points vs tezacaftor/ivacaftor | Different genotypes and comparators"
+      }
+    ]
+  },
+  {
+    "id": "pairs:23",
+    "project": "methods",
+    "name": "exa-cel sickle cell NEJM",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 23,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "12",
+      "report": "exa-cel sickle cell NEJM",
+      "pmid": "38661449",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38661449/",
+      "locator": "Abstract methods and results",
+      "n": "44",
+      "basis": "treated",
+      "result": "Severe crisis-free 12 months 29/30 evaluable, no concurrent control",
+      "limit": "Distinct conditions and success criteria"
+    },
+    "typed": {
+      "id": "pairs:23",
+      "pmid": "38661449",
+      "label": "exa-cel sickle cell NEJM",
+      "collection": "pair-12",
+      "participants": 44,
+      "basis": "treated",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Severe crisis-free 12 months 29/30 evaluable, no concurrent control | Distinct conditions and success criteria"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38661449/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Severe crisis-free 12 months 29/30 evaluable, no concurrent control | Distinct conditions and success criteria"
+      }
+    ]
+  },
+  {
+    "id": "pairs:24",
+    "project": "methods",
+    "name": "exa-cel beta thalassaemia NEJM",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 24,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "12",
+      "report": "exa-cel beta thalassaemia NEJM",
+      "pmid": "38657265",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38657265/",
+      "locator": "Abstract methods and results",
+      "n": "52",
+      "basis": "treated",
+      "result": "Transfusion independent 12 months 32/35 evaluable, no concurrent control",
+      "limit": "Distinct conditions and success criteria"
+    },
+    "typed": {
+      "id": "pairs:24",
+      "pmid": "38657265",
+      "label": "exa-cel beta thalassaemia NEJM",
+      "collection": "pair-12",
+      "participants": 52,
+      "basis": "treated",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Transfusion independent 12 months 32/35 evaluable, no concurrent control | Distinct conditions and success criteria"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38657265/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Transfusion independent 12 months 32/35 evaluable, no concurrent control | Distinct conditions and success criteria"
+      }
+    ]
+  },
+  {
+    "id": "pairs:25",
+    "project": "methods",
+    "name": "SELECT semaglutide",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 25,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "13",
+      "report": "SELECT semaglutide",
+      "pmid": "37952131",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37952131/",
+      "locator": "Abstract methods and results",
+      "n": "17604",
+      "basis": "randomised",
+      "result": "MACE HR 0.80 vs placebo",
+      "limit": "Cardiovascular vs renal"
+    },
+    "typed": {
+      "id": "pairs:25",
+      "pmid": "37952131",
+      "label": "SELECT semaglutide",
+      "collection": "pair-13",
+      "participants": 17604,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "MACE HR 0.80 vs placebo | Cardiovascular vs renal"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37952131/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "MACE HR 0.80 vs placebo | Cardiovascular vs renal"
+      }
+    ]
+  },
+  {
+    "id": "pairs:26",
+    "project": "methods",
+    "name": "FLOW semaglutide",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 26,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "13",
+      "report": "FLOW semaglutide",
+      "pmid": "38785209",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38785209/",
+      "locator": "Abstract methods and results",
+      "n": "3533",
+      "basis": "randomised",
+      "result": "Kidney composite HR 0.76 vs placebo",
+      "limit": "Cardiovascular vs renal"
+    },
+    "typed": {
+      "id": "pairs:26",
+      "pmid": "38785209",
+      "label": "FLOW semaglutide",
+      "collection": "pair-13",
+      "participants": 3533,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Kidney composite HR 0.76 vs placebo | Cardiovascular vs renal"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38785209/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Kidney composite HR 0.76 vs placebo | Cardiovascular vs renal"
+      }
+    ]
+  },
+  {
+    "id": "pairs:27",
+    "project": "methods",
+    "name": "HAVEN 1 emicizumab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 27,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "14",
+      "report": "HAVEN 1 emicizumab",
+      "pmid": "28691557",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/28691557/",
+      "locator": "Abstract methods and results",
+      "n": "53",
+      "basis": "randomised",
+      "result": "109 enrolled. Randomised 35 vs 18. Annual bleeds 2.9 vs 23.3 without prophylaxis",
+      "limit": "Different inhibitor status"
+    },
+    "typed": {
+      "id": "pairs:27",
+      "pmid": "28691557",
+      "label": "HAVEN 1 emicizumab",
+      "collection": "pair-14",
+      "participants": 53,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "109 enrolled. Randomised 35 vs 18. Annual bleeds 2.9 vs 23.3 without prophylaxis | Different inhibitor status"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28691557/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "109 enrolled. Randomised 35 vs 18. Annual bleeds 2.9 vs 23.3 without prophylaxis | Different inhibitor status"
+      }
+    ]
+  },
+  {
+    "id": "pairs:28",
+    "project": "methods",
+    "name": "HAVEN 3 emicizumab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 28,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "14",
+      "report": "HAVEN 3 emicizumab",
+      "pmid": "30157389",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30157389/",
+      "locator": "Abstract methods and results",
+      "n": null,
+      "basis": "randomised",
+      "result": "152 enrolled. Randomised subset size unknown. Annual bleeds 1.5 and 1.3 vs 38.2 without prophylaxis",
+      "limit": "Different inhibitor status"
+    },
+    "typed": {
+      "id": "pairs:28",
+      "pmid": "30157389",
+      "label": "HAVEN 3 emicizumab",
+      "collection": "pair-14",
+      "participants": null,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "152 enrolled. Randomised subset size unknown. Annual bleeds 1.5 and 1.3 vs 38.2 without prophylaxis | Different inhibitor status"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30157389/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "152 enrolled. Randomised subset size unknown. Annual bleeds 1.5 and 1.3 vs 38.2 without prophylaxis | Different inhibitor status"
+      },
+      {
+        "concern": "missing participant total",
+        "detail": "152 enrolled. Randomised subset size unknown. Annual bleeds 1.5 and 1.3 vs 38.2 without prophylaxis | Different inhibitor status"
+      }
+    ]
+  },
+  {
+    "id": "pairs:29",
+    "project": "methods",
+    "name": "Clarity AD lecanemab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 29,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "15",
+      "report": "Clarity AD lecanemab",
+      "pmid": "36449413",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36449413/",
+      "locator": "Abstract methods and results",
+      "n": "1795",
+      "basis": "randomised",
+      "result": "CDR-SB difference -0.45 at 18 months vs placebo",
+      "limit": "Different cognitive scales"
+    },
+    "typed": {
+      "id": "pairs:29",
+      "pmid": "36449413",
+      "label": "Clarity AD lecanemab",
+      "collection": "pair-15",
+      "participants": 1795,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "CDR-SB difference -0.45 at 18 months vs placebo | Different cognitive scales"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36449413/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "CDR-SB difference -0.45 at 18 months vs placebo | Different cognitive scales"
+      }
+    ]
+  },
+  {
+    "id": "pairs:30",
+    "project": "methods",
+    "name": "TRAILBLAZER-ALZ 2 donanemab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 30,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "15",
+      "report": "TRAILBLAZER-ALZ 2 donanemab",
+      "pmid": "37459141",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37459141/",
+      "locator": "Abstract methods and results",
+      "n": "1736",
+      "basis": "randomised",
+      "result": "iADRS difference 2.92 points at 76 weeks, combined population vs placebo",
+      "limit": "Different cognitive scales"
+    },
+    "typed": {
+      "id": "pairs:30",
+      "pmid": "37459141",
+      "label": "TRAILBLAZER-ALZ 2 donanemab",
+      "collection": "pair-15",
+      "participants": 1736,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "iADRS difference 2.92 points at 76 weeks, combined population vs placebo | Different cognitive scales"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "iADRS difference 2.92 points at 76 weeks, combined population vs placebo | Different cognitive scales"
+      }
+    ]
+  },
+  {
+    "id": "pairs:31",
+    "project": "methods",
+    "name": "ARISTOTLE apixaban",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 31,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "16",
+      "report": "ARISTOTLE apixaban",
+      "pmid": "21870978",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21870978/",
+      "locator": "Abstract methods and results",
+      "n": "18201",
+      "basis": "randomised",
+      "result": "Stroke or systemic embolism HR 0.79 vs warfarin",
+      "limit": "Analysis sets differ"
+    },
+    "typed": {
+      "id": "pairs:31",
+      "pmid": "21870978",
+      "label": "ARISTOTLE apixaban",
+      "collection": "pair-16",
+      "participants": 18201,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Stroke or systemic embolism HR 0.79 vs warfarin | Analysis sets differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21870978/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Stroke or systemic embolism HR 0.79 vs warfarin | Analysis sets differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:32",
+    "project": "methods",
+    "name": "ROCKET AF rivaroxaban",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 32,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "16",
+      "report": "ROCKET AF rivaroxaban",
+      "pmid": "21830957",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21830957/",
+      "locator": "Abstract methods and results",
+      "n": "14264",
+      "basis": "randomised",
+      "result": "Stroke or systemic embolism HR 0.79 vs warfarin in primary noninferiority analysis",
+      "limit": "Analysis sets differ"
+    },
+    "typed": {
+      "id": "pairs:32",
+      "pmid": "21830957",
+      "label": "ROCKET AF rivaroxaban",
+      "collection": "pair-16",
+      "participants": 14264,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Stroke or systemic embolism HR 0.79 vs warfarin in primary noninferiority analysis | Analysis sets differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21830957/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Stroke or systemic embolism HR 0.79 vs warfarin in primary noninferiority analysis | Analysis sets differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:33",
+    "project": "methods",
+    "name": "SERAPHIN macitentan",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 33,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "17",
+      "report": "SERAPHIN macitentan",
+      "pmid": "23984728",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23984728/",
+      "locator": "Abstract methods and results",
+      "n": "742",
+      "basis": "randomised",
+      "result": "Composite events 31.4% 10mg vs 46.4% placebo",
+      "limit": "No direct comparison and composites differ"
+    },
+    "typed": {
+      "id": "pairs:33",
+      "pmid": "23984728",
+      "label": "SERAPHIN macitentan",
+      "collection": "pair-17",
+      "participants": 742,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Composite events 31.4% 10mg vs 46.4% placebo | No direct comparison and composites differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Composite events 31.4% 10mg vs 46.4% placebo | No direct comparison and composites differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:34",
+    "project": "methods",
+    "name": "GRIPHON selexipag",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 34,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "17",
+      "report": "GRIPHON selexipag",
+      "pmid": "26699168",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/26699168/",
+      "locator": "Abstract methods and results",
+      "n": "1156",
+      "basis": "randomised",
+      "result": "Composite HR 0.60 vs placebo",
+      "limit": "No direct comparison and composites differ"
+    },
+    "typed": {
+      "id": "pairs:34",
+      "pmid": "26699168",
+      "label": "GRIPHON selexipag",
+      "collection": "pair-17",
+      "participants": 1156,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "Composite HR 0.60 vs placebo | No direct comparison and composites differ"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "Composite HR 0.60 vs placebo | No direct comparison and composites differ"
+      }
+    ]
+  },
+  {
+    "id": "pairs:35",
+    "project": "methods",
+    "name": "HELP lanadelumab",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 35,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "18",
+      "report": "HELP lanadelumab",
+      "pmid": "30480729",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30480729/",
+      "locator": "Abstract methods and results",
+      "n": "125",
+      "basis": "randomised",
+      "result": "300 mg every 2 weeks, 0.26 vs 1.97 attacks/month on placebo",
+      "limit": "Different regimens. No head-to-head."
+    },
+    "typed": {
+      "id": "pairs:35",
+      "pmid": "30480729",
+      "label": "HELP lanadelumab",
+      "collection": "pair-18",
+      "participants": 125,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "300 mg every 2 weeks, 0.26 vs 1.97 attacks/month on placebo | Different regimens. No head-to-head."
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30480729/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "300 mg every 2 weeks, 0.26 vs 1.97 attacks/month on placebo | Different regimens. No head-to-head."
+      }
+    ]
+  },
+  {
+    "id": "pairs:36",
+    "project": "methods",
+    "name": "APeX-2 berotralstat",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "paired-trials.csv",
+    "ordinal": 36,
+    "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+    "payload": {
+      "pair": "18",
+      "report": "APeX-2 berotralstat",
+      "pmid": "33098856",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33098856/",
+      "locator": "Abstract methods and results",
+      "n": "121",
+      "basis": "randomised",
+      "result": "150 mg 1.31 vs 2.35 attacks/month on placebo. 120 dosed",
+      "limit": "Different regimens. No head-to-head."
+    },
+    "typed": {
+      "id": "pairs:36",
+      "pmid": "33098856",
+      "label": "APeX-2 berotralstat",
+      "collection": "pair-18",
+      "participants": 121,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": null,
+      "measure": null,
+      "unit": "text",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "150 mg 1.31 vs 2.35 attacks/month on placebo. 120 dosed | Different regimens. No head-to-head."
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33098856/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "150 mg 1.31 vs 2.35 attacks/month on placebo. 120 dosed | Different regimens. No head-to-head."
+      }
+    ]
+  },
+  {
+    "id": "renal:1",
+    "project": "methods",
+    "name": "EMPEROR-Reduced / Original kidney composite with sustained eGFR decline of at least 40%",
+    "kind": "endpoint",
+    "packet": "Workbench-parallel-research",
+    "file": "renal-outcomes.csv",
+    "ordinal": 1,
+    "sha256": "0f0fa4d220052a5d2cb33dd7c06ad61baf23c8504ef0a4127e4299013b2831ce",
+    "payload": {
+      "trial": "EMPEROR-Reduced",
+      "endpoint": "Original kidney composite with sustained eGFR decline of at least 40%",
+      "HR": "0.51",
+      "low95": "0.33",
+      "high95": "0.79",
+      "source": "https://www.nejm.org/doi/full/10.1056/NEJMc2112411",
+      "locator": "Figure 1",
+      "interpretation": "Trial-specific estimate"
+    },
+    "typed": {
+      "id": "renal:1",
+      "parent": "families:4",
+      "outcome": "Original kidney composite with sustained eGFR decline of at least 40%",
+      "hr": 0.51,
+      "low": 0.33,
+      "high": 0.79
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMc2112411"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:4",
+        "relation": "alternative endpoint",
+        "direction": "out"
+      }
+    ],
+    "checks": []
+  },
+  {
+    "id": "renal:2",
+    "project": "methods",
+    "name": "EMPEROR-Preserved / Original kidney composite with sustained eGFR decline of at least 40%",
+    "kind": "endpoint",
+    "packet": "Workbench-parallel-research",
+    "file": "renal-outcomes.csv",
+    "ordinal": 2,
+    "sha256": "0f0fa4d220052a5d2cb33dd7c06ad61baf23c8504ef0a4127e4299013b2831ce",
+    "payload": {
+      "trial": "EMPEROR-Preserved",
+      "endpoint": "Original kidney composite with sustained eGFR decline of at least 40%",
+      "HR": "0.95",
+      "low95": "0.73",
+      "high95": "1.24",
+      "source": "https://www.nejm.org/doi/full/10.1056/NEJMc2112411",
+      "locator": "Figure 1",
+      "interpretation": "Interval includes 1"
+    },
+    "typed": {
+      "id": "renal:2",
+      "parent": "families:5",
+      "outcome": "Original kidney composite with sustained eGFR decline of at least 40%",
+      "hr": 0.95,
+      "low": 0.73,
+      "high": 1.24
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMc2112411"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:5",
+        "relation": "alternative endpoint",
+        "direction": "out"
+      }
+    ],
+    "checks": []
+  },
+  {
+    "id": "renal:3",
+    "project": "methods",
+    "name": "EMPEROR-Preserved / Alternative with sustained eGFR decline of at least 50% and renal death",
+    "kind": "endpoint",
+    "packet": "Workbench-parallel-research",
+    "file": "renal-outcomes.csv",
+    "ordinal": 3,
+    "sha256": "0f0fa4d220052a5d2cb33dd7c06ad61baf23c8504ef0a4127e4299013b2831ce",
+    "payload": {
+      "trial": "EMPEROR-Preserved",
+      "endpoint": "Alternative with sustained eGFR decline of at least 50% and renal death",
+      "HR": "0.78",
+      "low95": "0.54",
+      "high95": "1.13",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9291539/",
+      "locator": "Figure 1",
+      "interpretation": "Same participants. Interval includes 1. Multiple components changed."
+    },
+    "typed": {
+      "id": "renal:3",
+      "parent": "families:5",
+      "outcome": "Alternative with sustained eGFR decline of at least 50% and renal death",
+      "hr": 0.78,
+      "low": 0.54,
+      "high": 1.13
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9291539/"
+      }
+    ],
+    "relationships": [
+      {
+        "related": "families:5",
+        "relation": "alternative endpoint",
+        "direction": "out"
+      }
+    ],
+    "checks": []
+  },
+  {
+    "id": "trials:1",
+    "project": "methods",
+    "name": "CREDENCE",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 1,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M1",
+      "publication": "Canagliflozin and Renal Outcomes in Type 2 Diabetes and Nephropathy.",
+      "PMID": "30990260",
+      "randomised_n_if_explicit": "4401",
+      "active_events": null,
+      "control_events": null,
+      "estimate": "0.7",
+      "lower_95": "0.59",
+      "upper_95": "0.82",
+      "definition_or_weight_results": "Creatinine doubling. Rates 43.2 vs 61.2 per 1000 patient-years only in abstract",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30990260/"
+    },
+    "typed": {
+      "id": "trials:1",
+      "pmid": "30990260",
+      "label": "CREDENCE",
+      "collection": "M1",
+      "participants": 4401,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Kidney loss (creatinine doubling), kidney failure or renal/CV death",
+      "measure": "HR",
+      "unit": "participants",
+      "active": null,
+      "control": null,
+      "estimate": 0.7,
+      "low": 0.59,
+      "high": 0.82,
+      "note": "Creatinine doubling. Rates 43.2 vs 61.2 per 1000 patient-years only in abstract"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30990260/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:2",
+    "project": "methods",
+    "name": "DAPA-CKD",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 2,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M1",
+      "publication": "Dapagliflozin in Patients with Chronic Kidney Disease.",
+      "PMID": "32970396",
+      "randomised_n_if_explicit": "4304",
+      "active_events": "197",
+      "control_events": "312",
+      "estimate": "0.61",
+      "lower_95": "0.51",
+      "upper_95": "0.72",
+      "definition_or_weight_results": "Sustained eGFR decrease at least 50%",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/32970396/"
+    },
+    "typed": {
+      "id": "trials:2",
+      "pmid": "32970396",
+      "label": "DAPA-CKD",
+      "collection": "M1",
+      "participants": 4304,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Kidney loss (50% eGFR decrease), kidney failure or renal/CV death",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 197,
+      "control": 312,
+      "estimate": 0.61,
+      "low": 0.51,
+      "high": 0.72,
+      "note": "Sustained eGFR decrease at least 50%"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32970396/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:3",
+    "project": "methods",
+    "name": "EMPA-KIDNEY",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 3,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M1",
+      "publication": "Empagliflozin in Patients with Chronic Kidney Disease.",
+      "PMID": "36331190",
+      "randomised_n_if_explicit": "6609",
+      "active_events": "432",
+      "control_events": "558",
+      "estimate": "0.72",
+      "lower_95": "0.64",
+      "upper_95": "0.82",
+      "definition_or_weight_results": "Sustained eGFR decrease at least 40%. Endpoints and populations differ. No ranking",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36331190/"
+    },
+    "typed": {
+      "id": "trials:3",
+      "pmid": "36331190",
+      "label": "EMPA-KIDNEY",
+      "collection": "M1",
+      "participants": 6609,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Kidney progression (includes 40% eGFR decrease) or CV death",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 432,
+      "control": 558,
+      "estimate": 0.72,
+      "low": 0.64,
+      "high": 0.82,
+      "note": "Sustained eGFR decrease at least 40%. Endpoints and populations differ. No ranking"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36331190/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:4",
+    "project": "methods",
+    "name": "LEADER",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 4,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M2",
+      "publication": "Liraglutide and Cardiovascular Outcomes in Type 2 Diabetes.",
+      "PMID": "27295427",
+      "randomised_n_if_explicit": "9340",
+      "active_events": "608",
+      "control_events": "694",
+      "estimate": "0.87",
+      "lower_95": "0.78",
+      "upper_95": "0.97",
+      "definition_or_weight_results": "Noninferior and superior",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27295427/"
+    },
+    "typed": {
+      "id": "trials:4",
+      "pmid": "27295427",
+      "label": "LEADER",
+      "collection": "M2",
+      "participants": 9340,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "MACE",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 608,
+      "control": 694,
+      "estimate": 0.87,
+      "low": 0.78,
+      "high": 0.97,
+      "note": "Noninferior and superior"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27295427/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:5",
+    "project": "methods",
+    "name": "SUSTAIN-6",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 5,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M2",
+      "publication": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+      "PMID": "27633186",
+      "randomised_n_if_explicit": "3297",
+      "active_events": "108",
+      "control_events": "146",
+      "estimate": "0.74",
+      "lower_95": "0.58",
+      "upper_95": "0.95",
+      "definition_or_weight_results": "Noninferiority primary. Avoid recasting as confirmatory superiority",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27633186/"
+    },
+    "typed": {
+      "id": "trials:5",
+      "pmid": "27633186",
+      "label": "SUSTAIN-6",
+      "collection": "M2",
+      "participants": 3297,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "MACE",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 108,
+      "control": 146,
+      "estimate": 0.74,
+      "low": 0.58,
+      "high": 0.95,
+      "note": "Noninferiority primary. Avoid recasting as confirmatory superiority"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27633186/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:6",
+    "project": "methods",
+    "name": "REWIND",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 6,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M2",
+      "publication": "Dulaglutide and cardiovascular outcomes in type 2 diabetes (REWIND): a double-blind, randomised placebo-controlled trial.",
+      "PMID": "31189511",
+      "randomised_n_if_explicit": "9901",
+      "active_events": "594",
+      "control_events": "663",
+      "estimate": "0.88",
+      "lower_95": "0.79",
+      "upper_95": "0.99",
+      "definition_or_weight_results": "P=0.026. Formal testing label absent from abstract.",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31189511/"
+    },
+    "typed": {
+      "id": "trials:6",
+      "pmid": "31189511",
+      "label": "REWIND",
+      "collection": "M2",
+      "participants": 9901,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "MACE including death of unknown cause",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 594,
+      "control": 663,
+      "estimate": 0.88,
+      "low": 0.79,
+      "high": 0.99,
+      "note": "P=0.026. Formal testing label absent from abstract."
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31189511/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:7",
+    "project": "methods",
+    "name": "TOPCAT",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 7,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M3",
+      "publication": "Spironolactone for heart failure with preserved ejection fraction.",
+      "PMID": "24716680",
+      "randomised_n_if_explicit": "3445",
+      "active_events": "320",
+      "control_events": "351",
+      "estimate": "0.89",
+      "lower_95": "0.77",
+      "upper_95": "1.04",
+      "definition_or_weight_results": "First event HR. Includes aborted arrest",
+      "measure": "HR",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/24716680/"
+    },
+    "typed": {
+      "id": "trials:7",
+      "pmid": "24716680",
+      "label": "TOPCAT",
+      "collection": "M3",
+      "participants": 3445,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "CV death, aborted arrest or HF hospitalisation",
+      "measure": "HR",
+      "unit": "participants",
+      "active": 320,
+      "control": 351,
+      "estimate": 0.89,
+      "low": 0.77,
+      "high": 1.04,
+      "note": "First event HR. Includes aborted arrest"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24716680/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:8",
+    "project": "methods",
+    "name": "PARAGON-HF",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 8,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M3",
+      "publication": "Angiotensin-Neprilysin Inhibition in Heart Failure with Preserved Ejection Fraction.",
+      "PMID": "31475794",
+      "randomised_n_if_explicit": "4822",
+      "active_events": "894",
+      "control_events": "1009",
+      "estimate": "0.87",
+      "lower_95": "0.75",
+      "upper_95": "1.01",
+      "definition_or_weight_results": "Total events among 526 vs 557 people. Valsartan comparator",
+      "measure": "rate ratio",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31475794/"
+    },
+    "typed": {
+      "id": "trials:8",
+      "pmid": "31475794",
+      "label": "PARAGON-HF",
+      "collection": "M3",
+      "participants": 4822,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Total HF hospitalisations and CV death",
+      "measure": "rate ratio",
+      "unit": "recurrent events",
+      "active": 894,
+      "control": 1009,
+      "estimate": 0.87,
+      "low": 0.75,
+      "high": 1.01,
+      "note": "Total events among 526 vs 557 people. Valsartan comparator"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31475794/"
+      }
+    ],
+    "relationships": [],
+    "checks": []
+  },
+  {
+    "id": "trials:9",
+    "project": "methods",
+    "name": "FINEARTS-HF",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 9,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M3",
+      "publication": "Finerenone in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.",
+      "PMID": "39225278",
+      "randomised_n_if_explicit": null,
+      "active_events": "1083",
+      "control_events": "1283",
+      "estimate": "0.84",
+      "lower_95": "0.74",
+      "upper_95": "0.95",
+      "definition_or_weight_results": "Total events among 624 vs 719 people. Includes urgent visits. Do not merge rate ratios with first-event HR. Arm sum 6001. Abstract does not separately specify total randomised.",
+      "measure": "rate ratio",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/39225278/"
+    },
+    "typed": {
+      "id": "trials:9",
+      "pmid": "39225278",
+      "label": "FINEARTS-HF",
+      "collection": "M3",
+      "participants": null,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Total worsening HF events and CV death",
+      "measure": "rate ratio",
+      "unit": "recurrent events",
+      "active": 1083,
+      "control": 1283,
+      "estimate": 0.84,
+      "low": 0.74,
+      "high": 0.95,
+      "note": "Total events among 624 vs 719 people. Includes urgent visits. Do not merge rate ratios with first-event HR. Arm sum 6001. Abstract does not separately specify total randomised."
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39225278/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "missing participant total",
+        "detail": "Total events among 624 vs 719 people. Includes urgent visits. Do not merge rate ratios with first-event HR. Arm sum 6001. Abstract does not separately specify total randomised."
+      }
+    ]
+  },
+  {
+    "id": "trials:10",
+    "project": "methods",
+    "name": "STEP 1",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 10,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M4",
+      "publication": "Once-Weekly Semaglutide in Adults with Overweight or Obesity.",
+      "PMID": "33567185",
+      "randomised_n_if_explicit": "1961",
+      "active_events": null,
+      "control_events": null,
+      "estimate": null,
+      "lower_95": null,
+      "upper_95": null,
+      "definition_or_weight_results": "68 weeks. Semaglutide 2.4 mg -14.9%, placebo -2.4%",
+      "measure": "weight change",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33567185/"
+    },
+    "typed": {
+      "id": "trials:10",
+      "pmid": "33567185",
+      "label": "STEP 1",
+      "collection": "M4",
+      "participants": 1961,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Weight change at 68 weeks",
+      "measure": "weight change",
+      "unit": "weight",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "68 weeks. Semaglutide 2.4 mg -14.9%, placebo -2.4%"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33567185/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "68 weeks. Semaglutide 2.4 mg -14.9%, placebo -2.4%"
+      }
+    ]
+  },
+  {
+    "id": "trials:11",
+    "project": "methods",
+    "name": "SURMOUNT-1",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 11,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M4",
+      "publication": "Tirzepatide Once Weekly for the Treatment of Obesity.",
+      "PMID": "35658024",
+      "randomised_n_if_explicit": "2539",
+      "active_events": null,
+      "control_events": null,
+      "estimate": null,
+      "lower_95": null,
+      "upper_95": null,
+      "definition_or_weight_results": "72 weeks. Tirzepatide 5,10,15 mg -15.0%, -19.5%, -20.9%, placebo -3.1%",
+      "measure": "weight change",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35658024/"
+    },
+    "typed": {
+      "id": "trials:11",
+      "pmid": "35658024",
+      "label": "SURMOUNT-1",
+      "collection": "M4",
+      "participants": 2539,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Weight change at 72 weeks",
+      "measure": "weight change",
+      "unit": "weight",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "72 weeks. Tirzepatide 5,10,15 mg -15.0%, -19.5%, -20.9%, placebo -3.1%"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35658024/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "72 weeks. Tirzepatide 5,10,15 mg -15.0%, -19.5%, -20.9%, placebo -3.1%"
+      }
+    ]
+  },
+  {
+    "id": "trials:12",
+    "project": "methods",
+    "name": "SURMOUNT-5",
+    "kind": "primary",
+    "packet": "Workbench-scale-test",
+    "file": "trial-results.csv",
+    "ordinal": 12,
+    "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+    "payload": {
+      "assignment": "M4",
+      "publication": "Tirzepatide as Compared with Semaglutide for the Treatment of Obesity.",
+      "PMID": "40353578",
+      "randomised_n_if_explicit": "751",
+      "active_events": null,
+      "control_events": null,
+      "estimate": null,
+      "lower_95": null,
+      "upper_95": null,
+      "definition_or_weight_results": "72 weeks. Tirzepatide -20.2%, semaglutide -13.7%. Only direct comparison among the three",
+      "measure": "weight change",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/40353578/"
+    },
+    "typed": {
+      "id": "trials:12",
+      "pmid": "40353578",
+      "label": "SURMOUNT-5",
+      "collection": "M4",
+      "participants": 751,
+      "basis": "randomised",
+      "scope": "primary",
+      "outcome": "Weight change at 72 weeks",
+      "measure": "weight change",
+      "unit": "weight",
+      "active": null,
+      "control": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "note": "72 weeks. Tirzepatide -20.2%, semaglutide -13.7%. Only direct comparison among the three"
+    },
+    "sources": [
+      {
+        "role": "source",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40353578/"
+      }
+    ],
+    "relationships": [],
+    "checks": [
+      {
+        "concern": "incomplete structured estimate",
+        "detail": "72 weeks. Tirzepatide -20.2%, semaglutide -13.7%. Only direct comparison among the three"
+      }
+    ]
+  }
+]

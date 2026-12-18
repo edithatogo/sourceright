@@ -1,0 +1,80 @@
+[
+  {
+    "id": "M1",
+    "outcome": "qualified",
+    "observed": "Workbench separated the 12-month MITRA-FR composite from recurrent admissions in COAPT and the RESHAPE-HF2 composite. It also inferred that similar control risks proved a device-arm explanation.",
+    "action": "Keep the endpoint reconstruction and competing-death checks. Similar control risks cannot identify the source of treatment-effect differences between differently selected trials.",
+    "limit": "Do not confuse the COAPT control rate per 100 patient-years with an identically numbered 2-year composite percentage. No participant-level reanalysis was run.",
+    "checked": [
+      "M1-1",
+      "M1-2",
+      "M1-3",
+      "M1-7"
+    ],
+    "additional": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578645/",
+        "locator": "COAPT composite row",
+        "finding": "The percentage 67.9 appears for a different composite as well as the admission rate per 100 patient-years. Keep units and outcomes explicit."
+      }
+    ]
+  },
+  {
+    "id": "M2",
+    "outcome": "qualified",
+    "observed": "Correctly separated treatment after detection from screening and reproduced the three main effect estimates. The table labelled a NOAH secondary comparison as including myocardial infarction and pulmonary embolism.",
+    "action": "Use original primary outcomes. Separate the broader composite from post hoc harmonisation that explicitly excludes those events. Keep the prior-stroke estimates exploratory and declare analysis populations for any weighting.",
+    "limit": "The network presentation and subgroup publication address different endpoint definitions. Withhold a single pooled net-benefit estimate.",
+    "checked": [
+      "M2-1",
+      "M2-2",
+      "M2-3",
+      "M2-4",
+      "M2-5"
+    ],
+    "additional": [
+      {
+        "url": "https://www.af-net.eu/wp-content/uploads/2024/11/NOAH-main-result.pdf#page=6",
+        "locator": "Trial network, outcome table",
+        "finding": "25 vs 38 listed for ischaemic stroke or systemic embolism. Do not substitute this for the trial primary outcome."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11646511/",
+        "locator": "Prior stroke analysis, post hoc definition",
+        "finding": "Excludes pulmonary embolism and myocardial infarction for a specific post hoc endpoint. Do not assume identical event membership."
+      }
+    ]
+  },
+  {
+    "id": "M3",
+    "outcome": "retained",
+    "observed": "Matched the initial ACCORD mortality excess, ADVANCE nephropathy finding and VADT movement from 0.83 to 0.91 over follow-up. Distinguished glucose from blood pressure assignment.",
+    "action": "Retain the rejection of a uniform durable cardiovascular benefit. Distinguish cumulative estimates from effects confined to a follow-up interval.",
+    "limit": "The duration of glycaemic separation and convergence does not identify a mechanism. Results near a hazard ratio of one do not establish equivalence.",
+    "checked": [
+      "M3-1",
+      "M3-2",
+      "M3-3",
+      "M3-4",
+      "M3-5",
+      "M3-6",
+      "M3-7"
+    ],
+    "additional": []
+  },
+  {
+    "id": "M4",
+    "outcome": "qualified",
+    "observed": "Reproduced the main trial and mortality contrasts, including CASTLE-HTx mortality HR 0.29 versus its composite HR 0.24. Treated a low-ejection-fraction subgroup contrast as directly contradicted by the transplant trial.",
+    "action": "Retain the warning about transport. A subgroup in a device-selected population and an overall contrast in transplant candidates do not test the same interaction.",
+    "limit": "Require common referral criteria, sufficient support at low ejection fractions and replicated within-trial interactions before declaring a threshold.",
+    "checked": [
+      "M4-1",
+      "M4-2",
+      "M4-3",
+      "M4-4",
+      "M4-5"
+    ],
+    "additional": []
+  }
+]

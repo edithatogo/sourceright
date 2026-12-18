@@ -1,0 +1,49 @@
+{
+  "columns": [
+    "report",
+    "pmid",
+    "N",
+    "drug",
+    "placebo",
+    "HR",
+    "lower",
+    "upper",
+    "endpoint"
+  ],
+  "data": [
+    [
+      "DAPA-HF",
+      31535829,
+      4744,
+      386,
+      502,
+      0.74,
+      0.65,
+      0.85,
+      "worsening HF or CV death"
+    ],
+    [
+      "DELIVER",
+      36027570,
+      6263,
+      512,
+      610,
+      0.82,
+      0.73,
+      0.92,
+      "worsening HF or CV death"
+    ],
+    [
+      "Jhund pooled",
+      36030328,
+      11007,
+      null,
+      null,
+      0.86,
+      0.76,
+      0.97,
+      "CV death"
+    ]
+  ],
+  "note": "Two independent trials. Pooled analysis contains both. PubMed abstracts Methods and Results, pooled abstract endpoints and estimates."
+}

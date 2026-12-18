@@ -1,0 +1,10 @@
+# Preserve the serialized line endings bound to the evidence checksums.
+long-session/catalog/citations.csv -text
+long-session/checked.csv -text
+parallel-research/renal-outcomes.csv -text
+parallel-research/trial-families.csv -text
+scale-test/paired-trials.csv -text
+scale-test/trial-results.csv -text
+three-briefs/checked.csv -text
+three-briefs/tables/sources.csv -text
+three-pilots/sprint.csv -text
