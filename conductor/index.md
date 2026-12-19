@@ -7,6 +7,7 @@ This is the entry point for the Sourceright Conductor project context.
 - [Tech stack](tech-stack.md)
 - [Workflow](workflow.md)
 - [Tracks registry](tracks.md)
+- [Shared provider consolidation qualification](tracks/112-shared-provider-consolidation/spec.md)
 - [Requirements](requirements.md)
 - [Implementation order](implementation-order.md)
 - [Improvement backlog](improvement-backlog.md)
