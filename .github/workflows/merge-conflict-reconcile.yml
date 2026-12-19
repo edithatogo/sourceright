@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   reconcile:
+    timeout-minutes: 15
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.name != 'Merge conflict reconciliation' &&
