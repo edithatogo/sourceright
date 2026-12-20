@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - ".github/**"
+      - "scripts/check-workflow-harness.ps1"
+      - "tests/workflow_harness_regressions.py"
       - ".markdownlint-cli2.jsonc"
       - ".vale.ini"
       - ".vale/**"
@@ -15,6 +17,8 @@ on:
     branches: ["main"]
     paths:
       - ".github/**"
+      - "scripts/check-workflow-harness.ps1"
+      - "tests/workflow_harness_regressions.py"
       - ".markdownlint-cli2.jsonc"
       - ".vale.ini"
       - ".vale/**"
@@ -113,6 +117,8 @@ jobs:
       - name: Enforce workflow harness invariants
         shell: pwsh
         run: ./scripts/check-workflow-harness.ps1
+      - name: Exercise workflow policy regressions
+        run: python tests/workflow_harness_regressions.py
       - name: Install zizmor
         run: python -m pip install zizmor==1.14.2
       - name: Security-lint workflows
