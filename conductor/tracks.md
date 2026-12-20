@@ -1,4 +1,8 @@
-# Sourceright Conductor Tracks
+# Project Tracks
+
+## [ ] Track: research_software_registry_readiness_20260721
+
+[Specification and plan](./tracks/research_software_registry_readiness_20260721/)
 
 Registry reconciliation note: historical track-number collisions remain explicit for Track 83 (Janeway reconnaissance versus VS Code/Open VSX submission) and Track 90 (citation interoperability versus Cline marketplace submission). The canonical identity is the full track title and directory slug; no evidence is inferred across colliding numbers.
 
@@ -125,3 +129,5 @@ Sourceright work is organised as numbered Conductor tracks. Tracks 00-12 establi
 | 107 Samvera Hyrax workflow trial | completed | Trial Hyrax repository metadata extraction with deployment and community-contribution gates. GitHub issue #52; Project #17. |
 | 108 Report diagnostics and CSL-only workspaces | completed | Make report behavior actionable for malformed/legacy verification sidecars and useful for CSL-only workspaces. GitHub issues #18 and #19. |
 | 109 Australian legal citation precision | completed | Improve full Australian neutral-citation extraction, prose rejection, provider hints, and explicit review confidence without changing the CSL boundary. GitHub issue #17. |
+| 110 [Scoped evidence consumers](tracks/110-scoped-evidence-consumers/spec.md) | planned | Extend the existing provenance layer with consumer-bound source/span checks and separately typed support observations; no semantic-truth, local-runtime or downstream compatibility claim. |
+| 111 [Quantitative table and claim provenance](tracks/111-quantitative-table-claim-provenance/spec.md) | planned | Add cell-level HTML/XLSX/CSV/PDF quantitative estimate, confidence-interval, and footnote/caution-flag provenance sidecars for official statistical releases consumed by `tobac` and `searchright`. |
