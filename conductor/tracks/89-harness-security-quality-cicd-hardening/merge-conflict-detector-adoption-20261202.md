@@ -1,6 +1,6 @@
 # Merge-conflict observer adoption — 2 December 2026
 
-## Task scope
+## Historical task scope (2–17 December 2026)
 
 This Track 89 maintenance task adds the read-only observer caller, adapts
 `scripts/check-workflow-harness.ps1` to its single reviewed reusable job and
@@ -82,3 +82,35 @@ merge before normal protected integration and main readback.
 Remove the observer, source contract and this record and revert only the scoped
 harness compatibility change. Existing workflow files, Track 89 plan entries,
 dependency locks and release settings need no reset.
+
+## Current integration — 20 December 2026
+
+Main commit `99fcb7d11e3191fbc921dfa125126ccf8731ce07` already includes
+PR #185's observer. This continuation preserves that caller byte for byte,
+including its restricted completed-workflow triggers and central revision
+`3723466f0686592669a08f1d5f0df8f0b5e0cfa0`. The historical results above describe the earlier candidate.
+
+The retained observer-specific proof now uses
+`merge-conflict-reconcile-source-20261220.json`. The current caller SHA-256 is
+`fc35a5ee36eadad6985577be4bb938e6ac91ebe1ee46763aa1ef5c8a5ad212fb`; the central workflow Git blob is
+`d63877df190fcf1fc0ab3e91d91c70144d552582` and its SHA-256 is
+`742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653`. The checked source keeps a 12-minute timeout.
+The older source contract remains historical evidence.
+
+Current main's general support for job-level reusable workflows remains in
+place. Only the named observer must match its exact retained caller and source
+contract. Ordinary job timeouts, SHA pins and checkout credentials are checked
+as before. The existing Quality job also runs native regression cases for
+the observer proof and the ordinary workflow rules.
+
+Native PowerShell 7.7.0 passes the complete 23-workflow harness and all 30
+regression cases on Linux. The cases cover both valid callers, changed caller
+authority and triggers, missing or altered source evidence, symbolic links,
+size bounds, ordinary job timeouts, action pins and checkout credentials.
+`git diff --check` passes. Hosted required checks and receiving-main readback
+remain integration gates; these focused checks do not qualify the Rust matrix.
+
+To roll back this continuation, revert only the observer-specific proof,
+20 December contract and added regression step. Preserve PR #185's deployed
+caller and current main's general reusable-workflow support. The earlier
+rollback section applies only to the historical adoption candidate.

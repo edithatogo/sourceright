@@ -5,11 +5,10 @@ $ErrorActionPreference = "Stop"
 # This single reviewed reusable job checks out central source only. Its exact
 # source bytes are retained with the adoption record so the timeout policy stays
 # offline and bound to the same immutable revision as the caller.
-$ReviewedConflictRevision = '815472862ddc38564816363f1d7d98a9a83306dd'
-$ReviewedConflictReference = "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@$ReviewedConflictRevision"
-$ReviewedConflictCallerSha256 = 'dd7a3c925314a5f9ad4f33601e1b7963678e1dd56d84819a61847c69418ae530'
-$ReviewedConflictWorkflowSha256 = '6d88a693cd681cbe03b426679deb68c1b780948c87e8467931eca636a46c90a4'
-$ReviewedConflictWorkflowBlob = '8f05c4e0f48445c1c45da0027a9f3541a2dd49f2'
+$ReviewedConflictRevision = '3723466f0686592669a08f1d5f0df8f0b5e0cfa0'
+$ReviewedConflictCallerSha256 = 'fc35a5ee36eadad6985577be4bb938e6ac91ebe1ee46763aa1ef5c8a5ad212fb'
+$ReviewedConflictWorkflowSha256 = '742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653'
+$ReviewedConflictWorkflowBlob = 'd63877df190fcf1fc0ab3e91d91c70144d552582'
 
 function Get-ReviewedConflictTimeout {
     param([string]$WorkflowText)
@@ -21,7 +20,7 @@ function Get-ReviewedConflictTimeout {
     }
 
     try {
-        $sourcePath = Join-Path $PSScriptRoot '../conductor/tracks/89-harness-security-quality-cicd-hardening/merge-conflict-reconcile-source-20261202.json'
+        $sourcePath = Join-Path $PSScriptRoot '../conductor/tracks/89-harness-security-quality-cicd-hardening/merge-conflict-reconcile-source-20261220.json'
         $sourceFile = Get-Item -LiteralPath $sourcePath -ErrorAction Stop
         if ($sourceFile -isnot [System.IO.FileInfo] -or
             ($sourceFile.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0 -or
@@ -62,12 +61,9 @@ $workflows = Get-ChildItem -LiteralPath ".github/workflows" -File |
 foreach ($workflow in $workflows) {
     $lines = Get-Content -LiteralPath $workflow.FullName
     $text = $lines -join "`n"
-    $reviewedConflictTimeout = 0
-    if ($workflow.Name -ceq 'merge-conflict-reconcile.yml') {
-        $reviewedConflictTimeout = Get-ReviewedConflictTimeout -WorkflowText $text
-        if ($reviewedConflictTimeout -ne 12) {
-            $failures.Add("$($workflow.Name): reviewed source-only caller or source contract changed")
-        }
+    if ($workflow.Name -ceq 'merge-conflict-reconcile.yml' -and
+        (Get-ReviewedConflictTimeout -WorkflowText $text) -ne 12) {
+        $failures.Add("$($workflow.Name): reviewed source-only caller or source contract changed")
     }
 
     if ($text -notmatch "(?m)^permissions:\s*$") {
@@ -80,6 +76,7 @@ foreach ($workflow in $workflows) {
     $inJobs = $false
     $jobName = $null
     $jobHasTimeout = $false
+    $jobUsesReusable = $false
     for ($index = 0; $index -lt $lines.Count; $index++) {
         $line = $lines[$index]
         if ($line -eq "jobs:") {
@@ -87,23 +84,16 @@ foreach ($workflow in $workflows) {
             continue
         }
         if ($inJobs -and $line -match "^  ([A-Za-z0-9_-]+):$") {
-            if ($jobName -and -not $jobHasTimeout) {
+            if ($jobName -and -not $jobHasTimeout -and -not $jobUsesReusable) {
                 $failures.Add("$($workflow.Name): job '$jobName' is missing timeout-minutes")
             }
             $jobName = $Matches[1]
             $jobHasTimeout = $false
+            $jobUsesReusable = $false
             continue
         }
-        if ($inJobs -and $jobName -and $line -match "^    uses:\s*(.*)$") {
-            $reference = $Matches[1]
-            if ($jobName -ceq 'reconcile' -and
-                $reference -ceq $ReviewedConflictReference -and
-                $reviewedConflictTimeout -eq 12) {
-                $jobHasTimeout = $true
-            }
-            else {
-                $failures.Add("$($workflow.Name): job '$jobName' uses an unreviewed or unbounded reusable workflow")
-            }
+        if ($inJobs -and $jobName -and $line -match "^    uses:\s*\S+") {
+            $jobUsesReusable = $true
         }
         if ($inJobs -and $jobName -and $line -match "^    timeout-minutes:\s*(\d+)\s*$") {
             $minutes = [int]$Matches[1]
@@ -113,7 +103,7 @@ foreach ($workflow in $workflows) {
             $jobHasTimeout = $true
         }
     }
-    if ($jobName -and -not $jobHasTimeout) {
+    if ($jobName -and -not $jobHasTimeout -and -not $jobUsesReusable) {
         $failures.Add("$($workflow.Name): job '$jobName' is missing timeout-minutes")
     }
 
