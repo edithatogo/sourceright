@@ -87,6 +87,7 @@ pub enum CitationReconciliationIssueType {
     AmbiguousMatch,
     MixedStyleManuscript,
     TitleFallbackMatch,
+    MalformedNumericCitation,
 }
 
 impl CitationReconciliationIssueType {
@@ -99,6 +100,7 @@ impl CitationReconciliationIssueType {
             Self::AmbiguousMatch => "ambiguous_match",
             Self::MixedStyleManuscript => "mixed_style_manuscript",
             Self::TitleFallbackMatch => "title_fallback_match",
+            Self::MalformedNumericCitation => "malformed_numeric_citation",
         }
     }
 }
@@ -107,9 +109,9 @@ pub fn reconcile_citations(text: &str, references: &CslDocument) -> CitationReco
     let occurrences = extract_citation_occurrences(text);
     let reference_index = ReferenceIndex::new(references);
     let mut matches = Vec::new();
-    let mut issues = Vec::new();
+    let mut issues = numeric_group_diagnostics(text);
     let mut cited_ids = BTreeSet::new();
-    let mut citation_counts = BTreeMap::<String, usize>::new();
+    let mut seen_numeric = BTreeSet::new();
     let mut last_numeric = 0;
     let has_author_date = occurrences
         .iter()
@@ -135,13 +137,14 @@ pub fn reconcile_citations(text: &str, references: &CslDocument) -> CitationReco
         if occurrence.style == CitationStyle::Numeric
             && let Ok(number) = occurrence.key.parse::<usize>()
         {
-            if number < last_numeric {
+            if seen_numeric.insert(number) && number < last_numeric {
                 issues.push(CitationReconciliationIssue {
                     issue_type: CitationReconciliationIssueType::NumericOrder,
                     reference_id: None,
                     citation_text: Some(occurrence.text.clone()),
-                    message: "Numeric citation appears after a higher numbered citation."
-                        .to_string(),
+                    message:
+                        "First use of numeric citation appears after a higher numbered first use."
+                            .to_string(),
                 });
             }
             last_numeric = last_numeric.max(number);
@@ -154,9 +157,6 @@ pub fn reconcile_citations(text: &str, references: &CslDocument) -> CitationReco
                 match_source,
             } => {
                 cited_ids.insert(reference_id.clone());
-                if occurrence.style != CitationStyle::Identifier {
-                    *citation_counts.entry(reference_id.clone()).or_default() += 1;
-                }
                 if match_source == ReferenceMatchSource::TitleFallback {
                     issues.push(CitationReconciliationIssue {
                         issue_type: CitationReconciliationIssueType::TitleFallbackMatch,
@@ -190,18 +190,6 @@ pub fn reconcile_citations(text: &str, references: &CslDocument) -> CitationReco
         }
     }
 
-    for (reference_id, count) in citation_counts {
-        if count > 1 {
-            issues.push(CitationReconciliationIssue {
-                issue_type: CitationReconciliationIssueType::DuplicateCitation,
-                reference_id: Some(reference_id),
-                citation_text: None,
-                message: "Reference is cited more than once; check whether repeated citation is intended."
-                    .to_string(),
-            });
-        }
-    }
-
     for item in &references.items {
         if !cited_ids.contains(&item.id) {
             issues.push(CitationReconciliationIssue {
@@ -221,12 +209,58 @@ pub fn reconcile_citations(text: &str, references: &CslDocument) -> CitationReco
 }
 
 pub fn extract_citation_occurrences(text: &str) -> Vec<CitationOccurrence> {
+    extract_citation_occurrences_with_budget(text, None)
+        .expect("unbudgeted citation extraction cannot exhaust a budget")
+}
+
+/// Bound intermediate occurrences and copied citation text before expansion.
+/// The legacy public extractor uses the same grammar without this opt-in budget.
+pub(crate) fn extract_citation_occurrences_bounded(
+    text: &str,
+    max_occurrences: usize,
+    max_text_bytes: usize,
+) -> Option<Vec<CitationOccurrence>> {
+    extract_citation_occurrences_with_budget(
+        text,
+        Some(CitationBudget {
+            remaining_occurrences: max_occurrences,
+            remaining_text_bytes: max_text_bytes,
+        }),
+    )
+}
+
+struct CitationBudget {
+    remaining_occurrences: usize,
+    remaining_text_bytes: usize,
+}
+
+fn reserve_citations(
+    budget: &mut Option<CitationBudget>,
+    count: usize,
+    text_bytes_each: usize,
+) -> Option<()> {
+    if let Some(budget) = budget {
+        let occurrences = budget.remaining_occurrences.checked_sub(count)?;
+        let text_bytes = budget
+            .remaining_text_bytes
+            .checked_sub(count.checked_mul(text_bytes_each)?)?;
+        budget.remaining_occurrences = occurrences;
+        budget.remaining_text_bytes = text_bytes;
+    }
+    Some(())
+}
+
+fn extract_citation_occurrences_with_budget(
+    text: &str,
+    mut budget: Option<CitationBudget>,
+) -> Option<Vec<CitationOccurrence>> {
     let mut occurrences = Vec::new();
     for (line_index, line) in text.lines().enumerate() {
-        let masked_ranges = extract_latex_citations(line, line_index + 1, &mut occurrences);
+        let masked_ranges =
+            extract_latex_citations(line, line_index + 1, &mut occurrences, &mut budget)?;
         let masked_line = mask_ranges(line, &masked_ranges);
-        extract_parenthetical(&masked_line, line_index + 1, &mut occurrences);
-        extract_numeric(&masked_line, line_index + 1, &mut occurrences);
+        extract_parenthetical(&masked_line, line_index + 1, &mut occurrences, &mut budget)?;
+        extract_numeric(&masked_line, line_index + 1, &mut occurrences, &mut budget)?;
     }
     if occurrences
         .iter()
@@ -234,14 +268,15 @@ pub fn extract_citation_occurrences(text: &str) -> Vec<CitationOccurrence> {
     {
         occurrences.retain(|occurrence| occurrence.style == CitationStyle::Identifier);
     }
-    occurrences
+    Some(occurrences)
 }
 
 fn extract_latex_citations(
     line: &str,
     line_number: usize,
     occurrences: &mut Vec<CitationOccurrence>,
-) -> Vec<(usize, usize)> {
+    budget: &mut Option<CitationBudget>,
+) -> Option<Vec<(usize, usize)>> {
     let bytes = line.as_bytes();
     let mut cursor = 0;
     let mut masked_ranges = Vec::new();
@@ -281,11 +316,17 @@ fn extract_latex_citations(
             continue;
         };
 
+        // Count borrowed keys before cloning the full command for each key.
+        reserve_citations(
+            budget,
+            split_latex_citation_keys(key_group).count(),
+            group_end - command_start,
+        )?;
         for key in split_latex_citation_keys(key_group) {
             occurrences.push(CitationOccurrence {
                 text: line[command_start..group_end].to_string(),
                 style: CitationStyle::Identifier,
-                key,
+                key: key.to_owned(),
                 span: format!("line:{line_number}:{}-{group_end}", command_start + 1),
             });
         }
@@ -294,7 +335,7 @@ fn extract_latex_citations(
         cursor = group_end;
     }
 
-    masked_ranges
+    Some(masked_ranges)
 }
 
 fn is_latex_citation_command(command_name: &str) -> bool {
@@ -380,13 +421,11 @@ fn find_balanced_latex_group(
     None
 }
 
-fn split_latex_citation_keys(key_group: &str) -> Vec<String> {
+fn split_latex_citation_keys(key_group: &str) -> impl Iterator<Item = &str> {
     key_group
         .split(',')
         .map(str::trim)
         .filter(|key| !key.is_empty())
-        .map(ToOwned::to_owned)
-        .collect()
 }
 
 fn mask_ranges(line: &str, ranges: &[(usize, usize)]) -> String {
@@ -412,7 +451,8 @@ fn extract_parenthetical(
     line: &str,
     line_number: usize,
     occurrences: &mut Vec<CitationOccurrence>,
-) {
+    budget: &mut Option<CitationBudget>,
+) -> Option<()> {
     let mut cursor = 0;
     while let Some(start) = line[cursor..].find('(') {
         let absolute_start = cursor + start;
@@ -422,6 +462,7 @@ fn extract_parenthetical(
         let absolute_end = absolute_start + end + 1;
         let candidate = &line[absolute_start..absolute_end];
         if candidate.contains(',') && candidate.chars().any(|ch| ch.is_ascii_digit()) {
+            reserve_citations(budget, 1, candidate.len())?;
             occurrences.push(CitationOccurrence {
                 text: candidate.to_string(),
                 style: CitationStyle::AuthorDate,
@@ -431,28 +472,102 @@ fn extract_parenthetical(
         }
         cursor = absolute_end;
     }
+    Some(())
 }
 
-fn extract_numeric(line: &str, line_number: usize, occurrences: &mut Vec<CitationOccurrence>) {
-    let mut cursor = 0;
-    while let Some(start) = line[cursor..].find('[') {
-        let absolute_start = cursor + start;
-        let Some(end) = line[absolute_start..].find(']') else {
-            break;
-        };
-        let absolute_end = absolute_start + end + 1;
-        let candidate = &line[absolute_start..absolute_end];
-        let key = candidate.trim_matches(['[', ']']).trim();
-        if key.chars().all(|ch| ch.is_ascii_digit()) && !key.is_empty() {
-            occurrences.push(CitationOccurrence {
-                text: candidate.to_string(),
-                style: CitationStyle::Numeric,
-                key: key.to_string(),
-                span: format!("line:{line_number}:{}-{absolute_end}", absolute_start + 1),
-            });
+// Scan balanced bracket surfaces atomically so nested or unclosed numeric
+// candidates can never leak partial valid citations.
+fn bracket_surfaces(line: &str) -> Vec<(usize, usize)> {
+    let mut surfaces = Vec::new();
+    let mut depth = 0usize;
+    let mut start = 0;
+    for (offset, ch) in line.char_indices() {
+        if ch == '[' {
+            if depth == 0 {
+                start = offset;
+            }
+            depth += 1;
+        } else if ch == ']' && depth > 0 {
+            depth -= 1;
+            if depth == 0 {
+                surfaces.push((start, offset + 1));
+            }
         }
-        cursor = absolute_end;
     }
+    if depth > 0 {
+        surfaces.push((start, line.len()));
+    }
+    surfaces
+}
+
+fn extract_numeric(
+    line: &str,
+    line_number: usize,
+    occurrences: &mut Vec<CitationOccurrence>,
+    budget: &mut Option<CitationBudget>,
+) -> Option<()> {
+    for (start, end) in bracket_surfaces(line) {
+        let candidate = &line[start..end];
+        let Some(key) = candidate
+            .strip_prefix('[')
+            .and_then(|s| s.strip_suffix(']'))
+        else {
+            continue;
+        };
+        if let Ok(keys) = parse_numeric_group(key) {
+            reserve_citations(budget, keys.len(), candidate.len())?;
+            for key in keys {
+                occurrences.push(CitationOccurrence {
+                    text: candidate.to_string(),
+                    style: CitationStyle::Numeric,
+                    key: key.to_string(),
+                    span: format!("line:{line_number}:{}-{end}", start + 1),
+                });
+            }
+        }
+    }
+    Some(())
+}
+
+// Bound expansion and reject the entire malformed group rather than silently
+// inventing a partial citation. Spans refer to UTF-8 byte positions in input.
+fn parse_numeric_group(value: &str) -> Result<Vec<usize>, ()> {
+    if value.is_empty() || value.len() > 4096 {
+        return Err(());
+    }
+    // Sourceright deliberately admits 1,000 members and em dashes; CiteWeft's
+    // reference model uses 256 members without em dashes. Keep adapter policy
+    // explicit while sharing the integer/range grammar and overflow checks.
+    ::citeweft::numeric_callout::parse_numeric_group(value, 1000, true).ok_or(())
+}
+
+fn numeric_group_diagnostics(text: &str) -> Vec<CitationReconciliationIssue> {
+    let mut issues = Vec::new();
+    for (line_index, line) in text.lines().enumerate() {
+        let mut ignored = Vec::new();
+        let ranges = extract_latex_citations(line, line_index + 1, &mut ignored, &mut None)
+            .expect("unbudgeted citation extraction cannot exhaust a budget");
+        let line = mask_ranges(line, &ranges);
+        for (start, end) in bracket_surfaces(&line) {
+            let surface = &line[start..end];
+            let candidate = &surface[1..];
+            let numeric_like = candidate
+                .trim_start_matches(|ch: char| ch == '[' || ch.is_whitespace())
+                .starts_with(|ch: char| ch.is_ascii_digit());
+            let valid = candidate
+                .strip_suffix(']')
+                .is_some_and(|s| parse_numeric_group(s).is_ok());
+            if numeric_like && !valid {
+                issues.push(CitationReconciliationIssue {
+                    issue_type: CitationReconciliationIssueType::MalformedNumericCitation,
+                    reference_id: None,
+                    citation_text: Some(surface.chars().take(160).collect()),
+                    message: format!("Malformed or oversized numeric group at line:{}:{}-{end}; review manually (maximum 1000 expanded entries).", line_index + 1, start + 1),
+                });
+            }
+        }
+    }
+    issues
 }
 
 fn citation_author_phrase(candidate: &str) -> String {
@@ -923,7 +1038,163 @@ mod tests {
     use serde_json::json;
 
     use super::*;
+
+    #[test]
+    fn bounded_latex_checks_whole_group_before_emitting_any_copies() {
+        let command = r"\cite{a,b,a}";
+        for (count, bytes) in [(2, usize::MAX), (3, command.len() * 3 - 1)] {
+            let mut occurrences = Vec::new();
+            let mut budget = Some(CitationBudget {
+                remaining_occurrences: count,
+                remaining_text_bytes: bytes,
+            });
+            assert!(extract_latex_citations(command, 1, &mut occurrences, &mut budget).is_none());
+            assert!(occurrences.is_empty());
+        }
+        let expected = extract_citation_occurrences(command);
+        assert_eq!(
+            extract_citation_occurrences_bounded(command, 3, command.len() * 3),
+            Some(expected)
+        );
+        let two_commands = format!("{command} {command}");
+        assert!(extract_citation_occurrences_bounded(&two_commands, 5, usize::MAX).is_none());
+        assert!(
+            extract_citation_occurrences_bounded(&two_commands, 6, command.len() * 6 - 1).is_none()
+        );
+    }
+
+    #[test]
+    fn bounded_extraction_preserves_shared_grammar_and_counts_discarded_styles() {
+        let text = "Café cites useful work (Smith, 2024) [1–3].\r\n";
+        let expected = extract_citation_occurrences(text);
+        let copied_bytes = expected.iter().map(|item| item.text.len()).sum();
+        assert_eq!(expected.len(), 4);
+        assert_eq!(
+            extract_citation_occurrences_bounded(text, 4, copied_bytes),
+            Some(expected)
+        );
+        assert!(extract_citation_occurrences_bounded(text, 3, usize::MAX).is_none());
+        assert!(extract_citation_occurrences_bounded(text, 4, copied_bytes - 1).is_none());
+
+        // Identifier dominance still discards other styles, but intermediate
+        // copies are budgeted before that legacy filtering step.
+        let mixed = format!("{text}\\cite{{alpha,beta,alpha}}");
+        assert_eq!(extract_citation_occurrences(mixed.as_str()).len(), 3);
+        assert!(extract_citation_occurrences_bounded(&mixed, 3, usize::MAX).is_none());
+        assert_eq!(
+            extract_citation_occurrences_bounded(&mixed, 7, usize::MAX),
+            Some(extract_citation_occurrences(&mixed))
+        );
+    }
     use crate::csl::CslItem;
+
+    #[test]
+    fn grouped_numeric_ranges_preserve_source_spans() {
+        let found = extract_citation_occurrences("é [1, 2–4] then [2]");
+        assert_eq!(
+            found.iter().map(|x| x.key.as_str()).collect::<Vec<_>>(),
+            ["1", "2", "3", "4", "2"]
+        );
+        assert!(
+            found[..4]
+                .iter()
+                .all(|x| x.text == "[1, 2–4]" && x.span == "line:1:4-13")
+        );
+    }
+
+    #[test]
+    fn shared_numeric_parser_preserves_consumer_bounds() {
+        assert_eq!(parse_numeric_group("1—1000").unwrap().len(), 1000);
+        assert!(parse_numeric_group("1—1001").is_err());
+        assert_eq!(parse_numeric_group("1-999,1").unwrap().len(), 1000);
+        assert!(parse_numeric_group("1-1000,1").is_err());
+        assert_eq!(
+            parse_numeric_group(&format!("1{}", " ".repeat(4095))),
+            Ok(vec![1])
+        );
+        assert!(parse_numeric_group(&format!("1{}", " ".repeat(4096))).is_err());
+    }
+
+    #[test]
+    fn shared_numeric_parser_keeps_dash_surfaces_and_unicode_crlf_spans() {
+        for (dash, span) in [
+            ('-', "line:2:4-10"),
+            ('–', "line:2:4-12"),
+            ('—', "line:2:4-12"),
+        ] {
+            let surface = format!("[1{dash}3,1]");
+            let text = format!("Māori 🧬\r\né {surface}");
+            let found = extract_citation_occurrences(&text);
+            assert_eq!(
+                found
+                    .iter()
+                    .map(|entry| entry.key.as_str())
+                    .collect::<Vec<_>>(),
+                ["1", "2", "3", "1"]
+            );
+            assert!(
+                found
+                    .iter()
+                    .all(|entry| entry.text == surface && entry.span == span)
+            );
+        }
+    }
+
+    #[test]
+    fn numeric_order_tracks_first_use_not_repeats() {
+        let refs = CslDocument { items: vec![] };
+        let report = reconcile_citations("[1] [2] [1] [3]", &refs);
+        assert!(
+            !report
+                .issues
+                .iter()
+                .any(|x| x.issue_type == CitationReconciliationIssueType::NumericOrder)
+        );
+        let report = reconcile_citations("[1] [3] [2]", &refs);
+        assert!(
+            report
+                .issues
+                .iter()
+                .any(|x| x.issue_type == CitationReconciliationIssueType::NumericOrder)
+        );
+    }
+
+    #[test]
+    fn malformed_numeric_groups_are_bounded_and_reported() {
+        let refs = CslDocument { items: vec![] };
+        for source in [
+            "[3-1]",
+            "[1,,2]",
+            "[0]",
+            "[1-999999999999999999999999]",
+            "[1-10001]",
+            "[[1]]",
+            "[1,foo]",
+            "[1;2]",
+            "[1,[2]]",
+            "[1,2",
+        ] {
+            let report = reconcile_citations(source, &refs);
+            assert!(report.occurrences.is_empty(), "{source}");
+            assert!(
+                report
+                    .issues
+                    .iter()
+                    .any(|x| x.issue_type.as_str() == "malformed_numeric_citation"),
+                "{source}"
+            );
+        }
+    }
+
+    #[test]
+    fn prose_brackets_are_not_malformed_numeric_groups() {
+        let report = reconcile_citations(
+            "[text] [see appendix] [https://example.org]",
+            &CslDocument { items: vec![] },
+        );
+        assert!(report.occurrences.is_empty());
+        assert!(report.issues.is_empty());
+    }
 
     #[test]
     fn latex_citations_match_reference_ids() {
@@ -1344,7 +1615,7 @@ mod tests {
 
         assert!(issue_types.contains(&CitationReconciliationIssueType::NumericOrder));
         assert!(issue_types.contains(&CitationReconciliationIssueType::MissingReference));
-        assert!(issue_types.contains(&CitationReconciliationIssueType::DuplicateCitation));
+        assert!(!issue_types.contains(&CitationReconciliationIssueType::DuplicateCitation));
         assert!(!issue_types.contains(&CitationReconciliationIssueType::UncitedReference));
     }
 

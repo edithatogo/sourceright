@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edithatogo.github.io/sourceright/schemas/sourceright.provenance-report.v2.schema.json",
+  "title": "Sourceright citation linkage report v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "semantic_support",
+    "graph",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "sourceright.provenance_report.v2"
+    },
+    "semantic_support": {
+      "const": "not_assessed"
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "claims",
+        "sources",
+        "links"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "span": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "citation_text",
+        "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation_text": {
+          "type": "string"
+        },
+        "span": {
+          "type": "string"
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "source_id",
+        "citation_relation",
+        "semantic_support"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation_relation": {
+          "enum": [
+            "citation_text_match",
+            "line_proximity"
+          ],
+          "description": "Citation surface text on the same line, or citation elsewhere on that line. Neither proves identity, exact attachment or semantic support."
+        },
+        "semantic_support": {
+          "const": "not_assessed"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "issue_type",
+        "claim_id",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "issue_type": {
+          "enum": [
+            "no_detected_citation",
+            "quote_without_citation",
+            "proximity_only"
+          ]
+        },
+        "claim_id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "description": "Citation text matches and same-line proximity only. No source content is inspected and semantic support is always not_assessed."
+}

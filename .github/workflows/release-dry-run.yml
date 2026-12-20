@@ -45,21 +45,51 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - name: Build release
         run: cargo build --release --locked
-      - name: Package crate
-        run: cargo package --locked
-      - name: Generate Cargo dependency SBOM
+      - name: Determine crates.io publication boundary
+        id: crate-publication
         shell: bash
-        run: cargo metadata --locked --format-version 1 > target/sourceright-cargo-sbom.json
-      - name: Install cargo-deny
-        run: cargo install cargo-deny --locked
+        run: |
+          if grep -q 'citeweft' Cargo.toml && grep -q 'git' Cargo.toml; then
+            echo "publishable=false" >> "$GITHUB_OUTPUT"
+            echo "Crates.io dry-run deferred: CiteWeft is currently consumed from its stable Git tag and is not published on crates.io."
+          else
+            echo "publishable=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Package crate
+        if: steps.crate-publication.outputs.publishable == 'true'
+        run: cargo package --locked
+      - name: Inventory exact locked Rust dependencies
+        uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@bc76f1fbe0fa87a1371eadc06b08f54b48c623f7
+        with:
+          lockfile: Cargo.lock
+          output: target/sourceright.dependencies.cdx.json
+          name: sourceright
+          source-sha: ${{ github.sha }}
+      - name: Scan release preparation dependencies
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@bc76f1fbe0fa87a1371eadc06b08f54b48c623f7
+        with:
+          sbom: target/sourceright.dependencies.cdx.json
+          mode: enforce
+          severity-cutoff: critical
+          artifact-name: grype-sourceright-dry-run
+          output-directory: .grype/dry-run-report
+          source-sha: ${{ github.sha }}
+      - name: Install checksum-verified cargo-deny 0.22.0
+        shell: bash
+        run: bash scripts/install-cargo-deny.sh
       - name: Dependency policy
         shell: bash
         run: |
@@ -77,12 +107,25 @@ jobs:
           fi
       - name: Verify dependency SBOM
         shell: bash
-        run: test -s target/sourceright-cargo-sbom.json
+        run: test -s target/sourceright.dependencies.cdx.json
+      - name: Verify package checksum manifest
+        if: steps.crate-publication.outputs.publishable == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd target/package
+          sha256sum -- ./*.crate > crate-sha256sums.txt
+          sha256sum --check crate-sha256sums.txt
       - name: Generate dry-run package attestation
-        uses: actions/attest-build-provenance@43d14bc2b83dec42d39ecae14e916627a18bb661 # v3
+        if: steps.crate-publication.outputs.publishable == 'true'
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
         with:
           subject-path: target/package/*.crate
+      - name: Release surface evidence refresh
+        shell: pwsh
+        run: ./scripts/verify-release-surface-refresh.ps1
       - name: Publish dry run
+        if: steps.crate-publication.outputs.publishable == 'true'
         run: cargo publish --dry-run --locked
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

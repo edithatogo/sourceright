@@ -9,3 +9,18 @@
 ## Management
 - [Tracks](./tracks.md)
 
+# Sourceright Conductor
+
+This is the entry point for the Sourceright Conductor project context.
+
+- [Product](product.md)
+- [Product guidelines](product-guidelines.md)
+- [Tech stack](tech-stack.md)
+- [Workflow](workflow.md)
+- [Tracks registry](tracks.md)
+- [Requirements](requirements.md)
+- [Implementation order](implementation-order.md)
+- [Improvement backlog](improvement-backlog.md)
+
+Track-specific specifications and plans live under `conductor/tracks/`; completed
+track records live under `conductor/archive/`.
