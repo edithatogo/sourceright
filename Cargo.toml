@@ -52,13 +52,13 @@ rustdoc-args = ["--cfg", "docsrs"]
 [dependencies]
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
-serde-saphyr = "2.0.0"
-sha2 = "0.10.9"
-citeweft = { version = "0.1.0", git = "https://github.com/edithatogo/citeweft.git", rev = "fb48944c89c00d365745a3610225d3a0ebcb0103" }
-reqwest = { version = "0.12.24", default-features = false, features = ["blocking", "json", "multipart", "native-tls"] }
-toml = "0.8.19"
+serde-saphyr = "3.0.0"
+sha2 = "0.11.3"
+citeweft = { version = "0.1.0", git = "https://github.com/edithatogo/citeweft.git", rev = "e9e85feee92ea12319e0c17d99b70129fa18dcbe" }
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "json", "multipart", "native-tls"] }
+toml = "1.2.3"
 thiserror = "2.0.17"
-roxmltree = "0.20.0"
+roxmltree = "0.21.2"
 zip = { version = "9.0.0", default-features = false, features = ["deflate"] }
 
 [dev-dependencies]
