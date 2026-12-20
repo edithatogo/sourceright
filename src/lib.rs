@@ -33,6 +33,7 @@ pub mod live_providers;
 pub mod plugins;
 pub mod policy;
 pub mod provenance;
+pub mod provenance_revisions;
 pub mod providers;
 pub mod reconcile;
 pub use ::citeweft::reference_model;
@@ -121,9 +122,11 @@ pub use policy::{
     provider_backed_recency_issues, provider_backed_url_archive_issues,
 };
 pub use provenance::{
-    ClaimNode, ClaimSourceLink, ClaimSourceLinkType, EvidenceGraph, ProvenanceIssue,
-    ProvenanceIssueType, ProvenanceReport, SourceNode, analyze_claim_source_provenance,
-    build_evidence_graph,
+    CitationRelation, ClaimNode, ClaimSourceLink, ClaimSourceLinkType, ClaimSourceLinkV2,
+    EvidenceGraph, EvidenceGraphV2, PROVENANCE_REPORT_V2_SCHEMA_VERSION, ProvenanceIssue,
+    ProvenanceIssueType, ProvenanceIssueTypeV2, ProvenanceIssueV2, ProvenanceReport,
+    ProvenanceReportV2, SemanticSupportStatus, SourceNode, analyze_claim_source_provenance,
+    analyze_claim_source_provenance_v2, build_evidence_graph,
 };
 pub use providers::{
     AcademicProvider, AcademicProviderResult, ProviderErrorEvidence, ProviderResultDiagnostic,
