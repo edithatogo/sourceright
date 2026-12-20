@@ -20,6 +20,7 @@ foreach ($workflow in $workflows) {
     $inJobs = $false
     $jobName = $null
     $jobHasTimeout = $false
+    $jobUsesReusable = $false
     for ($index = 0; $index -lt $lines.Count; $index++) {
         $line = $lines[$index]
         if ($line -eq "jobs:") {
@@ -27,12 +28,16 @@ foreach ($workflow in $workflows) {
             continue
         }
         if ($inJobs -and $line -match "^  ([A-Za-z0-9_-]+):$") {
-            if ($jobName -and -not $jobHasTimeout) {
+            if ($jobName -and -not $jobHasTimeout -and -not $jobUsesReusable) {
                 $failures.Add("$($workflow.Name): job '$jobName' is missing timeout-minutes")
             }
             $jobName = $Matches[1]
             $jobHasTimeout = $false
+            $jobUsesReusable = $false
             continue
+        }
+        if ($inJobs -and $jobName -and $line -match "^    uses:\s*\S+") {
+            $jobUsesReusable = $true
         }
         if ($inJobs -and $jobName -and $line -match "^    timeout-minutes:\s*(\d+)\s*$") {
             $minutes = [int]$Matches[1]
@@ -42,7 +47,7 @@ foreach ($workflow in $workflows) {
             $jobHasTimeout = $true
         }
     }
-    if ($jobName -and -not $jobHasTimeout) {
+    if ($jobName -and -not $jobHasTimeout -and -not $jobUsesReusable) {
         $failures.Add("$($workflow.Name): job '$jobName' is missing timeout-minutes")
     }
 

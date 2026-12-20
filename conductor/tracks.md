@@ -1,4 +1,8 @@
-# Sourceright Conductor Tracks
+# Project Tracks
+
+## [ ] Track: research_software_registry_readiness_20260721
+
+[Specification and plan](./tracks/research_software_registry_readiness_20260721/)
 
 Registry reconciliation note: historical track-number collisions remain explicit for Track 83 (Janeway reconnaissance versus VS Code/Open VSX submission) and Track 90 (citation interoperability versus Cline marketplace submission). The canonical identity is the full track title and directory slug; no evidence is inferred across colliding numbers.
 
