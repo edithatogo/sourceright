@@ -440,7 +440,7 @@ fn self_improving_submission_workflow_and_verifiers_are_registered() {
     assert!(workflow.contains("Submission readiness"));
     assert!(workflow.contains("conductor/requirements.md"));
     assert!(workflow.contains("conductor/evidence-ledger.json"));
-    assert!(workflow.contains("actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"));
+    assert!(workflow.contains("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"));
     assert!(workflow.contains("persist-credentials: false"));
     assert!(workflow.contains("verify-submission-readiness.ps1"));
     assert!(workflow.contains("cargo test --locked --test submission_contracts_policy"));
