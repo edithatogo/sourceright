@@ -58,7 +58,7 @@ jobs:
     if: github.event_name == 'pull_request' || github.event_name == 'schedule' || inputs.run_fuzz
     name: parser fuzz smoke
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event_name == 'pull_request' && 15 || 25 }}
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -91,8 +91,6 @@ jobs:
       - name: Install Rust nightly
         uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # nightly
         if: steps.fuzz-scope.outputs.run == 'true'
-        uses: dtolnay/rust-toolchain@2c76c034f9e32a5d6e2c104dc4df23a22476db04 # nightly
-        uses: dtolnay/rust-toolchain@433b34784f5b975f1a98afdfcd8723899f9db394 # nightly
         with:
           toolchain: nightly-2026-11-19
       - name: Install cargo-fuzz

@@ -5,3 +5,4 @@
 3. Record authoritative evidence for external registry actions.
 4. Keep externally gated work open until independently observable.
 
+Canonical contracts: `conductor/requirements.md` and `conductor/evidence-ledger.json`. Review with `$conductor-review`.

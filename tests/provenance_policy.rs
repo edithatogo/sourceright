@@ -13,10 +13,10 @@ fn release_artifacts_have_attestations_and_visible_status_badges() {
 
     assert!(release.contains("attestations: write"));
     assert!(release.contains("actions/attest-build-provenance@"));
-    assert!(release.contains("# v3"));
+    assert!(release.contains("# v4.2.2"));
     assert!(publish_crate.contains("attestations: write"));
     assert!(publish_crate.contains("actions/attest-build-provenance@"));
-    assert!(publish_crate.contains("# v3"));
+    assert!(publish_crate.contains("# v4.2.2"));
     assert!(readme.contains("actions/workflows/release.yml/badge.svg"));
     assert!(readme.contains("actions/workflows/publish-crate.yml/badge.svg"));
     assert!(runbook.contains("attestation"));

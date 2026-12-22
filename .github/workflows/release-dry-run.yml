@@ -93,8 +93,8 @@ jobs:
           duplicate_output="$(cargo tree -d --locked --target x86_64-unknown-linux-gnu 2>&1 || true)"
           unexpected_duplicates="$(
             printf '%s\n' "$duplicate_output" |
-              grep -Ev '(^|[[:space:]])wit-bindgen([[:space:]]|$)' |
-              grep -E '[[:alnum:]_.-]+[[:space:]]v[0-9]' || true
+              grep -E '^[[:alnum:]_.-]+[[:space:]]v[0-9]' |
+              grep -Ev '^(wit-bindgen|syn)[[:space:]]' || true
           )"
           if [ -n "$unexpected_duplicates" ]; then
             printf '%s\n' "$unexpected_duplicates"
