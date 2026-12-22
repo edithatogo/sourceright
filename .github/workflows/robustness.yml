@@ -91,8 +91,6 @@ jobs:
       - name: Install Rust nightly
         uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # nightly
         if: steps.fuzz-scope.outputs.run == 'true'
-        uses: dtolnay/rust-toolchain@2c76c034f9e32a5d6e2c104dc4df23a22476db04 # nightly
-        uses: dtolnay/rust-toolchain@433b34784f5b975f1a98afdfcd8723899f9db394 # nightly
         with:
           toolchain: nightly-2026-11-19
       - name: Install cargo-fuzz
