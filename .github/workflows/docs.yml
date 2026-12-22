@@ -31,7 +31,7 @@ jobs:
           node-version: '24.22.2'
 
       - name: Install docs dependencies
-        run: npm install --prefix docs-site --no-audit --no-fund
+        run: npm ci --prefix docs-site --ignore-scripts --no-audit --no-fund
 
       - name: Check docs
         run: npm run docs:check
