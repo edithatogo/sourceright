@@ -6,12 +6,12 @@ fn read(path: &str) -> String {
 
 #[test]
 fn dependency_updates_cover_runtime_and_workflow_surfaces() {
-    let dependabot = read(".github/dependabot.yml");
+    let renovate = read("renovate.json");
 
-    assert!(dependabot.contains("package-ecosystem: cargo"));
-    assert!(dependabot.contains("package-ecosystem: github-actions"));
-    assert!(dependabot.contains("package-ecosystem: docker"));
-    assert_eq!(dependabot.matches("interval: weekly").count(), 3);
+    assert!(renovate.contains("\"cargo\""));
+    assert!(renovate.contains("\"github-actions\""));
+    assert!(renovate.contains("\"npm\""));
+    assert!(renovate.contains("\"schedule\""));
 }
 
 #[test]
