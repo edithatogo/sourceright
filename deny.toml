@@ -10,7 +10,7 @@ multiple-versions = "deny"
 wildcards = "deny"
 highlight = "all"
 skip = [
-  { crate = "wit-bindgen", reason = "known target-specific WASI split" },
+  { crate = "syn", reason = "transitive proc-macro split across workspace dependencies" },
 ]
 
 [licenses]
