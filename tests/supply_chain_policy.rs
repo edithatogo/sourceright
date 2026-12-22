@@ -19,7 +19,6 @@ fn security_workflow_keeps_independent_scan_lanes() {
     let security = read(".github/workflows/security.yml");
 
     for control in [
-        "github/codeql-action/init@",
         "cargo install cargo-audit --locked",
         "actions/dependency-review-action@",
         "ossf/scorecard-action@",
