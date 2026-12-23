@@ -26,7 +26,7 @@ jobs:
     environment: mcp-registry
     env:
       MCP_PUBLISHER_VERSION: v1.7.8
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.fork == false && github.event.workflow_run.head_repository.full_name == github.repository)
     steps:
       - name: Resolve source ref
         id: source-ref
