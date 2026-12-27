@@ -143,7 +143,7 @@ function escapeYamlValue(value) {
       value.includes('>')
     ) {
       // Escape double quotes and wrap in double quotes
-      return `"${value.replace(/"/g, '\\"')}"`;
+      return `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
     }
     return value;
   }

@@ -260,7 +260,7 @@ export function calculateConfidenceScore(citation, originalCitation = {}) {
   // Factor 5: URL/DOI validity
   if (citation.URL) {
     // Check if URL looks valid
-    const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+    const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)\/?$/;
     if (urlRegex.test(citation.URL)) {
       score += 0.05;
     }
@@ -857,7 +857,7 @@ function escapeYamlValue(value) {
       value.includes('>')
     ) {
       // Escape double quotes and wrap in double quotes
-      return `"${value.replace(/"/g, '\\"')}"`;
+      return `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
     }
     return value;
   }
