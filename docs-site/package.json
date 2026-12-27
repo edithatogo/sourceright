@@ -28,6 +28,7 @@
     "vite": "8.4.4",
     "js-yaml": "4.3.2",
     "esbuild": "0.28.1",
-    "css-what": "8.1.0"
+    "css-what": "8.1.0",
+    "domutils": ">=4.1.0"
   }
 }
