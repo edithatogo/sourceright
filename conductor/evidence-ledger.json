@@ -584,6 +584,17 @@
         "No Qwen CLI extension publish or acceptance is claimed."
       ]
     },
+    "89-harness-security-quality-cicd-hardening": {
+      "category": "foundation",
+      "evidence_level": "fixture-backed",
+      "allowed_claims": [
+        "The workflow harness checks the exact conflict observer and its reviewed source. Regression fixtures cover the cache read limit.",
+        "An owner-only manual caller proposes maintenance changes after the same workflow checks run on the base and candidate."
+      ],
+      "blockers": [
+        "A live branch publication and a maintainer decision remain outside the fixture evidence."
+      ]
+    },
     "89-opencode-plugin-submission-and-acceptance": {
       "category": "publication",
       "evidence_level": "planned",

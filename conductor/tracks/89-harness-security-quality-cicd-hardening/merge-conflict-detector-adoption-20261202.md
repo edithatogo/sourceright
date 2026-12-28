@@ -114,3 +114,22 @@ To roll back this continuation, revert only the observer-specific proof,
 20 December contract and added regression step. Preserve PR #185's deployed
 caller and current main's general reusable-workflow support. The earlier
 rollback section applies only to the historical adoption candidate.
+
+## Cache access and manual maintenance on 28 December 2026
+
+The observer now limits cache access to reads. Its updated caller SHA-256 is
+`3cce4da15da54ac26b6dc48f7d3df297d8e47e0415c2d11d676478b3e9417a71`.
+The source, triggers, permissions and 12-minute timeout are unchanged.
+The workflow harness rejects the previous digest, a missing cache limit and
+write access. Quality uses actionlint 1.17.1 to check this syntax.
+
+For a maintenance proposal, the repository owner can run **Local agent
+maintenance** on the default branch. The caller pins the workflow and
+tools to `06cbb4d763719f0ef00ea22b519c9f496482b8de`. It uses a local model
+on a standard public Linux runner. The workflow harness and its regression
+tests run before and after the proposed change.
+
+Review the preview and checks first. To request a new candidate branch,
+set `dry_run` to false and `allow_write_branch` to true. Inspect that new
+diff before opening a pull request. The workflow cannot approve or merge it.
+The maintainer still reviews changes under the harness track.

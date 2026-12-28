@@ -96,7 +96,7 @@ jobs:
         with:
           python-version: "3.15.2"
       - name: Install actionlint
-        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+        run: go install actionlint.kjanat.dev/cmd/actionlint@v1.17.1
       - name: Lint workflows
         run: actionlint
       - name: Enforce workflow harness invariants

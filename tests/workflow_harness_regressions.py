@@ -127,6 +127,8 @@ def changed_contract_case(key, value):
 
 
 CALLER_CHANGES = {
+    'missing_cache_limit': ('    cache-mode: read\n', ''),
+    'write_cache': ('cache-mode: read', 'cache-mode: write'),
     'mutable_pin': ('@' + REVISION, '@main'),
     'different_immutable_pin': ('@' + REVISION, '@' + '1' * 40),
     'mismatched_source_input': ('standards_revision: ' + REVISION, 'standards_revision: ' + '1' * 40),
