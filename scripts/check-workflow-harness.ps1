@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 # source bytes are retained with the adoption record so the timeout policy stays
 # offline and bound to the same immutable revision as the caller.
 $ReviewedConflictRevision = '3723466f0686592669a08f1d5f0df8f0b5e0cfa0'
-$ReviewedConflictCallerSha256 = 'fc35a5ee36eadad6985577be4bb938e6ac91ebe1ee46763aa1ef5c8a5ad212fb'
+$ReviewedConflictCallerSha256 = '3cce4da15da54ac26b6dc48f7d3df297d8e47e0415c2d11d676478b3e9417a71'
 $ReviewedConflictWorkflowSha256 = '742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653'
 $ReviewedConflictWorkflowBlob = 'd63877df190fcf1fc0ab3e91d91c70144d552582'
 
