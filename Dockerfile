@@ -6,6 +6,10 @@ RUN cargo build --release --locked --bin sourceright
 
 FROM debian:bookworm-slim@sha256:60eac759739651111db372c07be67863818726f754804b8707c90979bda511df
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libssl3 ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 LABEL org.opencontainers.image.source="https://github.com/edithatogo/sourceright"
 LABEL org.opencontainers.image.description="Sourceright MCP stdio server"
 LABEL org.opencontainers.image.url="https://github.com/edithatogo/sourceright"
