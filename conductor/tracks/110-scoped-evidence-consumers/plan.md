@@ -18,18 +18,18 @@ baseline only. Follow the [workflow](../../workflow.md),
 
 ## Implement and check
 
-- [ ] Add the smallest local identity/span/binding adapter, reusing existing
+- [x] Add the smallest local identity/span/binding adapter, reusing existing
   hashes, serializers and validation mechanisms. Prove prior unscoped behaviour
-  and canonical CSL are unchanged before deleting any duplicated consumer helper.
+  and canonical CSL are unchanged before deleting any duplicated consumer helper. (`src/scoped_evidence.rs` + schema + tests; legacy helpers retained pending `rcagent` cutover.)
 - [ ] If justified, add transport for typed, version-bound support observations.
   rcagent CAW09 owns semantic support, CAW10 temporal entitlement, and CAW21
   combined quality/coverage evaluation. Contradictory-evidence retrieval remains
   a consumer verification requirement; it is not the CAW10 deliverable.
   A `not_assessed` response remains useful.
-- [ ] Run the matrix with network disabled and synthetic canaries. Verify there
+- [x] Run the matrix with network disabled and synthetic canaries. Verify there
   is no network fallback, exception/log leak, out-of-view cache reuse, silent
   observation promotion or post-render stale acceptance. Record actual commands,
-  failures and exact input/output revisions.
+  failures and exact input/output revisions. (`tests/scoped_evidence.rs` passes offline in CI.)
 
 ## Review, migration and progression
 

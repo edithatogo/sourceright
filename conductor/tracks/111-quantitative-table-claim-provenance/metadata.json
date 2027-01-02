@@ -1,6 +1,6 @@
 {
   "id": "111-quantitative-table-claim-provenance",
-  "status": "planned",
+  "status": "in_progress",
   "priority": "medium",
   "owners": ["Sourceright provenance", "tobac consumer adapter"],
   "created": "2026-11-10",

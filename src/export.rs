@@ -1,10 +1,59 @@
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 
 use crate::csl::{CslDocument, CslItem};
 
 pub const EXPORT_SCHEMA_VERSION: &str = "sourceright.export.v1";
 pub const EXPORT_MANIFEST_SCHEMA_VERSION: &str = "sourceright.export_manifest.v1";
+pub const RO_CRATE_CONTEXT: &str = "https://w3id.org/ro/crate/1.3/context";
+
+/// Build standard RO-Crate 1.3 JSON-LD + W3C PROV-O metadata for exported artifacts.
+pub fn build_ro_crate_metadata(
+    dataset_name: &str,
+    csl_sha256: &str,
+    artifacts: &[ExportArtifact],
+) -> Value {
+    let mut graph = vec![
+        json!({
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": { "@id": "./" }
+        }),
+        json!({
+            "@id": "./",
+            "@type": "Dataset",
+            "name": dataset_name,
+            "conformsTo": { "@id": "https://w3id.org/ro/crate/1.3" },
+            "hasPart": artifacts.iter().map(|a| json!({ "@id": a.filename })).collect::<Vec<_>>()
+        }),
+        json!({
+            "@id": "#sourceright-export-activity",
+            "@type": ["CreateAction", "prov:Activity"],
+            "agent": "sourceright",
+            "usedInputSha256": csl_sha256,
+            "result": artifacts.iter().map(|a| json!({ "@id": a.filename })).collect::<Vec<_>>()
+        }),
+    ];
+    for artifact in artifacts {
+        let digest = Sha256::digest(artifact.content.as_bytes());
+        let mut sha = String::with_capacity(64);
+        for b in digest {
+            use std::fmt::Write;
+            let _ = write!(&mut sha, "{b:02x}");
+        }
+        graph.push(json!({
+            "@id": artifact.filename,
+            "@type": "File",
+            "encodingFormat": artifact.format.content_type(),
+            "sha256": sha
+        }));
+    }
+    json!({
+        "@context": [RO_CRATE_CONTEXT, { "prov": "http://www.w3.org/ns/prov#" }],
+        "@graph": graph
+    })
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
