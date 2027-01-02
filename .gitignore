@@ -17,6 +17,7 @@ coverage-report.txt
 # Local overlay/reference artifacts from assisted import passes.
 .codex-plan/
 AGENTS.md.backup
+*.backup
 *IASN2001657*
 
 # Codev (added by codev update 2026-06-24)

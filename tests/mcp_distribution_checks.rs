@@ -120,6 +120,23 @@ fn dockerfile_has_mcp_registry_ownership_labels() {
 }
 
 #[test]
+fn dockerfile_runtime_installs_openssl_and_no_backup_artefact_exists() {
+    let dockerfile = read_repo_file("Dockerfile");
+    assert!(
+        dockerfile.contains("libssl3"),
+        "Dockerfile runtime stage must install libssl3 so the MCP binary can start"
+    );
+    assert!(
+        dockerfile.contains("ca-certificates"),
+        "Dockerfile runtime stage must install ca-certificates for HTTPS providers"
+    );
+    assert!(
+        !repo_root().join("AGENTS.md.backup").exists(),
+        "AGENTS.md.backup must not be present in the repository root"
+    );
+}
+
+#[test]
 fn release_workflow_declares_oci_version_label() {
     let release_workflow = read_repo_file(".github/workflows/release.yml");
 
