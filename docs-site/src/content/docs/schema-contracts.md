@@ -62,3 +62,8 @@ workflow artifacts.
   classifying equivalent items and field-level interoperability differences.
 - `sourceright.open-publishing-platform-registry.schema.json`: evidence-backed
   registry records for open publishing platform workflow trials.
+- `sourceright.scoped-evidence-binding.v1.schema.json`: scoped evidence-view
+  bindings with SHA-256 source/view digests and UTF-8 byte spans (Track 110).
+- `sourceright.quantitative-cell-provenance.v1.schema.json`: cell-level
+  quantitative table estimate, interval, and footnote-caution propagation
+  sidecar (Track 111).

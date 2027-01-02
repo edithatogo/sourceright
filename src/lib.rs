@@ -35,12 +35,15 @@ pub mod policy;
 pub mod provenance;
 pub mod provenance_revisions;
 pub mod providers;
+pub mod quantitative;
 pub mod reconcile;
 pub use ::citeweft::reference_model;
 pub mod report;
 pub mod review;
 pub use ::citeweft::routing;
+pub mod scoped_evidence;
 pub mod sidecar;
+pub use ::citeweft::tabular;
 pub mod workspace;
 
 pub use bench::{

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edithatogo.github.io/sourceright/schemas/sourceright.quantitative-cell-provenance.v1.schema.json",
+  "title": "Sourceright Quantitative Cell Provenance v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "source_sha256",
+    "footnote_check",
+    "status",
+    "causal_validity_claimed",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": { "const": "sourceright.quantitative_cell_provenance.v1" },
+    "claim_id": { "type": "string", "minLength": 1 },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "coordinate": { "type": ["object", "null"] },
+    "source_point_value": { "type": ["number", "null"] },
+    "source_lower": { "type": ["number", "null"] },
+    "source_upper": { "type": ["number", "null"] },
+    "source_rse_pct": { "type": ["number", "null"] },
+    "source_unit": { "type": ["string", "null"] },
+    "suppression": { "type": ["string", "null"] },
+    "footnote_check": { "type": "object" },
+    "status": {
+      "enum": [
+        "verified_exact",
+        "verified_rounded",
+        "footnote_caution_unpropagated",
+        "mismatch",
+        "source_hash_mismatch",
+        "not_run"
+      ]
+    },
+    "causal_validity_claimed": { "const": false },
+    "diagnostics": { "type": "array", "items": { "type": "string" } }
+  }
+}

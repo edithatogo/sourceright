@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://edithatogo.github.io/sourceright/schemas/sourceright.scoped-evidence-binding.v1.schema.json",
+  "title": "Sourceright Scoped Evidence Binding v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "cache_key",
+    "bound_claim_digest_sha256",
+    "bound_view_digest_sha256",
+    "support_observation",
+    "semantic_truth_claimed",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": { "const": "sourceright.scoped_evidence_binding.v1" },
+    "status": {
+      "enum": [
+        "verified_in_view",
+        "out_of_view_rejected",
+        "source_digest_mismatch",
+        "span_out_of_bounds",
+        "stale_after_transform"
+      ]
+    },
+    "cache_key": { "type": "object" },
+    "bound_claim_digest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "bound_view_digest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "matched_excerpt": { "type": ["string", "null"] },
+    "support_observation": { "type": "object" },
+    "semantic_truth_claimed": { "const": false },
+    "diagnostics": { "type": "array", "items": { "type": "string" } }
+  }
+}
