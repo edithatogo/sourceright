@@ -4,10 +4,12 @@
 //! and adds deterministic CSV coordinate parsing plus footnote-caution
 //! propagation checks without mutating canonical CSL or legal citation models.
 
+use std::io::{Cursor, Read};
+
 use citeweft::tabular::{
-    FootnoteMarkerKind, FootnoteMarkerLink, NumericIntervalToken, SuppressionKind, TableCellSpan,
-    TabularError, TabularGroundingResult, ground_html_tables, ground_layout_tables,
-    ground_markdown_tables,
+    FootnoteMarkerKind, FootnoteMarkerLink, MAX_TABULAR_INPUT_BYTES, NumericIntervalToken,
+    SuppressionKind, TableCellSpan, TabularError, TabularGroundingResult, ground_html_tables,
+    ground_layout_tables, ground_markdown_tables,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -397,5 +399,205 @@ pub fn verify_csv_quantitative_claim(
     }
     let mut grounded = ground_markdown_tables(&md)?;
     grounded.source_sha256 = sha256_hex(raw_csv.as_bytes());
+    Ok(verify_quantitative_claim(claim, &grounded))
+}
+
+fn read_zip_entry_bounded(
+    archive: &mut zip::ZipArchive<Cursor<&[u8]>>,
+    name: &str,
+) -> Result<String, TabularError> {
+    let entry = archive
+        .by_name(name)
+        .map_err(|_| TabularError::InvalidLayout)?;
+    let limit = MAX_TABULAR_INPUT_BYTES as u64;
+    let mut buf = Vec::new();
+    entry
+        .take(limit + 1)
+        .read_to_end(&mut buf)
+        .map_err(|_| TabularError::InvalidLayout)?;
+    if buf.len() > MAX_TABULAR_INPUT_BYTES {
+        return Err(TabularError::OversizedInput {
+            limit: MAX_TABULAR_INPUT_BYTES,
+        });
+    }
+    String::from_utf8(buf).map_err(|_| TabularError::InvalidLayout)
+}
+
+fn parse_xlsx_col_index(cell_ref: &str) -> Option<usize> {
+    let mut col = 0usize;
+    let mut seen = false;
+    for b in cell_ref.bytes() {
+        if b.is_ascii_alphabetic() {
+            seen = true;
+            col = col
+                .checked_mul(26)?
+                .checked_add((b.to_ascii_uppercase() - b'A') as usize + 1)?;
+        } else {
+            break;
+        }
+    }
+    seen.then(|| col - 1)
+}
+
+fn parse_xlsx_shared_strings(xml: &str) -> Result<Vec<String>, TabularError> {
+    let doc = roxmltree::Document::parse(xml).map_err(|_| TabularError::InvalidLayout)?;
+    let mut out = Vec::new();
+    for si in doc.descendants().filter(|n| n.has_tag_name("si")) {
+        let mut s = String::new();
+        for t in si.descendants().filter(|n| n.has_tag_name("t")) {
+            if let Some(text) = t.text() {
+                s.push_str(text);
+            }
+        }
+        out.push(s);
+    }
+    Ok(out)
+}
+
+fn is_footnote_row_text(text: &str) -> bool {
+    let body = text.trim_start();
+    ["*", "†", "‡", "§", "<LOQ", "np", "n.a."]
+        .iter()
+        .any(|sym| {
+            body.strip_prefix(sym).is_some_and(|rest| {
+                rest.starts_with(':')
+                    || rest.starts_with(' ')
+                    || rest.starts_with(')')
+                    || rest.starts_with('.')
+            })
+        })
+}
+
+/// Convenience helper verifying a quantitative claim against the first worksheet of an XLSX archive.
+pub fn verify_xlsx_quantitative_claim(
+    claim: &QuantitativeClaimInput,
+    raw_xlsx_bytes: &[u8],
+) -> Result<QuantitativeClaimSidecar, TabularError> {
+    if raw_xlsx_bytes.is_empty() {
+        return Err(TabularError::EmptyInput);
+    }
+    if raw_xlsx_bytes.len() > MAX_TABULAR_INPUT_BYTES {
+        return Err(TabularError::OversizedInput {
+            limit: MAX_TABULAR_INPUT_BYTES,
+        });
+    }
+    let mut archive = zip::ZipArchive::new(Cursor::new(raw_xlsx_bytes))
+        .map_err(|_| TabularError::InvalidLayout)?;
+
+    let shared_strings = if archive.index_for_name("xl/sharedStrings.xml").is_some() {
+        let xml = read_zip_entry_bounded(&mut archive, "xl/sharedStrings.xml")?;
+        parse_xlsx_shared_strings(&xml)?
+    } else {
+        Vec::new()
+    };
+
+    let sheet_name = if archive.index_for_name("xl/worksheets/sheet1.xml").is_some() {
+        "xl/worksheets/sheet1.xml".to_owned()
+    } else {
+        let mut candidates: Vec<String> = archive
+            .file_names()
+            .filter_map(Result::ok)
+            .filter(|n| n.starts_with("xl/worksheets/sheet") && n.ends_with(".xml"))
+            .map(std::borrow::Cow::into_owned)
+            .collect();
+        candidates.sort();
+        candidates
+            .into_iter()
+            .next()
+            .ok_or(TabularError::EmptyInput)?
+    };
+    let sheet_xml = read_zip_entry_bounded(&mut archive, &sheet_name)?;
+    let doc = roxmltree::Document::parse(&sheet_xml).map_err(|_| TabularError::InvalidLayout)?;
+
+    let mut rows: Vec<Vec<String>> = Vec::new();
+    let mut max_cols = 0usize;
+    for row_node in doc.descendants().filter(|n| n.has_tag_name("row")) {
+        let mut row: Vec<String> = Vec::new();
+        for c_node in row_node.children().filter(|n| n.has_tag_name("c")) {
+            let col_idx = c_node
+                .attribute("r")
+                .and_then(parse_xlsx_col_index)
+                .unwrap_or(row.len());
+            if col_idx >= row.len() {
+                row.resize(col_idx + 1, String::new());
+            }
+            let cell_type = c_node.attribute("t").unwrap_or("");
+            let value = match cell_type {
+                "s" => c_node
+                    .children()
+                    .find(|n| n.has_tag_name("v"))
+                    .and_then(|v| v.text())
+                    .and_then(|s| s.trim().parse::<usize>().ok())
+                    .and_then(|idx| shared_strings.get(idx))
+                    .cloned()
+                    .unwrap_or_default(),
+                "inlineStr" => c_node
+                    .descendants()
+                    .filter(|n| n.has_tag_name("t"))
+                    .filter_map(|t| t.text())
+                    .collect::<String>(),
+                _ => c_node
+                    .children()
+                    .find(|n| n.has_tag_name("v"))
+                    .and_then(|v| v.text())
+                    .unwrap_or("")
+                    .to_owned(),
+            };
+            row[col_idx] = value.replace('|', "/").replace(['\r', '\n'], " ");
+        }
+        max_cols = max_cols.max(row.len());
+        rows.push(row);
+    }
+
+    if rows.is_empty() || max_cols == 0 {
+        return Err(TabularError::EmptyInput);
+    }
+
+    let mut table_rows: Vec<&[String]> = Vec::new();
+    let mut footnote_lines: Vec<String> = Vec::new();
+    for row in &rows {
+        let non_empty: Vec<&str> = row
+            .iter()
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty())
+            .collect();
+        if !table_rows.is_empty() && non_empty.len() == 1 && is_footnote_row_text(non_empty[0]) {
+            footnote_lines.push(non_empty[0].to_owned());
+        } else {
+            table_rows.push(row);
+        }
+    }
+    if table_rows.is_empty() {
+        return Err(TabularError::EmptyInput);
+    }
+
+    let mut md = String::new();
+    for (idx, row) in table_rows.iter().enumerate() {
+        md.push('|');
+        for col in 0..max_cols {
+            let cell = row.get(col).map_or("", |s| s.trim());
+            md.push(' ');
+            md.push_str(cell);
+            md.push_str(" |");
+        }
+        md.push('\n');
+        if idx == 0 {
+            md.push('|');
+            for _ in 0..max_cols {
+                md.push_str(" --- |");
+            }
+            md.push('\n');
+        }
+    }
+    if !footnote_lines.is_empty() {
+        md.push('\n');
+        for line in footnote_lines {
+            md.push_str(&line);
+            md.push('\n');
+        }
+    }
+
+    let mut grounded = ground_markdown_tables(&md)?;
+    grounded.source_sha256 = sha256_hex(raw_xlsx_bytes);
     Ok(verify_quantitative_claim(claim, &grounded))
 }

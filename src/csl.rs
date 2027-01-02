@@ -6,7 +6,162 @@
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Map, Value};
+use sha2::{Digest, Sha256};
+
+pub const SCHOLARLY_STREAM_CONTRACT_ID: &str = "org.scholarly.stream";
+pub const SCHOLARLY_STREAM_VERSION: &str = "1.0.0-design.2";
+
+fn canonicalize_json_value(value: &Value) -> Value {
+    match value {
+        Value::Object(map) => {
+            let mut sorted: Vec<(&String, &Value)> = map.iter().collect();
+            sorted.sort_by(|(a, _), (b, _)| a.cmp(b));
+            let mut out = Map::new();
+            for (k, v) in sorted {
+                out.insert(k.clone(), canonicalize_json_value(v));
+            }
+            Value::Object(out)
+        }
+        Value::Array(items) => Value::Array(items.iter().map(canonicalize_json_value).collect()),
+        other => other.clone(),
+    }
+}
+
+fn sha256_lower_hex(bytes: &[u8]) -> String {
+    let digest = Sha256::digest(bytes);
+    let mut out = String::with_capacity(64);
+    for b in digest {
+        use std::fmt::Write;
+        let _ = write!(&mut out, "{b:02x}");
+    }
+    out
+}
+
+/// Consume an `org.scholarly.stream` (`1.0.0-design.2`) NDJSON event log into a canonical [`CslDocument`].
+///
+/// Fails closed on unsupported contract/version/canonicalization, non-monotonic
+/// sequence numbers per `(stream_id, epoch)`, or SHA-256 `payload_digest` mismatches.
+/// Publication `upsert` events populate canonical items; `delete` removes the key;
+/// `retract` and `correct` preserve the existing record without fabrication.
+pub fn parse_scholarly_stream_csl_json(ndjson: &str) -> Result<CslDocument, String> {
+    let mut items: BTreeMap<String, CslItem> = BTreeMap::new();
+    let mut last_seq: BTreeMap<(String, u64), u64> = BTreeMap::new();
+
+    for (idx, raw_line) in ndjson.lines().enumerate() {
+        let line = raw_line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let line_no = idx + 1;
+        let env: Value =
+            serde_json::from_str(line).map_err(|e| format!("line {line_no}: invalid JSON: {e}"))?;
+        let obj = env
+            .as_object()
+            .ok_or_else(|| format!("line {line_no}: event envelope must be an object"))?;
+
+        if obj.get("contract_id").and_then(Value::as_str) != Some(SCHOLARLY_STREAM_CONTRACT_ID) {
+            return Err(format!("line {line_no}: unsupported contract_id"));
+        }
+        if obj.get("version").and_then(Value::as_str) != Some(SCHOLARLY_STREAM_VERSION) {
+            return Err(format!("line {line_no}: unsupported stream version"));
+        }
+        if obj.get("canonicalization").and_then(Value::as_str) != Some("rfc8785") {
+            return Err(format!("line {line_no}: unsupported canonicalization"));
+        }
+
+        let stream_id = obj
+            .get("stream_id")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| format!("line {line_no}: missing stream_id"))?
+            .to_owned();
+        let epoch = obj
+            .get("epoch")
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("line {line_no}: missing epoch string"))?
+            .parse::<u64>()
+            .map_err(|_| format!("line {line_no}: invalid epoch counter"))?;
+        let sequence = obj
+            .get("sequence")
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("line {line_no}: missing sequence string"))?
+            .parse::<u64>()
+            .map_err(|_| format!("line {line_no}: invalid sequence counter"))?;
+
+        let stream_key = (stream_id, epoch);
+        if let Some(&prev) = last_seq.get(&stream_key)
+            && sequence <= prev
+        {
+            return Err(format!(
+                "line {line_no}: non-monotonic sequence {sequence} after {prev}"
+            ));
+        }
+        last_seq.insert(stream_key, sequence);
+
+        let digest_obj = obj
+            .get("payload_digest")
+            .and_then(Value::as_object)
+            .ok_or_else(|| format!("line {line_no}: missing payload_digest"))?;
+        if digest_obj.get("algorithm").and_then(Value::as_str) != Some("sha256") {
+            return Err(format!("line {line_no}: unsupported digest algorithm"));
+        }
+        let expected_hex = digest_obj
+            .get("hex")
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("line {line_no}: missing payload_digest.hex"))?;
+
+        let change = obj
+            .get("change")
+            .ok_or_else(|| format!("line {line_no}: missing change object"))?;
+        let canonical = serde_json::to_vec(&canonicalize_json_value(change))
+            .map_err(|e| format!("line {line_no}: canonicalize failed: {e}"))?;
+        let actual_hex = sha256_lower_hex(&canonical);
+        if actual_hex != expected_hex {
+            return Err(format!(
+                "line {line_no}: payload_digest mismatch (expected {expected_hex}, got {actual_hex})"
+            ));
+        }
+
+        let op = change
+            .get("op")
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("line {line_no}: missing change.op"))?;
+        match op {
+            "upsert" => {
+                let object = change
+                    .get("object")
+                    .ok_or_else(|| format!("line {line_no}: missing change.object"))?;
+                if object.get("kind").and_then(Value::as_str) == Some("publication") {
+                    let key = object
+                        .get("key")
+                        .and_then(Value::as_str)
+                        .filter(|s| !s.is_empty())
+                        .ok_or_else(|| format!("line {line_no}: missing publication key"))?;
+                    let csl_val = object
+                        .get("csl")
+                        .ok_or_else(|| format!("line {line_no}: missing publication csl"))?;
+                    let item: CslItem = serde_json::from_value(csl_val.clone())
+                        .map_err(|e| format!("line {line_no}: invalid CSL item: {e}"))?;
+                    items.insert(key.to_owned(), item);
+                }
+            }
+            "delete" => {
+                let target = change
+                    .get("target")
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| format!("line {line_no}: missing delete target"))?;
+                items.remove(target);
+            }
+            "retract" | "correct" => {}
+            other => return Err(format!("line {line_no}: unsupported op {other}")),
+        }
+    }
+
+    Ok(CslDocument {
+        items: items.into_values().collect(),
+    })
+}
 
 const SIDECAR_KEYS: &[&str] = &[
     "verification",

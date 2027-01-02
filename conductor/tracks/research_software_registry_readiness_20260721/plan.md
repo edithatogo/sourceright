@@ -2,8 +2,8 @@
 
 ## Phase 1: Readiness and prerequisites
 
-- [ ] Confirm scope, rights, licensing, metadata, release, and persistence prerequisites in the parent issue.
-- [ ] Capture repository-specific validation commands and baseline results.
+- [x] Confirm scope, rights, licensing, metadata, release, and persistence prerequisites in the parent issue. (Recorded in `readiness-receipt.json`.)
+- [x] Capture repository-specific validation commands and baseline results. (Recorded in `readiness-receipt.json`.)
 
 ## Phase 2: Registry deliverables
 
