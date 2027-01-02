@@ -89,7 +89,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "citeweft"
 version = "0.1.0"
-source = "git+https://github.com/edithatogo/citeweft.git?rev=e9e85feee92ea12319e0c17d99b70129fa18dcbe#e9e85feee92ea12319e0c17d99b70129fa18dcbe"
+source = "git+https://github.com/edithatogo/citeweft.git?rev=a189f5abeafdb1b3bcfc805e97bbfdead7014846#a189f5abeafdb1b3bcfc805e97bbfdead7014846"
 dependencies = [
  "serde",
  "sha2",

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "track": "112-shared-provider-consolidation",
+  "date": "2027-01-02",
+  "consumer_repository": "edithatogo/sourceright",
+  "citeweft_producer_revision": "a189f5abeafdb1b3bcfc805e97bbfdead7014846",
+  "qualified_providers_offline": ["crossref", "openalex", "pubmed"],
+  "test_file": "tests/shared_provider_parity.rs",
+  "defaults_changed": false,
+  "legacy_adapters_deleted": false,
+  "rollback_citeweft_revision": "e9e85feee92ea12319e0c17d99b70129fa18dcbe",
+  "remaining_gate": "cutover requires explicit multi-consumer release coordination and live parity receipts"
+}

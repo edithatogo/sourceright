@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "track": "research_software_registry_readiness_20260721",
+  "date": "2027-01-02",
+  "repository": "edithatogo/sourceright",
+  "verified_prerequisites": {
+    "license_files_present": ["LICENSE", "LICENSE-APACHE", "LICENSE-MIT"],
+    "citation_cff_present": true,
+    "codemeta_json_present": true,
+    "security_md_present": true,
+    "cargo_toml_metadata_present": true
+  },
+  "external_gates": {
+    "issue_73_software_heritage": "external_archive_submission_pending",
+    "issue_74_rrid": "external_maturity_and_adoption_evidence_pending",
+    "issue_75_joss": "external_age_and_adoption_gate_pending"
+  },
+  "external_acceptance_claimed": false
+}
